@@ -2,10 +2,11 @@ class_name AutoQuality
 extends Node
 ## Lowers the quality when the game runs too slowly, unless the player chose one themselves.
 
-const PATIENCE := 4.0
+const PATIENCE := 4.0 ## Seconds.
+const SETTLING := 10.0 ## More seconds at the start, while shaders are still being prepared.
 
 var _too_slow := 50.0 if OS.has_feature("pc") else 38.0 ## Pictures per second.
-var _slow_for := 0.0
+var _slow_for := -SETTLING
 
 
 func _process(delta: float) -> void:
