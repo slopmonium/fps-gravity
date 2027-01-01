@@ -4,7 +4,11 @@ extends SceneTree
 ## doubt. Run with the official editor of the pinned version, after --import:
 ##
 ##     godot --headless --path . --import
-##     godot --headless --path . --script res://build/detect_classes.gd -- build/game.gdbuild
+##     godot --headless --path . --script res://build/detect_classes.gd -- build/desktop.gdbuild res://tests
+##
+## Folders named after the output are not looked at, for a platform that doesn't get them:
+##
+##     godot --headless --path . --script res://build/detect_classes.gd -- build/web.gdbuild res://tests res://src/desktop
 
 ## The editor always keeps these and everything deriving from them.
 const ALWAYS_KEEP_TREES: Array[String] = ["Font", "InputEvent", "ShaderInclude", "StyleBox", "Window"]
@@ -30,6 +34,7 @@ const ALWAYS_KEEP: Array[String] = [
 ## listed by audit_project.py --emit-pins.
 const PINNED_LIST := "res://build/pinned-classes.txt"
 
+var _left_out: PackedStringArray = []
 var _used := {}
 var _words := {}
 var _members := {}
@@ -38,10 +43,11 @@ var _members := {}
 ## Not in _init(): scripts that use autoloads only compile once those exist.
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
-	if args.size() != 1:
-		printerr("usage: godot --headless --path . --script res://build/detect_classes.gd -- <output.gdbuild>")
+	if args.is_empty():
+		printerr("usage: godot --headless --path . --script res://build/detect_classes.gd -- <output.gdbuild> [folder to leave out ...]")
 		quit(2)
 		return
+	_left_out = args.slice(1)
 
 	var files: Array[String] = []
 	_walk("res://", files)
@@ -124,7 +130,7 @@ func _use(c: String) -> void:
 
 
 func _walk(dir_path: String, out: Array[String]) -> void:
-	if FileAccess.file_exists(dir_path.path_join(".gdignore")):
+	if dir_path in _left_out or FileAccess.file_exists(dir_path.path_join(".gdignore")):
 		return
 	var dir := DirAccess.open(dir_path)
 	if dir == null:

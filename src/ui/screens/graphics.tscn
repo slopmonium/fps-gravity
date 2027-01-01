@@ -1,0 +1,252 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://src/ui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://src/ui/screens/graphics_screen.gd" id="script"]
+[ext_resource type="Script" path="res://src/ui/rows/setting_slider.gd" id="slider"]
+[ext_resource type="Script" path="res://src/ui/rows/setting_toggle.gd" id="toggle"]
+[ext_resource type="Script" path="res://src/ui/rows/preset_row.gd" id="quality"]
+[ext_resource type="PackedScene" path="res://src/ui/rows/choice.tscn" id="choice"]
+[ext_resource type="Script" path="res://src/ui/safe_area.gd" id="safe"]
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.027, 0.039, 0.067, 0.94, 0.027, 0.039, 0.067, 0.87, 0.027, 0.039, 0.067, 0.8)
+
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("fade")
+width = 64
+height = 4
+
+[sub_resource type="ButtonGroup" id="choices"]
+
+[node name="Graphics" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Shade" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("shade")
+expand_mode = 1
+
+[node name="Safe" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("safe")
+
+[node name="Column" type="VBoxContainer" parent="Safe"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = 16.0
+offset_right = 900.0
+offset_bottom = -16.0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Title" type="Label" parent="Safe/Column"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Graphics"
+
+[node name="Window" type="HBoxContainer" parent="Safe/Column"]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="FullScreen" type="HBoxContainer" parent="Safe/Column/Window"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("toggle")
+key = &"full_screen"
+
+[node name="Name" type="Label" parent="Safe/Column/Window/FullScreen"]
+layout_mode = 2
+text = "Full screen"
+custom_minimum_size = Vector2(190, 0)
+
+[node name="Switch" type="Button" parent="Safe/Column/Window/FullScreen"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Off"
+
+[node name="VSync" type="HBoxContainer" parent="Safe/Column/Window"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("toggle")
+key = &"v_sync"
+
+[node name="Name" type="Label" parent="Safe/Column/Window/VSync"]
+layout_mode = 2
+text = "V-Sync"
+custom_minimum_size = Vector2(90, 0)
+
+[node name="Switch" type="Button" parent="Safe/Column/Window/VSync"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Off"
+
+[node name="FrameLimit" parent="Safe/Column" instance=ExtResource("choice")]
+layout_mode = 2
+key = &"frame_limit"
+title = "Frame limit"
+names = Array[String](["None", "60", "120", "144", "240"])
+values = [0, 60, 120, 144, 240]
+
+[node name="Quality" type="HBoxContainer" parent="Safe/Column"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("quality")
+
+[node name="Name" type="Label" parent="Safe/Column/Quality"]
+layout_mode = 2
+text = "Quality"
+custom_minimum_size = Vector2(190, 0)
+
+[node name="Choices" type="HBoxContainer" parent="Safe/Column/Quality"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Auto" type="Button" parent="Safe/Column/Quality/Choices"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Auto"
+toggle_mode = true
+button_group = SubResource("choices")
+
+[node name="Low" type="Button" parent="Safe/Column/Quality/Choices"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Low"
+toggle_mode = true
+button_group = SubResource("choices")
+
+[node name="Medium" type="Button" parent="Safe/Column/Quality/Choices"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Medium"
+toggle_mode = true
+button_group = SubResource("choices")
+
+[node name="High" type="Button" parent="Safe/Column/Quality/Choices"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "High"
+toggle_mode = true
+button_group = SubResource("choices")
+
+[node name="Ultra" type="Button" parent="Safe/Column/Quality/Choices"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Ultra"
+toggle_mode = true
+button_group = SubResource("choices")
+
+[node name="Details" type="VBoxContainer" parent="Safe/Column"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Resolution" type="HBoxContainer" parent="Safe/Column/Details"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("slider")
+key = &"resolution"
+
+[node name="Name" type="Label" parent="Safe/Column/Details/Resolution"]
+layout_mode = 2
+text = "Resolution"
+custom_minimum_size = Vector2(190, 0)
+
+[node name="Slider" type="HSlider" parent="Safe/Column/Details/Resolution"]
+custom_minimum_size = Vector2(464, 0)
+layout_mode = 2
+size_flags_vertical = 1
+min_value = 0.5
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Value" type="Label" parent="Safe/Column/Details/Resolution"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+horizontal_alignment = 2
+
+[node name="RoomLight" parent="Safe/Column/Details" instance=ExtResource("choice")]
+layout_mode = 2
+key = &"room_light"
+title = "Room light"
+names = Array[String](["Baked", "Medium", "High", "Ultra"])
+is_detail = true
+
+[node name="Shadows" parent="Safe/Column/Details" instance=ExtResource("choice")]
+layout_mode = 2
+key = &"shadows"
+title = "Shadows"
+names = Array[String](["Low", "Medium", "High", "Ultra"])
+is_detail = true
+needs = &"room_light"
+
+[node name="Reflections" parent="Safe/Column/Details" instance=ExtResource("choice")]
+layout_mode = 2
+key = &"reflections"
+title = "Reflections"
+names = Array[String](["Low", "Medium", "High", "Ultra"])
+is_detail = true
+needs = &"room_light"
+
+[node name="Haze" parent="Safe/Column/Details" instance=ExtResource("choice")]
+layout_mode = 2
+key = &"haze"
+title = "Haze"
+names = Array[String](["Off", "Low", "Medium", "High"])
+is_detail = true
+needs = &"room_light"
+
+[node name="SmoothEdges" parent="Safe/Column/Details" instance=ExtResource("choice")]
+layout_mode = 2
+key = &"smooth_edges"
+title = "Smooth edges"
+names = Array[String](["Off", "Low", "Medium", "High"])
+is_detail = true
+
+[node name="NoDetails" type="Label" parent="Safe/Column"]
+visible = false
+layout_mode = 2
+theme_type_variation = &"Quiet"
+text = "Real lamps, shadows and reflections need a graphics card with Vulkan."
+
+[node name="Gap" type="Control" parent="Safe/Column"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Actions" type="VBoxContainer" parent="Safe/Column"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Back" type="Button" parent="Safe/Column/Actions"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Back"
+alignment = 0

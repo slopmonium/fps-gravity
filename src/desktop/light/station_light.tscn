@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/desktop/light/station_light.gd" id="1"]
+[ext_resource type="Environment" path="res://src/desktop/light/look.tres" id="2"]
+[ext_resource type="Script" path="res://src/desktop/light/station_lamps.gd" id="3"]
+[ext_resource type="Script" path="res://src/desktop/light/mirrors.gd" id="4"]
+
+[ext_resource type="Script" path="res://src/desktop/light/haze.gd" id="5"]
+
+[sub_resource type="FogMaterial" id="haze"]
+density = 0.0035
+albedo = Color(0.9, 0.94, 1, 1)
+edge_fade = 0.01
+
+[node name="StationLight" type="Node3D"]
+script = ExtResource("1")
+look = ExtResource("2")
+
+[node name="Lamps" type="Node3D" parent="."]
+script = ExtResource("3")
+
+[node name="Sun" type="DirectionalLight3D" parent="Lamps"]
+light_angular_distance = 0.5
+light_specular = 0.5
+light_volumetric_fog_energy = 2.0
+shadow_enabled = true
+shadow_caster_mask = 4294967291
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 90.0
+
+[node name="Mirrors" type="Node3D" parent="."]
+script = ExtResource("4")
+
+[node name="Haze" type="Node3D" parent="."]
+script = ExtResource("5")
+material = SubResource("haze")

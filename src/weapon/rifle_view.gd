@@ -82,6 +82,8 @@ func _on_heat(now: float) -> void:
 func _prepare_materials() -> void:
 	for node in find_children("*", "MeshInstance3D", true, false):
 		var mesh := node as MeshInstance3D
+		# Nobody is holding it as far as lamps can see, and a rifle alone casts an odd shadow.
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in mesh.mesh.get_surface_count():
 			var material := mesh.get_active_material(i) as StandardMaterial3D
 			if material == null:

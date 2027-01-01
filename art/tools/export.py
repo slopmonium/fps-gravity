@@ -17,10 +17,11 @@ sys.path.insert(0, HERE)
 
 import export_model  # noqa: E402
 import export_room  # noqa: E402
+import export_sprite  # noqa: E402
 import export_texture  # noqa: E402
 
 PROJECT = os.path.dirname(os.path.dirname(HERE))
-EXPORTERS = {"rooms": export_room, "models": export_model, "textures": export_texture}
+EXPORTERS = {"rooms": export_room, "models": export_model, "sprites": export_sprite, "textures": export_texture}
 
 
 def main():
@@ -35,7 +36,7 @@ def main():
         bpy.ops.wm.open_mainfile(filepath=os.path.abspath(path))
         folder = os.path.basename(os.path.dirname(os.path.abspath(path)))
         if folder not in EXPORTERS:
-            raise SystemExit("%s is in none of art/rooms, art/models and art/textures." % path)
+            raise SystemExit("%s is in none of art/rooms, art/models, art/sprites and art/textures." % path)
         out = os.path.join(PROJECT, "assets", folder)
         os.makedirs(out, exist_ok=True)
         EXPORTERS[folder].export(out, os.path.splitext(os.path.basename(path))[0], options.quick)

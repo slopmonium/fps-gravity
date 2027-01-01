@@ -5,6 +5,11 @@ Hold **E**, look at a wall, a ceiling or a column, let go, and that is your floo
 
 **Play it in the browser: https://slopmonium.github.io/fps-gravity/**
 
+**For Windows and Linux: [download the latest release](https://github.com/slopmonium/fps-gravity/releases/latest).**
+It has real lamps with shadows, bounced light, reflections, haze and more effects, which browsers can't show.
+Unpack the ZIP file and start `Antinormal`. Windows may warn about an unknown publisher: choose *More info*, then *Run anyway*.
+The High quality is meant for a graphics card such as an RTX 3070. *Settings > Graphics* has lower ones, and every detail can be set there on its own.
+
 ![The atrium, seen from its column](docs/atrium.webp)
 
 ## How to play
@@ -20,6 +25,7 @@ Beat the Warden in Command to open endless mode, where your best score is kept.
 | Switch gravity | hold E to aim, let go to switch | hold the arrow button, drag it to aim, let go |
 | Jump | Space | chevron button |
 | Pause | Esc or P | pause button |
+| Full screen | F11 or Alt+Enter | |
 
 - Gravity turns to the opposite of the normal of the surface you look at. Crates, plants and robots don't count: you aim right through them. It also works in mid-air.
 - Columns and tubes pull towards their axis, so you can walk all the way around them.
@@ -40,6 +46,8 @@ The `.blend` files in `art/` are the source, and the files in `assets/` are made
 blender -b art/rooms/dock.blend -P art/tools/export.py            # with baked light, some minutes
 blender -b art/rooms/dock.blend -P art/tools/export.py -- --quick # new shapes, old light, some seconds
 ```
+
+The lamps are written down too, next to the baked light. Desktop versions light the room with them.
 
 `python art/tools/export.py art/rooms/dock.blend` does the same with the `bpy` package (`pip install bpy`).
 Commit the `.blend` file and what was exported together.
@@ -76,15 +84,19 @@ The `campaign` group has a bot play the whole game, from the first room to the W
 Every push to `main` is tested, built and put on GitHub Pages by `.github/workflows/build.yml`. Pull requests are tested and built too.
 This needs **Settings > Pages > Source: GitHub Actions**.
 
-The build uses a Godot engine without the parts that the game does not use, which makes the download much smaller.
-`build/antinormal.gdbuild` lists those parts. When the game starts to use a new engine class, the check *Check build profile* fails. Then run this and commit the result:
+To release the Windows and Linux versions, [make a release](https://github.com/slopmonium/fps-gravity/releases/new) on GitHub with a new tag such as `v0.2.0`.
+The same workflow then adds their ZIP files to it, which takes some minutes. The game shows the version of the tag.
+
+The builds use a Godot engine without the parts that the game does not use, which makes the download much smaller, and with the fixes in `build/patches`.
+`build/web.gdbuild` and `build/desktop.gdbuild` list the parts left out. When the game starts to use a new engine class, the check *Check build profile* fails. Then run this and commit the result:
 
 ```sh
 godot --headless --path . --import
-godot --headless --path . --script res://build/detect_classes.gd -- build/antinormal.gdbuild
+godot --headless --path . --script res://build/detect_classes.gd -- build/web.gdbuild res://tests res://src/desktop
+godot --headless --path . --script res://build/detect_classes.gd -- build/desktop.gdbuild res://tests
 ```
 
-To export by hand, install Godot's export templates, clear *Custom Template* in the `Web` preset, and export.
+To export by hand, install Godot's export templates, clear *Custom Template* in the preset, and export.
 
 ## Credits
 

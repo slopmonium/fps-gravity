@@ -3,6 +3,7 @@
 [ext_resource type="Theme" path="res://src/ui/theme.tres" id="theme"]
 [ext_resource type="Script" path="res://src/ui/screens/screen.gd" id="script"]
 [ext_resource type="Script" path="res://src/ui/safe_area.gd" id="safe"]
+[ext_resource type="Script" path="res://src/ui/quit_button.gd" id="quit"]
 
 [sub_resource type="Gradient" id="fade"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -80,3 +81,10 @@ custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Leave to title"
 alignment = 0
+
+[node name="Quit" type="Button" parent="Safe/Column/Actions"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Quit the game"
+alignment = 0
+script = ExtResource("quit")

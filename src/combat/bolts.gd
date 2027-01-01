@@ -39,6 +39,13 @@ func count() -> int:
 	return _bolts.size()
 
 
+## Where the heads of all bolts are.
+func places() -> Array[Vector3]:
+	var heads: Array[Vector3] = []
+	heads.assign(_bolts.map(func(bolt: Bolt) -> Vector3: return bolt.place))
+	return heads
+
+
 func _physics_process(delta: float) -> void:
 	var space := get_world_3d().direct_space_state
 	var flying: Array[Bolt] = []

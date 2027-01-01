@@ -51,6 +51,7 @@ effects = NodePath("../Effects")
 [node name="TitleCamera" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 8, -24)
 physics_interpolation_mode = 2
+cull_mask = 1048571
 fov = 72.0
 near = 0.1
 far = 600.0
@@ -65,10 +66,12 @@ script = ExtResource("15")
 station = NodePath("../Station")
 player = NodePath("../Player")
 
-[node name="Headlight" type="DirectionalLight3D" parent="TitleCamera"]
+[node name="Headlight" type="DirectionalLight3D" parent="TitleCamera" groups=["headlights"]]
 transform = Transform3D(0.819, -0.329, 0.47, 0, 0.819, 0.574, -0.574, -0.47, 0.671, 0, 0, 0)
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 0.9
+light_volumetric_fog_energy = 0.0
+light_bake_mode = 0
 light_cull_mask = 1
 
 [node name="WarmUp" type="Node3D" parent="." node_paths=PackedStringArray("effects", "bolts", "camera")]

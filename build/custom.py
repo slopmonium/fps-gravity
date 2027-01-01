@@ -1,18 +1,18 @@
 # SCons profile for Antinormal's export templates (Godot 4.8-stable).
 # Drafted by audit_project.py from the project's code, scenes and settings, checked against that
 # Godot version's class reference. Every switched-off line says why; if the game starts using that
-# feature, switch it back on and regenerate the build profile.
+# feature, switch it back on and regenerate the build profiles.
 # Option names are checked against the pinned Godot source by check_options.py.
 
 target = "template_release"
 production = "yes"  # Static C++ runtime, no debug symbols.
-optimize = "size_extra"  # -Os / /O1, no forced inlining. ("size" on versions without size_extra)
-# lto=full, d3d12=no and metal=no are passed on the command line by build-template.sh: a profile
+optimize = "size_extra"  # -Os / /O1, no forced inlining. Desktop templates are built for speed.
+# optimize=speed for desktop, vulkan=no for the web, lto=full, d3d12=no and metal=no are passed on the command line by build-template.sh: a profile
 # file can't set them reliably (see the playbook's gotchas).
 deprecated = "no"  # no compatibility shims for removed APIs (no deprecated class used)
 
-opengl3 = "yes"  # Compatibility renderer (OpenGL)
-vulkan = "no"  # Compatibility renderer only
+opengl3 = "yes"  # Compatibility renderer (OpenGL): the web, and PCs without Vulkan
+vulkan = "yes"  # Forward+ on desktop
 angle = "no"  # needs a prebuilt third-party SDK; native GL is used
 
 disable_physics_2d = "yes"  # only 3D is used; the audit is misled by `collider`, which both have
@@ -25,6 +25,7 @@ sdl = "no"  # no gamepad input
 
 modules_enabled_by_default = "no"  # Start from nothing; add what the game needs.
 module_freetype_enabled = "yes"  # font rasterising; any text needs it
+module_glslang_enabled = "yes"  # compiles shaders for Vulkan
 module_gdscript_enabled = "yes"  # uses GDScript at tests/run.gd:17
 module_jolt_physics_enabled = "yes"  # project selects Jolt
 module_ogg_enabled = "yes"  # needed by vorbis

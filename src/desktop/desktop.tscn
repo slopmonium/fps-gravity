@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/desktop/desktop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://src/desktop/light/station_light.tscn" id="2"]
+[ext_resource type="Environment" path="res://src/desktop/light/look.tres" id="3"]
+[ext_resource type="Script" path="res://src/desktop/settings/light_detail.gd" id="4"]
+[ext_resource type="Script" path="res://src/desktop/settings/shadow_detail.gd" id="5"]
+[ext_resource type="Script" path="res://src/desktop/settings/mirror_detail.gd" id="6"]
+[ext_resource type="Script" path="res://src/desktop/settings/haze_detail.gd" id="7"]
+[ext_resource type="Script" path="res://src/desktop/settings/edge_detail.gd" id="8"]
+[ext_resource type="Script" path="res://src/desktop/settings/resolution.gd" id="9"]
+[ext_resource type="Script" path="res://src/desktop/settings/preset_follower.gd" id="10"]
+[ext_resource type="PackedScene" path="res://src/desktop/effects/fight_effects.tscn" id="11"]
+
+[node name="DesktopExtras" type="Node"]
+script = ExtResource("1")
+
+[node name="Light" parent="." instance=ExtResource("2")]
+
+[node name="LightDetail" type="Node" parent="." node_paths=PackedStringArray("light")]
+script = ExtResource("4")
+light = NodePath("../Light")
+key = &"room_light"
+
+[node name="ShadowDetail" type="Node" parent="." node_paths=PackedStringArray("lamps")]
+script = ExtResource("5")
+lamps = NodePath("../Light/Lamps")
+key = &"shadows"
+
+[node name="MirrorDetail" type="Node" parent="."]
+script = ExtResource("6")
+look = ExtResource("3")
+key = &"reflections"
+
+[node name="HazeDetail" type="Node" parent="."]
+script = ExtResource("7")
+look = ExtResource("3")
+key = &"haze"
+
+[node name="EdgeDetail" type="Node" parent="."]
+script = ExtResource("8")
+key = &"smooth_edges"
+
+[node name="Resolution" type="Node" parent="."]
+script = ExtResource("9")
+
+[node name="PresetFollower" type="Node" parent="."]
+script = ExtResource("10")
+
+[node name="Effects" parent="." instance=ExtResource("11")]

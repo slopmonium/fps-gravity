@@ -98,6 +98,7 @@ body = NodePath("..")
 [node name="Camera" type="Camera3D" parent="View" node_paths=PackedStringArray("player", "armour")]
 physics_interpolation_mode = 2
 current = true
+cull_mask = 1048571
 fov = 80.0
 near = 0.04
 far = 600.0
@@ -118,10 +119,12 @@ script = ExtResource("18")
 player = NodePath("../..")
 rifle = NodePath("..")
 
-[node name="Headlight" type="DirectionalLight3D" parent="View/Camera"]
+[node name="Headlight" type="DirectionalLight3D" parent="View/Camera" groups=["headlights"]]
 transform = Transform3D(0.819, -0.329, 0.47, 0, 0.819, 0.574, -0.574, -0.47, 0.671, 0, 0, 0)
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 0.9
+light_volumetric_fog_energy = 0.0
+light_bake_mode = 0
 light_cull_mask = 1
 
 [node name="Hands" type="Node3D" parent="View/Camera" node_paths=PackedStringArray("rifle", "heat", "player")]

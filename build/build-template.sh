@@ -5,7 +5,7 @@
 #
 # Fetches Godot at the commit pinned in versions.env into <work dir>/godot
 # (checking out that exact commit), builds the release template with
-# custom.py and antinormal.gdbuild, and puts it in <output dir> under the name
+# custom.py and web.gdbuild or desktop.gdbuild, and puts it in <output dir> under the name
 # export_presets.cfg expects. Needs SCons (build/requirements.txt) and the
 # platform's compiler: GCC on Linux, MSVC on Windows, Xcode on macOS, and for
 # the web, Emscripten (build/get-emsdk.sh; source its emsdk_env.sh first).
@@ -22,6 +22,9 @@ mkdir -p "$work" "$out"
 out=$(cd "$out" && pwd)
 src="$work/godot"
 
+# Native programs on Windows don't understand Git Bash's /c/... paths.
+native() { if command -v cygpath > /dev/null; then cygpath -m "$1"; else echo "$1"; fi; }
+
 if [ ! -d "$src/.git" ]; then
 	git init --quiet "$src"
 	git -C "$src" fetch --quiet --depth 1 https://github.com/godotengine/godot.git "$GODOT_COMMIT"
@@ -32,13 +35,17 @@ if [ "$actual" != "$GODOT_COMMIT" ]; then
 	echo "Godot source is at $actual, expected $GODOT_COMMIT" >&2
 	exit 1
 fi
+# Fixes for the engine. Each patch says at its top what it is for.
+for patch in "$here"/patches/*.patch; do
+	git -C "$src" apply --reverse --check "$(native "$patch")" 2> /dev/null ||
+		git -C "$src" apply "$(native "$patch")"
+done
 
-# SCons runs on a native Python, which doesn't understand Git Bash's /c/...
-# paths on Windows. It skips a profile= file it can't find without a word,
-# so check that it can see both files.
-native() { if command -v cygpath > /dev/null; then cygpath -m "$1"; else echo "$1"; fi; }
+# SCons skips a profile= file it can't find without a word, so check that it can see both files.
 profile=$(native "$here/custom.py")
-build_profile=$(native "$here/antinormal.gdbuild")
+kind=desktop
+if [ "$platform" = web ]; then kind=web; fi
+build_profile=$(native "$here/$kind.gdbuild")
 "$(command -v python || command -v python3)" - "$profile" "$build_profile" <<'PY'
 import os, sys
 missing = [p for p in sys.argv[1:] if not os.path.isfile(p)]
@@ -53,10 +60,13 @@ export BUILD_NAME=antinormal
 # - target: SConstruct reads it before it loads custom.py.
 # - lto: production=yes resets it to its command-line value ("auto" if
 #   absent, which means none with MSVC).
+# - optimize: only the web needs a small download more than speed.
+# - vulkan: the web has none.
 # - d3d12, metal: each platform's defaults (D3D12 on Windows, Metal on macOS)
 #   override values from custom.py.
 opts=(target=template_release lto=full d3d12=no metal=no
 	profile="$profile" build_profile="$build_profile" progress=no)
+if [ "$platform" = web ]; then opts+=(vulkan=no); else opts+=(optimize=speed); fi
 
 case "$platform" in
 linuxbsd)

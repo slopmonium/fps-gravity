@@ -1,11 +1,12 @@
 # Antinormal
 
-Godot 4.8 (GDScript, `gl_compatibility`), for the web on GitHub Pages. README.md says how to run, test, export art and build.
+Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, the Windows and Linux versions in releases use `forward_plus`. README.md says how to run, test, export art and build.
 
 ## Rules
 
 - Code follows single responsibility and low coupling. A node does one thing, emits signals, and gets what it needs through `@export` or from whoever makes it. Only `src/main.gd`, `src/main.tscn` and `src/game/stage.*` know all parts.
 - Rooms, models and textures are made in Blender, not in code. Never edit `assets/rooms`, `assets/models` or `assets/textures` by hand: change the `.blend` in `art/` in place (the user edits them too) and run the exporter.
+- What only Forward+ can do goes into `src/desktop`, which the web version is built without. Nothing outside may name it: `main.gd` adds it as an `Addition`.
 - Everything that gravity can point at is on physics layers 1 and 2 (`Layers.GRAVITY`). Details and props never are.
 - Ask `PersonalGravity` and `GravityField` which way is down and which way leads somewhere. Nothing may assume that down is -Y.
 - New assets must be CC0 or CC-BY, and be listed in CREDITS.md and `data/credits.txt`.
@@ -18,6 +19,8 @@ Godot 4.8 (GDScript, `gl_compatibility`), for the web on GitHub Pages. README.md
 - `src/game`: the state of the game, the title, and the nodes that connect parts
 - `src/input`: devices write a `PlayerIntent`, the player only reads that
 - `src/ui`, `src/audio`, `src/effects`: show and play what the rest announces
+- `src/settings`: the player's choices, and the nodes that carry them out everywhere
+- `src/desktop`: real lamps, bounced light, reflections, haze and more effects, and a node for each graphics detail
 - `data/`: waves, sounds, credits
 
 ## Good to know
@@ -25,8 +28,13 @@ Godot 4.8 (GDScript, `gl_compatibility`), for the web on GitHub Pages. README.md
 - The web build has no threads, so sounds play as samples. Keep music loops short, as they are held in memory unpacked.
 - Phones can be slow: nothing may depend on a short frame. Use exact solutions (`exp`, `Spring`) instead of adding up steps.
 - Walls are bright: additive effects can't be seen on them. Mix in a strong colour instead.
-- Room light is baked. Rooms are on visual layer 2, so the headlight of the player's camera only lights things that move.
+- Room light is baked on the web, and on desktop with *Room light: Baked*. Otherwise the lamps in `assets/rooms/*_lamps.json` light the rooms, which come from the same `.blend`.
+- Godot gives colours to shaders differently in `gl_compatibility`. `web_colours.gdshaderinc` makes them look the same in both.
+- Bounced light (SDFGI) does not notice rooms that are hidden or shown, so on desktop rooms out of sight stay and move to visual layer 3, which no camera sees.
+- Headless runs count as `forward_plus`, so the tests have the desktop parts too.
+- Rooms are on visual layer 2, so the headlight of the player's camera only lights things that move.
 - Light maps are imported without loss, as lossy blocks show on softly lit props. `art/tools/denoise.py` cleans them along the surfaces of the room.
+- Exporting empties `@export` properties of the type `PackedStringArray` in scenes. Use `Array[String]`.
 - After adding a class with `class_name`, run `--import` once before the tests.
 - A dynamic `load()` needs a `# godot-ci: keep ...` comment, or the check in CI fails.
 - The picture goes behind the notch and the home bar of phones. Anything to read or touch near an edge goes inside a `SafeArea`.

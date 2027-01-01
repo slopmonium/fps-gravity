@@ -31,6 +31,9 @@
 [ext_resource type="PackedScene" path="res://src/ui/screens/end.tscn" id="29"]
 [ext_resource type="PackedScene" path="res://src/ui/screens/settings.tscn" id="30"]
 [ext_resource type="PackedScene" path="res://src/ui/screens/credits.tscn" id="31"]
+[ext_resource type="PackedScene" path="res://src/ui/screens/graphics.tscn" id="graphics"]
+[ext_resource type="Script" path="res://src/settings/game_window.gd" id="window"]
+[ext_resource type="Script" path="res://src/ui/curtain.gd" id="curtain"]
 [ext_resource type="Script" path="res://src/audio/speakers.gd" id="a1"]
 [ext_resource type="Resource" path="res://data/sounds.tres" id="a2"]
 [ext_resource type="Script" path="res://src/audio/music.gd" id="a3"]
@@ -85,11 +88,23 @@ hud = NodePath("../Interface/Hud")
 script = ExtResource("10")
 world = NodePath("../Stage/World")
 
+[node name="Window" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("window")
+
 [node name="AutoQuality" type="Node" parent="."]
 script = ExtResource("11")
 
 [node name="Interface" type="CanvasLayer" parent="."]
 process_mode = 3
+
+[node name="Curtain" type="ColorRect" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.027, 0.039, 0.067, 1)
+script = ExtResource("curtain")
 
 [node name="Hud" parent="Interface" instance=ExtResource("13")]
 process_mode = 1
@@ -139,6 +154,9 @@ layout_mode = 1
 layout_mode = 1
 
 [node name="Settings" parent="Interface/Screens" instance=ExtResource("30")]
+layout_mode = 1
+
+[node name="Graphics" parent="Interface/Screens" instance=ExtResource("graphics")]
 layout_mode = 1
 
 [node name="Credits" parent="Interface/Screens" instance=ExtResource("31")]

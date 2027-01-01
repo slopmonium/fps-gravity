@@ -95,6 +95,8 @@ func _on_chosen(action: StringName) -> void:
 			_resume()
 		&"Leave":
 			show_title()
+		&"Quit":
+			get_tree().quit()
 
 
 func _retry() -> void:

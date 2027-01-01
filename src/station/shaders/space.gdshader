@@ -1,15 +1,17 @@
 shader_type sky;
-// Space: stars, a planet with a lit edge, its ring, and the sun.
+// Space: stars, a planet with a lit edge, its ring, and the sun. All colours are sRGB.
+
+#include "web_colours.gdshaderinc"
 
 uniform vec3 to_sun = vec3(-0.604, 0.453, -0.655);
 uniform vec3 to_planet = vec3(-0.78, 0.02, -0.55);
 uniform vec3 planet_light = vec3(0.30, 0.62, 0.72); // Not the sun's: that would leave it dark.
 uniform float planet_size = 0.42; // The sine of half its width.
-uniform vec3 night : source_color = vec3(0.010, 0.016, 0.035);
-uniform vec3 haze : source_color = vec3(0.05, 0.10, 0.20);
-uniform vec3 land : source_color = vec3(0.90, 0.52, 0.30);
-uniform vec3 cloud : source_color = vec3(0.98, 0.86, 0.72);
-uniform vec3 air : source_color = vec3(0.35, 0.70, 1.0);
+uniform vec3 night = vec3(0.010, 0.016, 0.035);
+uniform vec3 haze = vec3(0.05, 0.10, 0.20);
+uniform vec3 land = vec3(0.90, 0.52, 0.30);
+uniform vec3 cloud = vec3(0.98, 0.86, 0.72);
+uniform vec3 air = vec3(0.35, 0.70, 1.0);
 
 float hash(vec3 p) {
 	p = fract(p * vec3(0.1031, 0.1030, 0.0973));
@@ -62,5 +64,5 @@ void sky() {
 	}
 	float near_sun = max(dot(way, sun), 0.0);
 	colour += vec3(1.0, 0.93, 0.8) * (smoothstep(0.9994, 0.9997, near_sun) * 6.0 + pow(near_sun, 900.0) * 0.9 + pow(near_sun, 40.0) * 0.12);
-	COLOR = colour;
+	COLOR = min(as_web_shows(colour), vec3(12.0));
 }

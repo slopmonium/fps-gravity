@@ -4,7 +4,7 @@ extends Node
 
 signal changed(key: StringName)
 
-enum Quality { LOW, MEDIUM, HIGH }
+enum Quality { LOW, MEDIUM, HIGH, ULTRA } ## The last one is only for computers.
 
 const PATH := "user://settings.cfg"
 
@@ -18,6 +18,16 @@ var _values: Dictionary[StringName, Variant] = {
 	&"quality": Quality.MEDIUM if OS.has_feature("web_android") or OS.has_feature("web_ios") else Quality.HIGH,
 	&"auto_quality": true,
 	&"calm_camera": false,
+	# Only for computers. The graphics presets set the last ones.
+	&"full_screen": true,
+	&"v_sync": true,
+	&"frame_limit": 0, # Pictures per second, 0 for any number.
+	&"resolution": 1.0, # Share of the screen's own.
+	&"shadows": 2,
+	&"room_light": 2,
+	&"reflections": 2,
+	&"haze": 2,
+	&"smooth_edges": 2,
 }
 
 
