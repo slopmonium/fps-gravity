@@ -54,9 +54,12 @@ func _process(_delta: float) -> void:
 	multimesh.visible_instance_count = _bolts.size()
 	for i in _bolts.size():
 		var bolt := _bolts[i]
-		var up := Vector3.UP if absf(bolt.velocity.normalized().y) < 0.95 else Vector3.RIGHT
-		multimesh.set_instance_transform(i, Transform3D(
-				Basis.looking_at(bolt.velocity, up), bolt.place + bolt.velocity * ahead))
+		multimesh.set_instance_transform(i, Transform3D(_along(bolt.velocity), bolt.place + bolt.velocity * ahead))
+
+
+## Points the bolt the way it flies. Its mesh is a capsule, which is long in Y.
+static func _along(velocity: Vector3) -> Basis:
+	return Basis(Quaternion(Vector3.UP, velocity.normalized()))
 
 
 func _meets_something(space: PhysicsDirectSpaceState3D, bolt: Bolt, delta: float) -> bool:
