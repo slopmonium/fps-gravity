@@ -14,6 +14,7 @@ var _stuck := 0.0
 var _heading := false
 var _idle := 0.0 ## Since the last thing that worked.
 var _wander := 0.0
+var _cornered := 0.0
 
 
 func _ready() -> void:
@@ -32,15 +33,19 @@ func _physics_process(delta: float) -> void:
 	_wander -= delta
 	if _idle > 10.0: # Whatever it is, try it from somewhere else.
 		_idle = 0.0
-		_wander = 2.0
-		player.view.look(Vector2(randf_range(-PI, PI), randf_range(-1.0, 1.0)))
-		player.intent.switch_gravity()
+		_escape()
 	if _wander > 0.0:
 		player.intent.move = Vector2(0, 1)
 	elif _heading:
 		_travel(delta)
 	else:
 		_fight(delta)
+
+
+func _escape() -> void:
+	_wander = 1.0
+	player.view.look(Vector2(randf_range(-PI, PI), randf_range(0.2, 1.0)))
+	player.intent.switch_gravity()
 
 
 func _fight(delta: float) -> void:
@@ -50,7 +55,13 @@ func _fight(delta: float) -> void:
 	_look_at(foe.heart.global_position)
 	if fmod(_time, 1.6) < delta:
 		_strafe = -_strafe
-	player.intent.move = Vector2(_strafe, 0.3)
+	# Keep some distance, as a person would, and jump to another wall when cornered.
+	var apart := foe.global_position.distance_to(player.global_position)
+	_cornered = _cornered + delta if apart < 5.0 else 0.0
+	if _cornered > 0.8:
+		_cornered = 0.0
+		_escape()
+	player.intent.move = Vector2(_strafe, clampf((apart - 9.0) * 0.3, -1.0, 1.0)).limit_length()
 	if foe.sees_target():
 		_blind = 0.0
 		player.intent.firing = player.get_node("Rifle/Heat").heat < 0.85
@@ -77,7 +88,10 @@ func _travel(delta: float) -> void:
 				_stuck = 0.0
 				player.intent.switch_gravity()
 		else: # Something is in between: go where the door is straight ahead.
-			_walk(player.gravity.field.way(player.global_position, door.global_position).slide(way))
+			if aimed and aimed.cylinder:
+				player.intent.move = Vector2(1, 0)
+			else:
+				_walk(player.gravity.field.way(player.global_position, door.global_position).slide(way))
 			if _stuck > 2.0:
 				_stuck = 0.0
 				player.intent.jump()

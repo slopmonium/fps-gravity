@@ -5,7 +5,7 @@ extends Node3D
 signal taken
 
 @export var pickup: PackedScene
-@export var per_wave := 2
+@export var per_wave := 3
 
 
 func lay_out(room: Room) -> void:

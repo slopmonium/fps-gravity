@@ -13,9 +13,9 @@ at_once = 7
 
 [sub_resource type="Resource" id="wave_2"]
 script = ExtResource("2")
-drones = 5
-walkers = 4
-turrets = 2
+drones = 4
+walkers = 3
+turrets = 1
 wardens = 1
 at_once = 6
 

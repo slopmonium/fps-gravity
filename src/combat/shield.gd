@@ -7,7 +7,7 @@ signal broke
 signal recharging
 
 @export var most := 60.0
-@export var delay := 3.0
+@export var delay := 2.5
 @export var recharge := 25.0 ## Per second.
 
 var current: float

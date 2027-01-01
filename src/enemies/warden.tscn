@@ -45,7 +45,7 @@ shape = SubResource("body")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2")
-most = 1700.0
+most = 1400.0
 
 [node name="Armour" type="Node" parent="." node_paths=PackedStringArray("health", "boxes")]
 script = ExtResource("3")
@@ -61,7 +61,8 @@ robot = NodePath("..")
 gravity = NodePath("../Gravity")
 locomotion = SubResource("walk")
 close = 3.4
-bite_damage = 20.0
+bite_damage = 15.0
+bite_pause = 2.0
 leap_warning = 0.9
 leap_pause = 7.0
 
@@ -119,7 +120,7 @@ burst = 2
 burst_gap = 0.45
 pause = 3.0
 warning = 0.6
-damage = 10.0
+damage = 8.0
 speed = 14.0
 spread = 0.5
 fan = 5
@@ -136,13 +137,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.494, 0.33, -1.45)
 script = ExtResource("6")
 robot = NodePath("..")
 muzzles = [NodePath("../Muzzle1"), NodePath("../Muzzle2")]
-burst = 8
+burst = 6
+lead = 0.3
 burst_gap = 0.1
-pause = 2.6
+pause = 3.0
 warning = 0.4
 damage = 6.0
 speed = 22.0
-spread = 2.2
+spread = 3.5
 reach = 60.0
 
 [node name="Slam" type="Node" parent="." node_paths=PackedStringArray("robot")]
