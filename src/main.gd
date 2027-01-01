@@ -12,10 +12,12 @@ extends Node
 
 
 func _ready() -> void:
-	_devices.changed.connect(_hud.arrange)
+	_devices.changed.connect(_arrange_for)
 	_devices.serve(_stage.player.intent)
-	_hud.arrange(_devices.is_touch)
+	_arrange_for(_devices.is_touch)
 	_hud.follow(_stage.player, _stage.rifle, _battle, _score)
+	_flow.entered.connect(func(state: GameFlow.State) -> void:
+		_hud.visible = state == GameFlow.State.PLAYING or state == GameFlow.State.FALLEN)
 	_touch.pause_pressed.connect(_flow.pause)
 	($Interface/TurnHint as TurnHint).shown.connect(_flow.pause)
 	($PointerWatch as PointerWatch).lost.connect(_flow.pause)
@@ -24,5 +26,6 @@ func _ready() -> void:
 	_run.room_entered.connect(func(_index: int, _plan: RoomPlan) -> void: _score.mark())
 
 
-func _process(_delta: float) -> void:
-	_hud.visible = _flow.state == GameFlow.State.PLAYING or _flow.state == GameFlow.State.FALLEN
+func _arrange_for(touch: bool) -> void:
+	_hud.arrange(touch)
+	_stage.aim_assist.enabled = touch

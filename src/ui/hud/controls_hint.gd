@@ -3,7 +3,7 @@ extends Label
 ## Says which keys to use until the player has switched gravity for the first time.
 
 const DESKTOP := "WASD to move, mouse to aim and fire, Space to jump\nE to fall towards the surface you look at"
-const TOUCH := "Left thumb moves, right thumb looks\nThe arrow button makes you fall towards the surface you look at"
+const TOUCH := "Left thumb moves, right thumb looks\nArrow button: fall towards what you look at"
 const NOT_CAUGHT := "Click to take control"
 
 var _touch := false

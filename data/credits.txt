@@ -1,2 +1,13 @@
-[b]Antinormal[/b]
-Made with the Godot Engine and Blender.
+[font_size=26][b]Music[/b][/font_size]
+"Floating Cities" and "Voltaic" by Kevin MacLeod ([url=https://incompetech.com]incompetech.com[/url])
+Licensed under [url=https://creativecommons.org/licenses/by/4.0/]Creative Commons: By Attribution 4.0[/url]. Both were cut into loops.
+
+[font_size=26][b]Sounds[/b][/font_size]
+Mixed from Sci-Fi Sounds, Interface Sounds, Digital Audio and Impact Sounds by [url=https://kenney.nl]Kenney[/url] (CC0).
+
+[font_size=26][b]Typeface[/b][/font_size]
+Saira Semi Condensed by the Saira Project Authors, under the SIL Open Font License 1.1.
+
+[font_size=26][b]Made with[/b][/font_size]
+[url=https://godotengine.org]Godot Engine[/url], by Juan Linietsky, Ariel Manzur and contributors, under the [url=https://godotengine.org/license]MIT License[/url].
+[url=https://www.blender.org]Blender[/url], for the station, the robots, the rifle and the light.

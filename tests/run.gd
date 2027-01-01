@@ -33,4 +33,4 @@ func _run() -> void:
 			case.queue_free()
 			await process_frame
 	print("%d passed, %d failed" % [passed, failed])
-	quit(1 if failed else 0)
+	quit(1 if failed or passed == 0 else 0)

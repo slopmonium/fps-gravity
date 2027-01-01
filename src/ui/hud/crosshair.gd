@@ -41,13 +41,14 @@ func _draw() -> void:
 	var gap := 7.0 + _heat * 9.0
 	var colour := Palette.DANGER if _locked else Palette.ICE
 	for way: Vector2 in [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]:
-		draw_line(at + way * gap, at + way * (gap + 8.0), Color(Palette.NIGHT, 0.5), 4.0)
+		draw_line(at + way * gap, at + way * (gap + 8.0), Color(Palette.NIGHT, 0.75), 5.0)
 		draw_line(at + way * gap, at + way * (gap + 8.0), colour, 2.0)
-	draw_circle(at, 1.6, colour)
+	draw_circle(at, 3.2, Color(Palette.NIGHT, 0.75))
+	draw_circle(at, 1.8, colour)
 	if _heat > 0.01:
 		var from := deg_to_rad(50.0)
 		var hot := Palette.DANGER if _locked else Palette.ICE.lerp(Palette.DANGER, _heat * _heat)
-		draw_arc(at, 40.0, -from, from, 24, Color(Palette.ICE, 0.16), 4.0, true)
+		draw_arc(at, 40.0, -from, from, 24, Color(Palette.NIGHT, 0.5), 7.0, true)
 		draw_arc(at, 40.0, from, from - 2.0 * from * _heat, 24, hot, 4.0, true)
 	if _hit > 0.0:
 		var spread := 9.0 + 8.0 * (1.0 - _hit / HIT_TIME)

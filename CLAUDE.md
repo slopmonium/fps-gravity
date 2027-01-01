@@ -1,0 +1,30 @@
+# Antinormal
+
+Godot 4.8 (GDScript, `gl_compatibility`), for the web on GitHub Pages. README.md says how to run, test, export art and build.
+
+## Rules
+
+- Code follows single responsibility and low coupling. A node does one thing, emits signals, and gets what it needs through `@export` or from whoever makes it. Only `src/main.gd`, `src/main.tscn` and `src/game/stage.*` know all parts.
+- Rooms, models and textures are made in Blender, not in code. Never edit `assets/rooms`, `assets/models` or `assets/textures` by hand: change the `.blend` in `art/` in place (the user edits them too) and run the exporter.
+- Everything that gravity can point at is on physics layers 1 and 2 (`Layers.GRAVITY`). Details and props never are.
+- Ask `PersonalGravity` and `GravityField` which way is down and which way leads somewhere. Nothing may assume that down is -Y.
+- New assets must be CC0 or CC-BY, and be listed in CREDITS.md and `data/credits.txt`.
+
+## Where things are
+
+- `src/gravity`: the gimmick, without any game around it
+- `src/player`, `src/weapon`, `src/combat`, `src/enemies`, `src/pickups`, `src/station`: things in the world
+- `src/run`: waves, rooms in order, score, records
+- `src/game`: the state of the game, the title, and the nodes that connect parts
+- `src/input`: devices write a `PlayerIntent`, the player only reads that
+- `src/ui`, `src/audio`, `src/effects`: show and play what the rest announces
+- `data/`: waves, sounds, credits
+
+## Good to know
+
+- The web build has no threads, so sounds play as samples. Keep music loops short, as they are held in memory unpacked.
+- Phones can be slow: nothing may depend on a short frame. Use exact solutions (`exp`, `Spring`) instead of adding up steps.
+- Walls are bright: additive effects can't be seen on them. Mix in a strong colour instead.
+- Room light is baked. Rooms are on visual layer 2, so the headlight of the player's camera only lights things that move.
+- After adding a class with `class_name`, run `--import` once before the tests.
+- A dynamic `load()` needs a `# godot-ci: keep ...` comment, or the check in CI fails.

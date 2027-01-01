@@ -2,6 +2,8 @@ class_name GameFlow
 extends Node
 ## What the game is doing: showing the title, playing, paused, or over. Opens the menus and obeys them.
 
+signal entered(state: State)
+
 enum State { TITLE, PLAYING, PAUSED, FALLEN, OVER }
 
 const FALL_TIME := 1.4 ## From the last blow to the menu.
@@ -70,6 +72,7 @@ func _resume() -> void:
 
 func _enter(next: State) -> void:
 	state = next
+	entered.emit(state)
 	get_tree().paused = state == State.PAUSED or state == State.OVER
 	devices.enabled = state == State.PLAYING
 	if state != State.PLAYING and state != State.FALLEN:

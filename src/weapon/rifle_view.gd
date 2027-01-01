@@ -3,7 +3,7 @@ extends Node3D
 ## The rifle and the hands that hold it, as the player sees them.
 
 const HEAT_MATERIAL := "heat"
-const VIEW := 62.0 ## Degrees from top to bottom.
+const VIEW := 68.0 ## Degrees from top to bottom.
 
 @export var rifle: Rifle
 @export var heat: HeatGauge
@@ -14,8 +14,7 @@ var _home: Vector3
 var _sway := Vector2.ZERO
 var _last_way := Basis.IDENTITY
 var _stride := 0.0
-var _dip := 0.0
-var _dip_speed := 0.0
+var _dip := Spring.new(11.0)
 
 @onready var _moves: AnimationPlayer = find_child("AnimationPlayer", true, false)
 @onready var _muzzle: Node3D = $Muzzle
@@ -29,7 +28,7 @@ func _ready() -> void:
 	heat.overheated.connect(func() -> void: _play("vent"))
 	heat.changed.connect(_on_heat)
 	player.gravity_switched.connect(func(_target: GravityTarget) -> void: _play("switch"))
-	player.landed.connect(func(speed: float) -> void: _dip_speed -= clampf(speed * 0.05, 0.1, 1.0))
+	player.landed.connect(func(speed: float) -> void: _dip.push(-clampf(speed * 0.05, 0.1, 1.0)))
 	_moves.animation_finished.connect(func(_which: StringName) -> void: _moves.play("idle", 0.2))
 	raise()
 
@@ -57,10 +56,9 @@ func _process(delta: float) -> void:
 	var pace := player.velocity.slide(player.up_direction).length() if player.is_on_floor() else 0.0
 	_stride += pace * delta * 1.35
 	var bob := Vector3(cos(_stride) * 0.006, -absf(sin(_stride)) * 0.008, 0) * minf(1.0, pace / 6.0)
-	_dip_speed += (-_dip * 140.0 - _dip_speed * 16.0) * delta
-	_dip += _dip_speed * delta
-	position = _home + (bob + Vector3(_sway.x * 0.25, _dip * 0.25 - _sway.y * 0.25, 0)) * calm
-	rotation = Vector3(-_sway.y + _dip * 0.5, -_sway.x, _sway.x * 0.8) * calm
+	var dip := _dip.step(delta)
+	position = _home + (bob + Vector3(_sway.x * 0.25, dip * 0.25 - _sway.y * 0.25, 0)) * calm
+	rotation = Vector3(-_sway.y + dip * 0.5, -_sway.x, _sway.x * 0.8) * calm
 
 
 func _play(move: String) -> void:

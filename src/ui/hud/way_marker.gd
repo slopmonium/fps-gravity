@@ -51,4 +51,5 @@ func _draw() -> void:
 	else:
 		var camera := get_viewport().get_camera_3d()
 		var metres := "%d m" % roundi(camera.global_position.distance_to(goal))
+		draw_string_outline(get_theme_default_font(), _place + Vector2(-40, r + 24.0), metres, HORIZONTAL_ALIGNMENT_CENTER, 80, 18, 7, Color(Palette.NIGHT, 0.85))
 		draw_string(get_theme_default_font(), _place + Vector2(-40, r + 24.0), metres, HORIZONTAL_ALIGNMENT_CENTER, 80, 18, Palette.ICE)

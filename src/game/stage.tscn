@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://src/station/station_view.gd" id="14"]
 [ext_resource type="Script" path="res://src/station/rescue.gd" id="15"]
 [ext_resource type="Environment" path="res://src/station/space.tres" id="16"]
+[ext_resource type="Script" path="res://src/game/warm_up.gd" id="warm"]
 
 [node name="Stage" type="Node3D"]
 script = ExtResource("1")
@@ -63,3 +64,15 @@ station = NodePath("../Station")
 script = ExtResource("15")
 station = NodePath("../Station")
 player = NodePath("../Player")
+
+[node name="Headlight" type="DirectionalLight3D" parent="TitleCamera"]
+transform = Transform3D(0.819, -0.329, 0.47, 0, 0.819, 0.574, -0.574, -0.47, 0.671, 0, 0, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 0.9
+light_cull_mask = 1
+
+[node name="WarmUp" type="Node3D" parent="." node_paths=PackedStringArray("effects", "camera")]
+script = ExtResource("warm")
+things = Array[PackedScene]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("7")])
+effects = NodePath("../Effects")
+camera = NodePath("../TitleCamera")

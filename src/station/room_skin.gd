@@ -21,7 +21,10 @@ static func tile_of(material: Material) -> String:
 func _ready() -> void:
 	if Engine.is_editor_hint() and not is_inside_tree():
 		return
+	# Both are imported pictures of this project.
+	# godot-ci: keep none
 	var light: Texture2D = load(pictures + "_light.webp")
+	# godot-ci: keep none
 	var around: Texture2D = load(pictures + "_around.webp")
 	for surface in surfaces:
 		surface.set_shader_parameter("light_map", light)

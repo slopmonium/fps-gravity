@@ -37,7 +37,7 @@ blend_mode = 1
 shading_mode = 0
 albedo_color = Color(0.45, 0.88, 1, 0.9)
 use_fov_override = true
-fov_override = 62.0
+fov_override = 68.0
 use_z_clip_scale = true
 z_clip_scale = 0.25
 
@@ -118,8 +118,14 @@ script = ExtResource("18")
 player = NodePath("../..")
 rifle = NodePath("..")
 
+[node name="Headlight" type="DirectionalLight3D" parent="View/Camera"]
+transform = Transform3D(0.819, -0.329, 0.47, 0, 0.819, 0.574, -0.574, -0.47, 0.671, 0, 0, 0)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 0.9
+light_cull_mask = 1
+
 [node name="Hands" type="Node3D" parent="View/Camera" node_paths=PackedStringArray("rifle", "heat", "player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.17, -0.34)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, -0.22, -0.5)
 script = ExtResource("13")
 rifle = NodePath("../../../Rifle")
 heat = NodePath("../../../Rifle/Heat")

@@ -1,14 +1,15 @@
 shader_type spatial;
-render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
 // A ball of fire that turns into a thin shell while it fades.
 
-uniform vec3 hot : source_color = vec3(1.0, 0.85, 0.7);
-uniform vec3 cold : source_color = vec3(1.0, 0.18, 0.3);
+uniform vec3 hot : source_color = vec3(1.0, 0.95, 0.75);
+uniform vec3 cold : source_color = vec3(1.0, 0.3, 0.12);
 
 void fragment() {
 	float left = ALPHA; // Falls from 1 to 0, as the node gets more transparent.
 	float edge = 1.0 - abs(dot(NORMAL, VIEW));
-	float shell = mix(pow(edge, 3.0), 1.0, left * left);
-	ALBEDO = mix(cold, hot, left * left) * 1.6;
-	ALPHA = shell * left;
+	float fire = left * left;
+	float shell = mix(pow(edge, 2.5), 1.0, fire);
+	ALBEDO = mix(cold, hot, clamp(fire * 1.5 - edge, 0.0, 1.0)) * 1.3;
+	ALPHA = clamp(shell * left * 1.2, 0.0, 1.0);
 }

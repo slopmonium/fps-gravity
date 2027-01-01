@@ -9,6 +9,7 @@ extends Node3D
 @onready var supplies: Supplies = $Supplies
 @onready var robots: RobotFactory = $Robots
 @onready var rifle: Rifle = $Player/Rifle
+@onready var aim_assist: AimAssist = $Player/AimAssist
 @onready var hands: RifleView = $Player/View/Camera/Hands
 @onready var camera: CameraFeel = $Player/View/Camera
 @onready var _title_camera: Camera3D = $TitleCamera

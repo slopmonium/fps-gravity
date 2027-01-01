@@ -1,6 +1,6 @@
 .godot/
 dist/
+build/templates/
+__pycache__/
 *.blend1
 *.blend2
-__pycache__/
-build/templates/

@@ -41,7 +41,7 @@ func _would_turn(target: GravityTarget) -> bool:
 
 
 func _lay(target: GravityTarget) -> void:
-	var size := clampf(player.global_position.distance_to(target.point) * 0.09, 0.5, 2.0)
+	var size := clampf(player.global_position.distance_to(target.point) * 0.14, 0.7, 3.5)
 	var ahead := player.view.heading().slide(target.normal)
 	if ahead.length_squared() < 0.01:
 		ahead = player.view.global_basis.y.slide(target.normal)
@@ -55,4 +55,4 @@ func _wrap(target: GravityTarget) -> void:
 	var middle := tube.global_position + axis * (target.point - tube.global_position).dot(axis)
 	var basis := tube.global_basis.orthonormalized() * Basis(Vector3.UP, Time.get_ticks_msec() * 0.0006)
 	var wide := tube.radius + 0.12
-	_band.global_transform = Transform3D(basis.scaled_local(Vector3(wide, 1.5, wide)), middle)
+	_band.global_transform = Transform3D(basis.scaled_local(Vector3(wide, 2.4, wide)), middle)
