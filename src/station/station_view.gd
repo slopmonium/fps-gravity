@@ -1,13 +1,12 @@
 class_name StationView
 extends Node
-## Hides the rooms that cannot be seen from where the player is, which saves most of the drawing.
+## Hides the rooms that cannot be seen from where the camera is, which saves most of the drawing.
 
 @export var station: Station
-@export var eye: Node3D
 
 
 func _process(_delta: float) -> void:
-	var place := eye.global_position
+	var place := get_viewport().get_camera_3d().global_position
 	var seen: Dictionary[Room, bool] = {}
 	for i in station.rooms.size():
 		var room := station.rooms[i]
@@ -30,7 +29,7 @@ func _process(_delta: float) -> void:
 			if open:
 				seen[room] = true
 	if seen.is_empty():
-		return # Outside: leave things as they are until the player is back.
+		return # Outside: leave things as they are until the camera is back.
 	for area: Room in station.rooms + station.corridors:
 		area.visible = seen.has(area)
 	for i in station.doors.size():

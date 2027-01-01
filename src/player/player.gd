@@ -64,6 +64,13 @@ func place(where: Transform3D) -> void:
 	reset_physics_interpolation()
 
 
+## Starts over somewhere, in good health.
+func revive(where: Transform3D) -> void:
+	place(where)
+	health.refill()
+	shield.refill()
+
+
 func is_airborne() -> bool:
 	return _since_ground > COYOTE_TIME
 

@@ -1,0 +1,89 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://src/ui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://src/ui/screens/title_screen.gd" id="script"]
+[ext_resource type="Script" path="res://src/ui/screens/wordmark.gd" id="mark"]
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.027, 0.039, 0.067, 0.82, 0.027, 0.039, 0.067, 0.41, 0.027, 0.039, 0.067, 0)
+
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("fade")
+width = 64
+height = 4
+
+[node name="Title" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Shade" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("shade")
+expand_mode = 1
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = 30.0
+offset_right = 570.0
+offset_bottom = -30.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Wordmark" type="Control" parent="Column"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("mark")
+
+[node name="Gap" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Actions" type="VBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Play" type="Button" parent="Column/Actions"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Play"
+alignment = 0
+
+[node name="Endless" type="Button" parent="Column/Actions"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Endless"
+alignment = 0
+
+[node name="Settings" type="Button" parent="Column/Actions"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Settings"
+alignment = 0
+
+[node name="Credits" type="Button" parent="Column/Actions"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Credits"
+alignment = 0
+
+[node name="Gap2" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Best" type="Label" parent="Column"]
+layout_mode = 2
+theme_type_variation = &"Quiet"

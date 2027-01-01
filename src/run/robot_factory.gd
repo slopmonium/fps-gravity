@@ -1,6 +1,6 @@
 class_name RobotFactory
 extends Node3D
-## Makes robots, ready to fight the player. They become its children.
+## Makes robots, ready to fight the player, and takes the broken ones away. They become its children.
 
 @export var kinds: Dictionary[StringName, PackedScene] = {}
 @export var player: Player
@@ -14,6 +14,7 @@ func make(kind: StringName, where: Transform3D) -> Robot:
 	add_child(robot)
 	robot.global_transform = where
 	robot.reset_physics_interpolation()
+	robot.destroyed.connect(func(gone: Robot) -> void: gone.queue_free())
 	effects.appearance(where)
 	return robot
 

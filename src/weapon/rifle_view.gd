@@ -3,6 +3,7 @@ extends Node3D
 ## The rifle and the hands that hold it, as the player sees them.
 
 const HEAT_MATERIAL := "heat"
+const VIEW := 62.0 ## Degrees from top to bottom.
 
 @export var rifle: Rifle
 @export var heat: HeatGauge
@@ -38,8 +39,12 @@ func raise() -> void:
 	_moves.play("raise")
 
 
+## Where the muzzle appears to be in the world, which is drawn with a wider view than the rifle.
 func muzzle() -> Vector3:
-	return _muzzle.global_position
+	var camera := get_viewport().get_camera_3d()
+	var place := camera.to_local(_muzzle.global_position)
+	var wider := tan(deg_to_rad(camera.fov * 0.5)) / tan(deg_to_rad(VIEW * 0.5))
+	return camera.to_global(Vector3(place.x * wider, place.y * wider, place.z))
 
 
 func _process(delta: float) -> void:
@@ -87,7 +92,7 @@ func _prepare_materials() -> void:
 			material.use_z_clip_scale = true
 			material.z_clip_scale = 0.25
 			material.use_fov_override = true
-			material.fov_override = 62.0
+			material.fov_override = VIEW
 			if material.resource_name == HEAT_MATERIAL:
 				material.emission_enabled = true
 				_heat_light = material

@@ -8,6 +8,10 @@ signal changed(touch: bool)
 @export var touch: TouchControls
 
 var is_touch := false
+var enabled := false: ## Whether the player can act at all.
+	set(value):
+		enabled = value
+		_hand_over()
 
 var _intent: PlayerIntent
 
@@ -32,8 +36,12 @@ func _input(event: InputEvent) -> void:
 
 func _use_touch(yes: bool) -> void:
 	is_touch = yes
+	_hand_over()
+	changed.emit(yes)
+
+
+func _hand_over() -> void:
 	if _intent:
 		_intent.clear()
-	desktop.process_mode = Node.PROCESS_MODE_DISABLED if yes else Node.PROCESS_MODE_INHERIT
-	touch.active = yes
-	changed.emit(yes)
+	desktop.process_mode = Node.PROCESS_MODE_INHERIT if enabled and not is_touch else Node.PROCESS_MODE_DISABLED
+	touch.active = enabled and is_touch

@@ -2,7 +2,7 @@ class_name AimAssist
 extends Node
 ## Mild help for thumbs: slows the view down over robots and bends shots that barely miss.
 
-const TARGETS := &"robots"
+const TARGETS := &"targets" ## The group of all things worth aiming at.
 
 @export var enabled := false
 @export var bend_angle := 2.2 ## Degrees off at which a shot still hits.
@@ -31,9 +31,9 @@ func ease_look(from: Vector3, way: Vector3) -> float:
 
 func _nearest(from: Vector3, way: Vector3, widest: float) -> Node3D:
 	var best: Node3D = null
-	for robot: Node3D in get_tree().get_nodes_in_group(TARGETS):
-		var angle := way.angle_to(from.direction_to(robot.global_position))
-		if angle < widest and Sight.is_clear(robot.get_world_3d(), from, robot.global_position):
+	for target: Node3D in get_tree().get_nodes_in_group(TARGETS):
+		var angle := way.angle_to(from.direction_to(target.global_position))
+		if angle < widest and Sight.is_clear(target.get_world_3d(), from, target.global_position):
 			widest = angle
-			best = robot
+			best = target
 	return best

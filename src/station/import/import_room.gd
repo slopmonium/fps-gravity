@@ -2,6 +2,7 @@
 extends EditorScenePostImport
 ## Turns an imported room into the game's nodes. The kinds were set by art/tools/export_room.py.
 
+const LOOKS_LAYER := 2 ## Rooms have their light baked in. This keeps lamps for movable things off them.
 const LAYERS: Dictionary[String, int] = {
 	"Structure": Layers.STRUCTURE,
 	"Glass": Layers.STRUCTURE,
@@ -60,6 +61,7 @@ func _add_mesh(room: Room, title: String, source: MeshInstance3D) -> void:
 	var looks := MeshInstance3D.new()
 	looks.name = title
 	looks.mesh = source.mesh
+	looks.layers = LOOKS_LAYER
 	looks.transform = source.transform
 	looks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_add(room, looks, room)

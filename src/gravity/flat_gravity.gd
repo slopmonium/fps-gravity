@@ -16,3 +16,7 @@ static func onto(normal: Vector3) -> FlatGravity:
 
 func down_at(_place: Vector3) -> Vector3:
 	return _down
+
+
+func way(from: Vector3, to: Vector3) -> Vector3:
+	return (to - from).slide(_down)

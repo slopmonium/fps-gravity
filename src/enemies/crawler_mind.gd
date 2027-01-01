@@ -34,7 +34,7 @@ func _physics_process(delta: float) -> void:
 	if robot.awake:
 		_think_of_leaping(to_player, down, delta)
 		if _letting_go < 0.0:
-			wish = _way_ahead(to_player, down)
+			wish = _way_ahead(down)
 		_bite(to_player, delta)
 	_move(wish, down, delta)
 	_face(wish if wish != Vector3.ZERO else to_player, down, delta)
@@ -64,8 +64,8 @@ func _think_of_leaping(to_player: Vector3, down: Vector3, delta: float) -> void:
 		leaping.emit(leap_warning)
 
 
-func _way_ahead(to_player: Vector3, down: Vector3) -> Vector3:
-	var along := to_player.slide(down)
+func _way_ahead(down: Vector3) -> Vector3:
+	var along := gravity.field.way(robot.global_position, robot.target.global_position)
 	if along.length() < close:
 		return Vector3.ZERO
 	var way := along.normalized()

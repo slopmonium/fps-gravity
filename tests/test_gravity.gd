@@ -54,3 +54,12 @@ func test_switch_has_a_cooldown() -> void:
 	check(not gravity.switch_to(FlatGravity.new(Vector3.LEFT)), "too soon")
 	await physics(20)
 	check(gravity.switch_to(FlatGravity.new(Vector3.LEFT)), "after a moment")
+
+
+func test_way_leads_around_a_cylinder() -> void:
+	var field := CylinderGravity.new(Vector3.ZERO, Vector3.UP)
+	var way := field.way(Vector3(2, 0, 0), Vector3(-2, 3, -0.01))
+	near(way.y, 3.0, "along the axis")
+	near(Vector2(way.x, way.z).length(), PI * 2.0, "half way around", 0.02)
+	check(way.z < 0.0, "the shorter way around")
+	near(FlatGravity.new(Vector3.DOWN).way(Vector3.ZERO, Vector3(1, 5, 2)), Vector3(1, 0, 2), "on a flat floor")

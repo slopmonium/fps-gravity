@@ -6,6 +6,7 @@ signal destroyed(robot: Robot)
 
 @export var points := 100
 @export var size := 1.0 ## How big a bang it makes.
+@export var heart: Node3D ## What to aim at, if not its origin.
 @export var title := "" ## Shown above a health bar, for those that matter.
 
 var target: Player
@@ -17,7 +18,9 @@ var awake := false ## Robots do nothing until they have fully appeared.
 
 
 func _ready() -> void:
-	add_to_group(AimAssist.TARGETS)
+	if heart == null:
+		heart = self
+	heart.add_to_group(AimAssist.TARGETS)
 	health.died.connect(_on_died)
 
 
@@ -29,10 +32,10 @@ func enlist(against: Player, arsenal: Bolts) -> void:
 
 ## Whether the robot can see the player.
 func sees_target() -> bool:
-	return Sight.is_clear(get_world_3d(), global_position, target.view.global_position)
+	return Sight.is_clear(get_world_3d(), heart.global_position, target.view.global_position)
 
 
 func _on_died() -> void:
 	awake = false
-	remove_from_group(AimAssist.TARGETS)
+	heart.remove_from_group(AimAssist.TARGETS)
 	destroyed.emit(self)

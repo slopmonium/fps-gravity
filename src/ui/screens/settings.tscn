@@ -1,0 +1,281 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://src/ui/theme.tres" id="theme"]
+[ext_resource type="Script" path="res://src/ui/screens/settings_screen.gd" id="script"]
+[ext_resource type="Script" path="res://src/ui/rows/setting_slider.gd" id="slider"]
+[ext_resource type="Script" path="res://src/ui/rows/setting_toggle.gd" id="toggle"]
+[ext_resource type="Script" path="res://src/ui/rows/quality_row.gd" id="quality"]
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.027, 0.039, 0.067, 0.94, 0.027, 0.039, 0.067, 0.87, 0.027, 0.039, 0.067, 0.8)
+
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("fade")
+width = 64
+height = 4
+
+[sub_resource type="ButtonGroup" id="choices"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="Shade" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("shade")
+expand_mode = 1
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 90.0
+offset_top = 30.0
+offset_right = 850.0
+offset_bottom = -30.0
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Title" type="Label" parent="Column"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+text = "Settings"
+
+[node name="MouseSpeed" type="HBoxContainer" parent="Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("slider")
+key = &"mouse_speed"
+
+[node name="Name" type="Label" parent="Column/MouseSpeed"]
+layout_mode = 2
+text = "Mouse speed"
+custom_minimum_size = Vector2(230, 0)
+
+[node name="Slider" type="HSlider" parent="Column/MouseSpeed"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = 0.2
+max_value = 3.0
+step = 0.05
+value = 0.2
+
+[node name="Value" type="Label" parent="Column/MouseSpeed"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+horizontal_alignment = 2
+
+[node name="TouchSpeed" type="HBoxContainer" parent="Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("slider")
+key = &"touch_speed"
+
+[node name="Name" type="Label" parent="Column/TouchSpeed"]
+layout_mode = 2
+text = "Touch speed"
+custom_minimum_size = Vector2(230, 0)
+
+[node name="Slider" type="HSlider" parent="Column/TouchSpeed"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = 0.2
+max_value = 3.0
+step = 0.05
+value = 0.2
+
+[node name="Value" type="Label" parent="Column/TouchSpeed"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+horizontal_alignment = 2
+
+[node name="FieldOfView" type="HBoxContainer" parent="Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("slider")
+key = &"field_of_view"
+format = "%d°"
+shown_as = 1.0
+
+[node name="Name" type="Label" parent="Column/FieldOfView"]
+layout_mode = 2
+text = "Field of view"
+custom_minimum_size = Vector2(230, 0)
+
+[node name="Slider" type="HSlider" parent="Column/FieldOfView"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = 65.0
+max_value = 105.0
+step = 1.0
+value = 65.0
+
+[node name="Value" type="Label" parent="Column/FieldOfView"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+horizontal_alignment = 2
+
+[node name="Sound" type="HBoxContainer" parent="Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("slider")
+key = &"sound_volume"
+
+[node name="Name" type="Label" parent="Column/Sound"]
+layout_mode = 2
+text = "Sound"
+custom_minimum_size = Vector2(230, 0)
+
+[node name="Slider" type="HSlider" parent="Column/Sound"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 0.0
+
+[node name="Value" type="Label" parent="Column/Sound"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+horizontal_alignment = 2
+
+[node name="Music" type="HBoxContainer" parent="Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("slider")
+key = &"music_volume"
+
+[node name="Name" type="Label" parent="Column/Music"]
+layout_mode = 2
+text = "Music"
+custom_minimum_size = Vector2(230, 0)
+
+[node name="Slider" type="HSlider" parent="Column/Music"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 0.0
+
+[node name="Value" type="Label" parent="Column/Music"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 0)
+horizontal_alignment = 2
+
+[node name="InvertY" type="HBoxContainer" parent="Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("toggle")
+key = &"invert_y"
+
+[node name="Name" type="Label" parent="Column/InvertY"]
+layout_mode = 2
+text = "Invert up and down"
+custom_minimum_size = Vector2(230, 0)
+
+[node name="Switch" type="Button" parent="Column/InvertY"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Off"
+
+[node name="CalmCamera" type="HBoxContainer" parent="Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("toggle")
+key = &"calm_camera"
+
+[node name="Name" type="Label" parent="Column/CalmCamera"]
+layout_mode = 2
+text = "Calm camera"
+custom_minimum_size = Vector2(230, 0)
+
+[node name="Switch" type="Button" parent="Column/CalmCamera"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Off"
+
+[node name="Quality" type="HBoxContainer" parent="Column"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_constants/separation = 18
+script = ExtResource("quality")
+
+[node name="Name" type="Label" parent="Column/Quality"]
+layout_mode = 2
+text = "Graphics"
+custom_minimum_size = Vector2(230, 0)
+
+[node name="Choices" type="HBoxContainer" parent="Column/Quality"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Auto" type="Button" parent="Column/Quality/Choices"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Auto"
+toggle_mode = true
+button_group = SubResource("choices")
+
+[node name="Low" type="Button" parent="Column/Quality/Choices"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Low"
+toggle_mode = true
+button_group = SubResource("choices")
+
+[node name="Medium" type="Button" parent="Column/Quality/Choices"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Medium"
+toggle_mode = true
+button_group = SubResource("choices")
+
+[node name="High" type="Button" parent="Column/Quality/Choices"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "High"
+toggle_mode = true
+button_group = SubResource("choices")
+
+[node name="Gap" type="Control" parent="Column"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Actions" type="VBoxContainer" parent="Column"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Back" type="Button" parent="Column/Actions"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Back"
+alignment = 0

@@ -18,5 +18,12 @@ func down_at(place: Vector3) -> Vector3:
 	return -from_axis.normalized()
 
 
+func way(from: Vector3, to: Vector3) -> Vector3:
+	var out := -down_at(from)
+	var angle := out.signed_angle_to(-down_at(to), _axis)
+	var around := _axis.cross(out) * angle * (from - _origin).slide(_axis).length()
+	return around + (to - from).project(_axis)
+
+
 func _any_across() -> Vector3:
 	return _axis.cross(Vector3.UP if absf(_axis.y) < 0.9 else Vector3.RIGHT).normalized()
