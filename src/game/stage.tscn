@@ -71,8 +71,9 @@ light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 0.9
 light_cull_mask = 1
 
-[node name="WarmUp" type="Node3D" parent="." node_paths=PackedStringArray("effects", "camera")]
+[node name="WarmUp" type="Node3D" parent="." node_paths=PackedStringArray("effects", "bolts", "camera")]
 script = ExtResource("warm")
 things = Array[PackedScene]([ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("7")])
 effects = NodePath("../Effects")
+bolts = NodePath("../Bolts")
 camera = NodePath("../TitleCamera")
