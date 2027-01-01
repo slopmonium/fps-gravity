@@ -1,4 +1,4 @@
-"""Reads and writes picture files as arrays of height x width x 3, top row first."""
+"""Reads and writes picture files as arrays of height x width x colours, top row first. A 4th colour is how solid it is."""
 
 import bpy
 import numpy as np
@@ -13,19 +13,19 @@ def read(path):
     return pixels
 
 
-def pixels_of(picture):
+def pixels_of(picture, colours=3):
     width, height = picture.size
     pixels = np.empty(width * height * 4, np.float32)
     picture.pixels.foreach_get(pixels)
-    return pixels.reshape(height, width, 4)[::-1, :, :3].copy()
+    return pixels.reshape(height, width, 4)[::-1, :, :colours].copy()
 
 
 def save(values, path, quality):
     """Writes values from 0 to 1 as a WebP picture."""
-    height, width = values.shape[:2]
+    height, width, colours = values.shape
     pixels = np.ones((height, width, 4), np.float32)
-    pixels[..., :3] = np.clip(values, 0.0, 1.0)[::-1]
-    picture = bpy.data.images.new("save", width, height, alpha=False)
+    pixels[..., :colours] = np.clip(values, 0.0, 1.0)[::-1]
+    picture = bpy.data.images.new("save", width, height, alpha=colours == 4)
     picture.colorspace_settings.name = "Non-Color"
     picture.pixels.foreach_set(pixels.ravel())
     picture.filepath_raw = path

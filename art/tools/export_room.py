@@ -1,4 +1,4 @@
-"""Turns a room's .blend into a .glb, its baked light and its reflections.
+"""Turns a room's .blend into a .glb, its baked light, its reflections and a list of its lamps.
 
 Reads the .blend and never changes it.
 """
@@ -10,6 +10,7 @@ import bpy
 from mathutils import Vector
 
 import kinds
+import lamps
 import lightmap
 import meshes
 import panorama
@@ -26,6 +27,7 @@ def export(out, name, quick):
     samples = int(scene.get("light_samples", 48))
     path = os.path.join(out, name)
 
+    lamps.save(path + "_lamps.json")
     work = bpy.data.collections.new("export")
     scene.collection.children.link(work)
     groups = {kind: [o for o in scene.objects if kinds.kind_of(o) == kind] for kind in kinds.ALL}

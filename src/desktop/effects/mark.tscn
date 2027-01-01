@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/desktop/effects/scorch.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scorch.webp" id="2"]
+
+[sub_resource type="Gradient" id="heat"]
+offsets = PackedFloat32Array(0, 0.25, 0.6)
+colors = PackedColorArray(1, 1, 1, 1, 0.5, 0.5, 0.5, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="spot"]
+gradient = SubResource("heat")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Mark" type="Node3D" node_paths=PackedStringArray("mark")]
+script = ExtResource("1")
+mark = NodePath("Decal")
+glow = 4.0
+glows_for = 0.7
+time = 16.0
+
+[node name="Decal" type="Decal" parent="."]
+size = Vector3(0.42, 0.30, 0.42)
+texture_albedo = ExtResource("2")
+texture_emission = SubResource("spot")
+modulate = Color(0.5, 0.9, 1, 1)
+normal_fade = 0.5
+cull_mask = 2

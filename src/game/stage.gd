@@ -2,7 +2,11 @@ class_name Stage
 extends Node3D
 ## The station with all that moves in it. Sets the scene for the title and for the game.
 
+signal set_up ## Somewhere else is shown from now on.
+
+@onready var world: WorldEnvironment = $World
 @onready var station: Station = $Station
+@onready var station_view: StationView = $StationView
 @onready var player: Player = $Player
 @onready var bolts: Bolts = $Bolts
 @onready var effects: Effects = $Effects
@@ -22,6 +26,7 @@ func _ready() -> void:
 func show_title() -> void:
 	_use_player(false)
 	_title_camera.make_current()
+	set_up.emit()
 
 
 func show_game() -> void:
@@ -37,6 +42,7 @@ func put_player_in_room(index: int) -> void:
 	rifle.heat.reset()
 	player.revive(station.entry(index))
 	hands.raise()
+	set_up.emit()
 
 
 func _use_player(yes: bool) -> void:

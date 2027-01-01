@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/desktop/effects/fight_effects.gd" id="1"]
+[ext_resource type="Script" path="res://src/effects/effect_pool.gd" id="2"]
+[ext_resource type="Script" path="res://src/desktop/effects/bolt_lights.gd" id="3"]
+[ext_resource type="PackedScene" path="res://src/desktop/effects/bolt_lamp.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://src/desktop/effects/hit.tscn" id="hit"]
+[ext_resource type="PackedScene" path="res://src/desktop/effects/burst.tscn" id="burst"]
+[ext_resource type="PackedScene" path="res://src/desktop/effects/blast.tscn" id="blast"]
+[ext_resource type="PackedScene" path="res://src/desktop/effects/mark.tscn" id="mark"]
+[ext_resource type="PackedScene" path="res://src/desktop/effects/hostile_mark.tscn" id="hostile_mark"]
+[ext_resource type="PackedScene" path="res://src/desktop/effects/blast_mark.tscn" id="blast_mark"]
+
+[node name="FightEffects" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("1")
+
+[node name="Hits" type="Node3D" parent="."]
+script = ExtResource("2")
+effect = ExtResource("hit")
+copies = 14
+
+[node name="Bursts" type="Node3D" parent="."]
+script = ExtResource("2")
+effect = ExtResource("burst")
+copies = 16
+
+[node name="Blasts" type="Node3D" parent="."]
+script = ExtResource("2")
+effect = ExtResource("blast")
+copies = 5
+
+[node name="Marks" type="Node3D" parent="."]
+script = ExtResource("2")
+effect = ExtResource("mark")
+copies = 60
+
+[node name="HostileMarks" type="Node3D" parent="."]
+script = ExtResource("2")
+effect = ExtResource("hostile_mark")
+copies = 40
+
+[node name="BlastMarks" type="Node3D" parent="."]
+script = ExtResource("2")
+effect = ExtResource("blast_mark")
+copies = 10
+
+[node name="BoltLights" type="Node3D" parent="."]
+script = ExtResource("3")
+lamp = ExtResource("4")
