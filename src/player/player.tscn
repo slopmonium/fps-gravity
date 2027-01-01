@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/player/player.gd" id="1"]
+[ext_resource type="Script" path="res://src/player/body_shape.gd" id="2"]
+[ext_resource type="Script" path="res://src/gravity/personal_gravity.gd" id="3"]
+[ext_resource type="Script" path="res://src/player/view_rig.gd" id="4"]
+[ext_resource type="Script" path="res://src/gravity/locomotion.gd" id="5"]
+[ext_resource type="Script" path="res://src/combat/health.gd" id="6"]
+[ext_resource type="Script" path="res://src/combat/shield.gd" id="7"]
+
+[sub_resource type="Resource" id="walk"]
+script = ExtResource("5")
+
+[sub_resource type="CapsuleShape3D" id="capsule"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 7
+floor_snap_length = 0.3
+floor_max_angle = 0.9
+script = ExtResource("1")
+locomotion = SubResource("walk")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("capsule")
+script = ExtResource("2")
+
+[node name="Gravity" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("6")
+
+[node name="Shield" type="Node" parent="."]
+script = ExtResource("7")
+
+[node name="View" type="Node3D" parent="." node_paths=PackedStringArray("body")]
+script = ExtResource("4")
+body = NodePath("..")
+
+[node name="Camera" type="Camera3D" parent="View"]
+physics_interpolation_mode = 2
+current = true
+fov = 80.0
+near = 0.03
+far = 600.0
