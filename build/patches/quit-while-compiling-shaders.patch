@@ -1,0 +1,22 @@
+Quitting could hang for good while shaders were still being compiled in the background.
+
+On exit, the main thread waits until every worker thread has found both task queues empty. A thread
+that looks while low-priority tasks are still waiting for a free slot goes to sleep without being
+counted, and nothing wakes it after the last of these tasks is done. Wake the others once a thread
+finds the queues empty.
+
+diff --git a/core/object/worker_thread_pool.cpp b/core/object/worker_thread_pool.cpp
+index 87be597..a38452d 100644
+--- a/core/object/worker_thread_pool.cpp
++++ b/core/object/worker_thread_pool.cpp
+@@ -592,6 +592,10 @@ bool WorkerThreadPool::_handle_runlevel(ThreadData *p_thread_data, MutexLock<Bin
+ 				if (!task_queue.first() && !low_priority_task_queue.first()) {
+ 					p_thread_data->pre_exited_languages = true;
+ 					runlevel_data.pre_exit_languages.num_idle_threads++;
++					// Threads that went to sleep while only low-priority tasks were left haven't been counted yet.
++					for (ThreadData &other : threads) {
++						other.cond_var.notify_one();
++					}
+ 					control_cond_var.notify_all();
+ 				}
+ 			}
