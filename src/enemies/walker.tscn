@@ -32,6 +32,7 @@ collision_layer = 0
 collision_mask = 7
 motion_mode = 0
 script = ExtResource("1")
+kind = &"walker"
 points = 150
 size = 1.1
 

@@ -26,6 +26,7 @@ collision_layer = 0
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1")
+kind = &"turret"
 points = 200
 size = 1.2
 heart = NodePath("Look/Model/Base/Yaw/Pitch")

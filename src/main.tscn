@@ -31,6 +31,15 @@
 [ext_resource type="PackedScene" path="res://src/ui/screens/end.tscn" id="29"]
 [ext_resource type="PackedScene" path="res://src/ui/screens/settings.tscn" id="30"]
 [ext_resource type="PackedScene" path="res://src/ui/screens/credits.tscn" id="31"]
+[ext_resource type="Script" path="res://src/audio/speakers.gd" id="a1"]
+[ext_resource type="Resource" path="res://data/sounds.tres" id="a2"]
+[ext_resource type="Script" path="res://src/audio/music.gd" id="a3"]
+[ext_resource type="AudioStream" path="res://assets/music/calm.ogg" id="a4"]
+[ext_resource type="AudioStream" path="res://assets/music/fight.ogg" id="a5"]
+[ext_resource type="Script" path="res://src/audio/volumes.gd" id="a6"]
+[ext_resource type="Script" path="res://src/audio/player_sounds.gd" id="a7"]
+[ext_resource type="Script" path="res://src/audio/station_sounds.gd" id="a8"]
+[ext_resource type="Script" path="res://src/audio/menu_sounds.gd" id="a9"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1")
@@ -158,3 +167,49 @@ player = NodePath("../Stage/Player")
 stage = NodePath("../Stage")
 screens = NodePath("../Interface/Screens")
 devices = NodePath("../Interface/Devices")
+
+[node name="Audio" type="Node" parent="."]
+process_mode = 3
+
+[node name="Volumes" type="Node" parent="Audio"]
+script = ExtResource("a6")
+
+[node name="Speakers" type="Node" parent="Audio"]
+script = ExtResource("a1")
+bank = ExtResource("a2")
+
+[node name="PlayerSounds" type="Node" parent="Audio" node_paths=PackedStringArray("speakers", "player", "rifle", "heat", "shield", "health", "footsteps")]
+script = ExtResource("a7")
+speakers = NodePath("../Speakers")
+player = NodePath("../../Stage/Player")
+rifle = NodePath("../../Stage/Player/Rifle")
+heat = NodePath("../../Stage/Player/Rifle/Heat")
+shield = NodePath("../../Stage/Player/Shield")
+health = NodePath("../../Stage/Player/Health")
+footsteps = NodePath("../../Stage/Player/Footsteps")
+
+[node name="StationSounds" type="Node" parent="Audio" node_paths=PackedStringArray("speakers", "battle", "run", "station", "supplies")]
+script = ExtResource("a8")
+speakers = NodePath("../Speakers")
+battle = NodePath("../../Battle")
+run = NodePath("../../Run")
+station = NodePath("../../Stage/Station")
+supplies = NodePath("../../Stage/Supplies")
+
+[node name="MenuSounds" type="Node" parent="Audio" node_paths=PackedStringArray("speakers", "menus")]
+script = ExtResource("a9")
+speakers = NodePath("../Speakers")
+menus = NodePath("../../Interface/Screens")
+
+[node name="Music" type="Node" parent="Audio" node_paths=PackedStringArray("battle", "run")]
+script = ExtResource("a3")
+battle = NodePath("../../Battle")
+run = NodePath("../../Run")
+
+[node name="Calm" type="AudioStreamPlayer" parent="Audio/Music"]
+stream = ExtResource("a4")
+bus = &"Music"
+
+[node name="Fight" type="AudioStreamPlayer" parent="Audio/Music"]
+stream = ExtResource("a5")
+bus = &"Music"

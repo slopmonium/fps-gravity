@@ -1,0 +1,305 @@
+[gd_resource type="Resource" script_class="SoundBank" format=3]
+
+[ext_resource type="Script" path="res://src/audio/sound_bank.gd" id="bank"]
+[ext_resource type="Script" path="res://src/audio/sound.gd" id="sound"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rifle_1.ogg" id="rifle_1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rifle_2.ogg" id="rifle_2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/rifle_3.ogg" id="rifle_3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/vent.ogg" id="vent"]
+[ext_resource type="AudioStream" path="res://assets/sounds/vent_done.ogg" id="vent_done"]
+[ext_resource type="AudioStream" path="res://assets/sounds/hit.ogg" id="hit"]
+[ext_resource type="AudioStream" path="res://assets/sounds/hit_weak.ogg" id="hit_weak"]
+[ext_resource type="AudioStream" path="res://assets/sounds/gravity.ogg" id="gravity"]
+[ext_resource type="AudioStream" path="res://assets/sounds/refused.ogg" id="refused"]
+[ext_resource type="AudioStream" path="res://assets/sounds/jump.ogg" id="jump"]
+[ext_resource type="AudioStream" path="res://assets/sounds/land.ogg" id="land"]
+[ext_resource type="AudioStream" path="res://assets/sounds/step_1.ogg" id="step_1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/step_2.ogg" id="step_2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/step_3.ogg" id="step_3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/step_4.ogg" id="step_4"]
+[ext_resource type="AudioStream" path="res://assets/sounds/step_5.ogg" id="step_5"]
+[ext_resource type="AudioStream" path="res://assets/sounds/shield_hit.ogg" id="shield_hit"]
+[ext_resource type="AudioStream" path="res://assets/sounds/shield_broke.ogg" id="shield_broke"]
+[ext_resource type="AudioStream" path="res://assets/sounds/shield_back.ogg" id="shield_back"]
+[ext_resource type="AudioStream" path="res://assets/sounds/hurt.ogg" id="hurt"]
+[ext_resource type="AudioStream" path="res://assets/sounds/heal.ogg" id="heal"]
+[ext_resource type="AudioStream" path="res://assets/sounds/died.ogg" id="died"]
+[ext_resource type="AudioStream" path="res://assets/sounds/drone_fire.ogg" id="drone_fire"]
+[ext_resource type="AudioStream" path="res://assets/sounds/walker_fire.ogg" id="walker_fire"]
+[ext_resource type="AudioStream" path="res://assets/sounds/turret_fire.ogg" id="turret_fire"]
+[ext_resource type="AudioStream" path="res://assets/sounds/warden_fire.ogg" id="warden_fire"]
+[ext_resource type="AudioStream" path="res://assets/sounds/aiming.ogg" id="aiming"]
+[ext_resource type="AudioStream" path="res://assets/sounds/leap.ogg" id="leap"]
+[ext_resource type="AudioStream" path="res://assets/sounds/bite.ogg" id="bite"]
+[ext_resource type="AudioStream" path="res://assets/sounds/slam.ogg" id="slam"]
+[ext_resource type="AudioStream" path="res://assets/sounds/explosion_1.ogg" id="explosion_1"]
+[ext_resource type="AudioStream" path="res://assets/sounds/explosion_2.ogg" id="explosion_2"]
+[ext_resource type="AudioStream" path="res://assets/sounds/explosion_3.ogg" id="explosion_3"]
+[ext_resource type="AudioStream" path="res://assets/sounds/appear.ogg" id="appear"]
+[ext_resource type="AudioStream" path="res://assets/sounds/door_open.ogg" id="door_open"]
+[ext_resource type="AudioStream" path="res://assets/sounds/door_close.ogg" id="door_close"]
+[ext_resource type="AudioStream" path="res://assets/sounds/wave.ogg" id="wave"]
+[ext_resource type="AudioStream" path="res://assets/sounds/clear.ogg" id="clear"]
+[ext_resource type="AudioStream" path="res://assets/sounds/menu_move.ogg" id="menu_move"]
+[ext_resource type="AudioStream" path="res://assets/sounds/menu_press.ogg" id="menu_press"]
+
+[sub_resource type="Resource" id="rifle"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("rifle_1"), ExtResource("rifle_2"), ExtResource("rifle_3")])
+volume = -9.0
+variation = 0.03
+reach = 45.0
+
+[sub_resource type="Resource" id="vent"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("vent")])
+volume = -9.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="vent_done"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("vent_done")])
+volume = -10.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("hit")])
+volume = -13.0
+variation = 0.06
+reach = 45.0
+
+[sub_resource type="Resource" id="hit_weak"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("hit_weak")])
+volume = -10.0
+variation = 0.04
+reach = 45.0
+
+[sub_resource type="Resource" id="gravity"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("gravity")])
+volume = -5.0
+variation = 0.03
+reach = 45.0
+
+[sub_resource type="Resource" id="refused"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("refused")])
+volume = -12.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="jump"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("jump")])
+volume = -15.0
+variation = 0.06
+reach = 45.0
+
+[sub_resource type="Resource" id="land"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("land")])
+volume = -8.0
+variation = 0.05
+reach = 45.0
+
+[sub_resource type="Resource" id="step"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("step_1"), ExtResource("step_2"), ExtResource("step_3"), ExtResource("step_4"), ExtResource("step_5")])
+volume = -17.0
+variation = 0.08
+reach = 45.0
+
+[sub_resource type="Resource" id="shield_hit"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("shield_hit")])
+volume = -7.0
+variation = 0.06
+reach = 45.0
+
+[sub_resource type="Resource" id="shield_broke"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("shield_broke")])
+volume = -4.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="shield_back"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("shield_back")])
+volume = -12.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="hurt"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("hurt")])
+volume = -5.0
+variation = 0.06
+reach = 45.0
+
+[sub_resource type="Resource" id="heal"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("heal")])
+volume = -7.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="died"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("died")])
+volume = -2.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="drone_fire"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("drone_fire")])
+volume = -5.0
+variation = 0.05
+reach = 50.0
+
+[sub_resource type="Resource" id="walker_fire"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("walker_fire")])
+volume = -5.0
+variation = 0.05
+reach = 50.0
+
+[sub_resource type="Resource" id="turret_fire"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("turret_fire")])
+volume = -4.0
+variation = 0.05
+reach = 60.0
+
+[sub_resource type="Resource" id="warden_fire"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("warden_fire")])
+volume = -2.0
+variation = 0.05
+reach = 80.0
+
+[sub_resource type="Resource" id="aiming"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("aiming")])
+volume = -7.0
+variation = 0.04
+reach = 50.0
+
+[sub_resource type="Resource" id="leap"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("leap")])
+volume = -5.0
+variation = 0.06
+reach = 45.0
+
+[sub_resource type="Resource" id="bite"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("bite")])
+volume = -3.0
+variation = 0.06
+reach = 30.0
+
+[sub_resource type="Resource" id="slam"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("slam")])
+volume = 4.0
+variation = 0.04
+reach = 80.0
+
+[sub_resource type="Resource" id="explosion"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("explosion_1"), ExtResource("explosion_2"), ExtResource("explosion_3")])
+volume = 2.0
+variation = 0.06
+reach = 70.0
+
+[sub_resource type="Resource" id="appear"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("appear")])
+volume = -7.0
+variation = 0.05
+reach = 45.0
+
+[sub_resource type="Resource" id="door_open"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("door_open")])
+volume = -6.0
+variation = 0.02
+reach = 25.0
+
+[sub_resource type="Resource" id="door_close"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("door_close")])
+volume = -6.0
+variation = 0.02
+reach = 25.0
+
+[sub_resource type="Resource" id="wave"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("wave")])
+volume = -12.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="clear"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("clear")])
+volume = -9.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="menu_move"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("menu_move")])
+volume = -22.0
+variation = 0.0
+reach = 45.0
+
+[sub_resource type="Resource" id="menu_press"]
+script = ExtResource("sound")
+takes = Array[AudioStream]([ExtResource("menu_press")])
+volume = -14.0
+variation = 0.0
+reach = 45.0
+
+[resource]
+script = ExtResource("bank")
+sounds = Dictionary[StringName, ExtResource("sound")]({
+&"rifle": SubResource("rifle"),
+&"vent": SubResource("vent"),
+&"vent_done": SubResource("vent_done"),
+&"hit": SubResource("hit"),
+&"hit_weak": SubResource("hit_weak"),
+&"gravity": SubResource("gravity"),
+&"refused": SubResource("refused"),
+&"jump": SubResource("jump"),
+&"land": SubResource("land"),
+&"step": SubResource("step"),
+&"shield_hit": SubResource("shield_hit"),
+&"shield_broke": SubResource("shield_broke"),
+&"shield_back": SubResource("shield_back"),
+&"hurt": SubResource("hurt"),
+&"heal": SubResource("heal"),
+&"died": SubResource("died"),
+&"drone_fire": SubResource("drone_fire"),
+&"walker_fire": SubResource("walker_fire"),
+&"turret_fire": SubResource("turret_fire"),
+&"warden_fire": SubResource("warden_fire"),
+&"aiming": SubResource("aiming"),
+&"leap": SubResource("leap"),
+&"bite": SubResource("bite"),
+&"slam": SubResource("slam"),
+&"explosion": SubResource("explosion"),
+&"appear": SubResource("appear"),
+&"door_open": SubResource("door_open"),
+&"door_close": SubResource("door_close"),
+&"wave": SubResource("wave"),
+&"clear": SubResource("clear"),
+&"menu_move": SubResource("menu_move"),
+&"menu_press": SubResource("menu_press")
+})

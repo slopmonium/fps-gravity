@@ -7,6 +7,7 @@ signal robots_left(count: int)
 signal robot_appeared(robot: Robot)
 signal robot_destroyed(robot: Robot)
 signal won
+signal stopped ## Before it was won.
 
 const BETWEEN_WAVES := 2.5
 const BETWEEN_ROBOTS := 0.45
@@ -38,6 +39,7 @@ func begin(room: Room, waves: Array[Wave]) -> void:
 func stop() -> void:
 	set_physics_process(false)
 	factory.clear()
+	stopped.emit()
 
 
 func _physics_process(delta: float) -> void:

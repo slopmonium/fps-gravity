@@ -4,6 +4,7 @@ extends CharacterBody3D
 
 signal destroyed(robot: Robot)
 
+@export var kind := &"drone" ## Names its sounds.
 @export var points := 100
 @export var size := 1.0 ## How big a bang it makes.
 @export var heart: Node3D ## What to aim at, if not its origin.
