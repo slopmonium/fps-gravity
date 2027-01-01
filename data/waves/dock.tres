@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="RoomPlan" format=3]
+
+[ext_resource type="Script" path="res://src/run/room_plan.gd" id="1"]
+[ext_resource type="Script" path="res://src/run/wave.gd" id="2"]
+
+[sub_resource type="Resource" id="wave_1"]
+script = ExtResource("2")
+drones = 3
+walkers = 0
+turrets = 0
+wardens = 0
+at_once = 3
+
+[sub_resource type="Resource" id="wave_2"]
+script = ExtResource("2")
+drones = 3
+walkers = 1
+turrets = 0
+wardens = 0
+at_once = 4
+
+[sub_resource type="Resource" id="wave_3"]
+script = ExtResource("2")
+drones = 4
+walkers = 2
+turrets = 0
+wardens = 0
+at_once = 5
+
+[resource]
+script = ExtResource("1")
+title = "Dock"
+hint = "Every wall is a floor. Look at one and switch gravity."
+waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])

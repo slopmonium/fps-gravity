@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/combat/bolts.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="shine"]
+shading_mode = 0
+albedo_color = Color(1, 0.42, 0.55, 1)
+emission_enabled = true
+emission = Color(1, 0.18, 0.37, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CapsuleMesh" id="bolt"]
+material = SubResource("shine")
+radius = 0.09
+height = 0.7
+radial_segments = 8
+rings = 2
+
+[sub_resource type="MultiMesh" id="many"]
+transform_format = 1
+instance_count = 256
+visible_instance_count = 0
+mesh = SubResource("bolt")
+custom_aabb = AABB(-500, -500, -500, 1000, 1000, 1000)
+
+[node name="Bolts" type="MultiMeshInstance3D"]
+cast_shadow = 0
+multimesh = SubResource("many")
+script = ExtResource("1")

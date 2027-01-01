@@ -1,0 +1,24 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://src/station/shaders/space.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="space"]
+shader = ExtResource("1")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("space")
+radiance_size = 2
+process_mode = 1
+
+[resource]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.84, 0.95, 1)
+ambient_light_energy = 0.7
+tonemap_mode = 2
+tonemap_white = 3.0
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.03
+glow_hdr_threshold = 1.0

@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/robot.gd" id="1"]
+[ext_resource type="Script" path="res://src/combat/health.gd" id="2"]
+[ext_resource type="Script" path="res://src/combat/armour.gd" id="3"]
+[ext_resource type="Script" path="res://src/combat/hurtbox.gd" id="4"]
+[ext_resource type="Script" path="res://src/enemies/robot_look.gd" id="5"]
+[ext_resource type="Script" path="res://src/enemies/gunner.gd" id="6"]
+[ext_resource type="PackedScene" path="res://assets/models/walker.glb" id="7"]
+[ext_resource type="Script" path="res://src/enemies/crawler_mind.gd" id="8"]
+[ext_resource type="Script" path="res://src/gravity/personal_gravity.gd" id="9"]
+[ext_resource type="Script" path="res://src/gravity/locomotion.gd" id="10"]
+
+[sub_resource type="SphereShape3D" id="body"]
+radius = 0.42
+
+[sub_resource type="BoxShape3D" id="box0"]
+size = Vector3(0.62, 0.42, 0.86)
+
+[sub_resource type="SphereShape3D" id="box1"]
+radius = 0.13
+
+[sub_resource type="Resource" id="walk"]
+script = ExtResource("10")
+speed = 5.6
+ground_acceleration = 40.0
+air_acceleration = 8.0
+jump_speed = 8.0
+
+[node name="Walker" type="CharacterBody3D"]
+collision_layer = 0
+collision_mask = 7
+motion_mode = 0
+script = ExtResource("1")
+points = 150
+size = 1.1
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+shape = SubResource("body")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2")
+most = 70.0
+
+[node name="Armour" type="Node" parent="." node_paths=PackedStringArray("health", "boxes")]
+script = ExtResource("3")
+health = NodePath("../Health")
+boxes = [NodePath("../Hull"), NodePath("../Eye")]
+
+[node name="Gravity" type="Node" parent="."]
+script = ExtResource("9")
+
+[node name="Mind" type="Node" parent="." node_paths=PackedStringArray("robot", "gravity")]
+script = ExtResource("8")
+robot = NodePath("..")
+gravity = NodePath("../Gravity")
+locomotion = SubResource("walk")
+
+[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("robot", "crawler")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43, 0)
+script = ExtResource("5")
+robot = NodePath("..")
+crawler = NodePath("../Mind")
+
+[node name="Model" parent="Look" instance=ExtResource("7")]
+
+[node name="Hull" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+
+[node name="Shape" type="CollisionShape3D" parent="Hull"]
+shape = SubResource("box0")
+
+[node name="Eye" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, -0.4)
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+factor = 2.0
+
+[node name="Shape" type="CollisionShape3D" parent="Eye"]
+shape = SubResource("box1")
+
+[node name="Muzzle1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.152, 0.09, -0.45)
+
+[node name="Muzzle2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.152, 0.09, -0.45)
+
+[node name="Gun" type="Node" parent="." node_paths=PackedStringArray("robot", "muzzles")]
+script = ExtResource("6")
+robot = NodePath("..")
+muzzles = [NodePath("../Muzzle1"), NodePath("../Muzzle2")]
+burst = 2
+pause = 2.4
+damage = 7.0
+speed = 17.0
+spread = 2.5
+reach = 22.0

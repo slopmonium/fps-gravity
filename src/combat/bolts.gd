@@ -1,0 +1,75 @@
+class_name Bolts
+extends MultiMeshInstance3D
+## All bolts of energy that fly through the station. They are drawn together, which keeps hundreds cheap.
+
+signal burst(point: Vector3, normal: Vector3)
+
+const LIFE := 6.0
+
+class Bolt:
+	var place: Vector3
+	var velocity: Vector3
+	var damage: float
+	var left: float = LIFE
+
+var _bolts: Array[Bolt] = []
+
+
+func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	multimesh.visible_instance_count = 0
+
+
+func fire(from: Vector3, velocity: Vector3, damage: float) -> void:
+	if _bolts.size() >= multimesh.instance_count:
+		return
+	var bolt := Bolt.new()
+	bolt.place = from
+	bolt.velocity = velocity
+	bolt.damage = damage
+	_bolts.append(bolt)
+
+
+func clear() -> void:
+	_bolts.clear()
+
+
+func count() -> int:
+	return _bolts.size()
+
+
+func _physics_process(delta: float) -> void:
+	var space := get_world_3d().direct_space_state
+	var flying: Array[Bolt] = []
+	for bolt in _bolts:
+		bolt.left -= delta
+		if bolt.left > 0.0 and not _meets_something(space, bolt, delta):
+			flying.append(bolt)
+	_bolts = flying
+
+
+func _process(_delta: float) -> void:
+	# Physics runs in steps. In between, bolts are drawn a little further along their way.
+	var ahead := Engine.get_physics_interpolation_fraction() / Engine.physics_ticks_per_second
+	multimesh.visible_instance_count = _bolts.size()
+	for i in _bolts.size():
+		var bolt := _bolts[i]
+		var up := Vector3.UP if absf(bolt.velocity.normalized().y) < 0.95 else Vector3.RIGHT
+		multimesh.set_instance_transform(i, Transform3D(
+				Basis.looking_at(bolt.velocity, up), bolt.place + bolt.velocity * ahead))
+
+
+func _meets_something(space: PhysicsDirectSpaceState3D, bolt: Bolt, delta: float) -> bool:
+	var next := bolt.place + bolt.velocity * delta
+	var ray := PhysicsRayQueryParameters3D.create(bolt.place, next, Layers.SOLID | Layers.PLAYER)
+	ray.collide_with_areas = true
+	ray.hit_from_inside = false
+	var hit := space.intersect_ray(ray)
+	if hit.is_empty():
+		bolt.place = next
+		return false
+	var struck := hit.collider as Hurtbox
+	if struck:
+		struck.strike(Hit.new(bolt.damage, hit.position, bolt.velocity.normalized()))
+	burst.emit(hit.position, hit.normal)
+	return true

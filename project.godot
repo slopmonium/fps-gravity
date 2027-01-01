@@ -15,6 +15,10 @@ boot_splash/show_image=false
 
 buses/default_bus_layout="res://src/audio/bus_layout.tres"
 
+[autoload]
+
+Settings="*res://src/settings/settings.gd"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=1
@@ -26,6 +30,18 @@ window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
+
+[importer_defaults]
+
+texture={
+"compress/channel_pack": 0,
+"compress/high_quality": false,
+"compress/lossy_quality": 0.9,
+"compress/mode": 1,
+"detect_3d/compress_to": 0,
+"mipmaps/generate": true,
+"mipmaps/limit": -1
+}
 
 [input]
 
@@ -64,7 +80,7 @@ pause={
 
 [input_devices]
 
-pointing/emulate_mouse_from_touch=false
+pointing/emulate_mouse_from_touch=true
 
 [layer_names]
 
@@ -80,6 +96,13 @@ pointing/emulate_mouse_from_touch=false
 common/physics_interpolation=true
 3d/physics_engine="Jolt Physics"
 3d/default_gravity=18.0
+
+[shader_globals]
+
+station_power={
+"type": "float",
+"value": 1.0
+}
 
 [rendering]
 

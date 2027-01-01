@@ -24,6 +24,7 @@ var _was_grounded := true
 @onready var view: ViewRig = $View
 @onready var health: Health = $Health
 @onready var shield: Shield = $Shield
+@onready var armour: Armour = $Armour
 @onready var _shape: BodyShape = $Shape
 
 

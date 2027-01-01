@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/effects/tracer.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="m"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+disable_receive_shadows = true
+albedo_color = Color(0.6, 0.93, 1, 0.9)
+
+[sub_resource type="BoxMesh" id="box"]
+material = SubResource("m")
+size = Vector3(0.03, 0.03, 1)
+
+[node name="Tracer" type="Node3D" node_paths=PackedStringArray("line")]
+script = ExtResource("1")
+line = NodePath("Line")
+time = 0.09
+
+[node name="Line" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("box")

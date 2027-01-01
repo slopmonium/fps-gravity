@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="RoomPlan" format=3]
+
+[ext_resource type="Script" path="res://src/run/room_plan.gd" id="1"]
+[ext_resource type="Script" path="res://src/run/wave.gd" id="2"]
+
+[sub_resource type="Resource" id="wave_1"]
+script = ExtResource("2")
+drones = 5
+walkers = 2
+turrets = 3
+wardens = 0
+at_once = 7
+
+[sub_resource type="Resource" id="wave_2"]
+script = ExtResource("2")
+drones = 4
+walkers = 5
+turrets = 3
+wardens = 0
+at_once = 8
+
+[sub_resource type="Resource" id="wave_3"]
+script = ExtResource("2")
+drones = 7
+walkers = 5
+turrets = 4
+wardens = 0
+at_once = 9
+
+[resource]
+script = ExtResource("1")
+title = "Reactor"
+hint = "Robots that you shoot while falling count twice."
+waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])

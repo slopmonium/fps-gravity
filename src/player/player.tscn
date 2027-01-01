@@ -7,6 +7,18 @@
 [ext_resource type="Script" path="res://src/gravity/locomotion.gd" id="5"]
 [ext_resource type="Script" path="res://src/combat/health.gd" id="6"]
 [ext_resource type="Script" path="res://src/combat/shield.gd" id="7"]
+[ext_resource type="Script" path="res://src/combat/armour.gd" id="8"]
+[ext_resource type="Script" path="res://src/combat/hurtbox.gd" id="9"]
+[ext_resource type="Script" path="res://src/weapon/rifle.gd" id="10"]
+[ext_resource type="Script" path="res://src/weapon/heat_gauge.gd" id="11"]
+[ext_resource type="Script" path="res://src/weapon/aim_assist.gd" id="12"]
+[ext_resource type="Script" path="res://src/weapon/rifle_view.gd" id="13"]
+[ext_resource type="PackedScene" path="res://assets/models/rifle.glb" id="14"]
+[ext_resource type="Script" path="res://src/player/camera_feel.gd" id="15"]
+[ext_resource type="Script" path="res://src/player/gravity_marker.gd" id="16"]
+[ext_resource type="PackedScene" path="res://assets/models/marker.glb" id="17"]
+[ext_resource type="Script" path="res://src/player/rifle_trigger.gd" id="18"]
+[ext_resource type="Script" path="res://src/effects/burst.gd" id="19"]
 
 [sub_resource type="Resource" id="walk"]
 script = ExtResource("5")
@@ -15,8 +27,28 @@ script = ExtResource("5")
 radius = 0.4
 height = 1.8
 
+[sub_resource type="SphereShape3D" id="hurt"]
+radius = 0.55
+
+[sub_resource type="StandardMaterial3D" id="flash"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.45, 0.88, 1, 0.9)
+use_fov_override = true
+fov_override = 62.0
+use_z_clip_scale = true
+z_clip_scale = 0.25
+
+[sub_resource type="SphereMesh" id="flash_ball"]
+material = SubResource("flash")
+radius = 0.05
+height = 0.16
+radial_segments = 10
+rings = 5
+
 [node name="Player" type="CharacterBody3D"]
-collision_layer = 8
+collision_layer = 0
 collision_mask = 7
 floor_snap_length = 0.3
 floor_max_angle = 0.9
@@ -36,13 +68,82 @@ script = ExtResource("6")
 [node name="Shield" type="Node" parent="."]
 script = ExtResource("7")
 
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("9")
+
+[node name="Shape" type="CollisionShape3D" parent="Hurtbox"]
+shape = SubResource("hurt")
+
+[node name="Armour" type="Node" parent="." node_paths=PackedStringArray("health", "shield", "boxes")]
+script = ExtResource("8")
+health = NodePath("../Health")
+shield = NodePath("../Shield")
+boxes = [NodePath("../Hurtbox")]
+
+[node name="AimAssist" type="Node" parent="."]
+script = ExtResource("12")
+
 [node name="View" type="Node3D" parent="." node_paths=PackedStringArray("body")]
 script = ExtResource("4")
 body = NodePath("..")
 
-[node name="Camera" type="Camera3D" parent="View"]
+[node name="Camera" type="Camera3D" parent="View" node_paths=PackedStringArray("player", "armour")]
 physics_interpolation_mode = 2
 current = true
 fov = 80.0
-near = 0.03
+near = 0.04
 far = 600.0
+script = ExtResource("15")
+player = NodePath("../..")
+armour = NodePath("../../Armour")
+
+[node name="Rifle" type="Node" parent="." node_paths=PackedStringArray("eye", "aim_assist")]
+script = ExtResource("10")
+eye = NodePath("../View")
+aim_assist = NodePath("../AimAssist")
+
+[node name="Heat" type="Node" parent="Rifle"]
+script = ExtResource("11")
+
+[node name="Trigger" type="Node" parent="Rifle" node_paths=PackedStringArray("player", "rifle")]
+script = ExtResource("18")
+player = NodePath("../..")
+rifle = NodePath("..")
+
+[node name="Hands" type="Node3D" parent="View/Camera" node_paths=PackedStringArray("rifle", "heat", "player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.17, -0.34)
+script = ExtResource("13")
+rifle = NodePath("../../../Rifle")
+heat = NodePath("../../../Rifle/Heat")
+player = NodePath("../../..")
+
+[node name="Model" parent="View/Camera/Hands" instance=ExtResource("14")]
+
+[node name="Muzzle" type="Marker3D" parent="View/Camera/Hands"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.58)
+
+[node name="Flash" type="Node3D" parent="View/Camera/Hands/Muzzle" node_paths=PackedStringArray("flash", "lamp")]
+script = ExtResource("19")
+flash = NodePath("Ball")
+lamp = NodePath("Lamp")
+growth = Vector2(0.8, 1.5)
+brightness = 1.6
+time = 0.06
+
+[node name="Ball" type="MeshInstance3D" parent="View/Camera/Hands/Muzzle/Flash"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("flash_ball")
+
+[node name="Lamp" type="OmniLight3D" parent="View/Camera/Hands/Muzzle/Flash"]
+light_color = Color(0.5, 0.88, 1, 1)
+omni_range = 7.0
+
+[node name="Marker" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("16")
+player = NodePath("..")
+
+[node name="Model" parent="Marker" instance=ExtResource("17")]

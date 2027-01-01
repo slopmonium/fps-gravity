@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="RoomPlan" format=3]
+
+[ext_resource type="Script" path="res://src/run/room_plan.gd" id="1"]
+[ext_resource type="Script" path="res://src/run/wave.gd" id="2"]
+
+[sub_resource type="Resource" id="wave_1"]
+script = ExtResource("2")
+drones = 4
+walkers = 1
+turrets = 1
+wardens = 0
+at_once = 5
+
+[sub_resource type="Resource" id="wave_2"]
+script = ExtResource("2")
+drones = 4
+walkers = 3
+turrets = 1
+wardens = 0
+at_once = 6
+
+[sub_resource type="Resource" id="wave_3"]
+script = ExtResource("2")
+drones = 5
+walkers = 3
+turrets = 2
+wardens = 0
+at_once = 7
+
+[resource]
+script = ExtResource("1")
+title = "Atrium"
+hint = "The column has a pull of its own. Switch to it and walk around it."
+waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])
