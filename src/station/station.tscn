@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/station/station.gd" id="s"]
+[ext_resource type="PackedScene" path="res://assets/rooms/corridor.glb" id="c"]
+[ext_resource type="PackedScene" path="res://src/station/door.tscn" id="d"]
+[ext_resource type="PackedScene" path="res://assets/rooms/dock.glb" id="Dock"]
+[ext_resource type="PackedScene" path="res://assets/rooms/atrium.glb" id="Atrium"]
+[ext_resource type="PackedScene" path="res://assets/rooms/hydroponics.glb" id="Hydroponics"]
+[ext_resource type="PackedScene" path="res://assets/rooms/reactor.glb" id="Reactor"]
+[ext_resource type="PackedScene" path="res://assets/rooms/command.glb" id="Command"]
+
+[node name="Station" type="Node3D" node_paths=PackedStringArray("rooms", "corridors", "doors")]
+script = ExtResource("s")
+rooms = [NodePath("Dock"), NodePath("Atrium"), NodePath("Hydroponics"), NodePath("Reactor"), NodePath("Command")]
+corridors = [NodePath("Corridor1"), NodePath("Corridor2"), NodePath("Corridor3"), NodePath("Corridor4"), NodePath("Corridor5")]
+doors = [NodePath("Door1"), NodePath("Door2"), NodePath("Door3"), NodePath("Door4"), NodePath("Door5")]
+
+[node name="Dock" parent="." instance=ExtResource("Dock")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Atrium" parent="." instance=ExtResource("Atrium")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -33)
+
+[node name="Hydroponics" parent="." instance=ExtResource("Hydroponics")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, 13, -33)
+
+[node name="Reactor" parent="." instance=ExtResource("Reactor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 67, -13, -4)
+
+[node name="Command" parent="." instance=ExtResource("Command")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, -13, -4)
+
+[node name="Corridor1" parent="." instance=ExtResource("c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+
+[node name="Door1" parent="." instance=ExtResource("d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 2, -10.55)
+
+[node name="Corridor2" parent="." instance=ExtResource("c")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15, 18, -33)
+
+[node name="Door2" parent="." instance=ExtResource("d")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.55, 20, -33.0)
+
+[node name="Corridor3" parent="." instance=ExtResource("c")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 67, 13, -25)
+
+[node name="Door3" parent="." instance=ExtResource("d")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 67.0, 15, -24.45)
+
+[node name="Corridor4" parent="." instance=ExtResource("c")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 54, -13, -4)
+
+[node name="Door4" parent="." instance=ExtResource("d")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 53.45, -11, -4.0)
+
+[node name="Corridor5" parent="." instance=ExtResource("c")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16, 0, -4)
+
+[node name="Door5" parent="." instance=ExtResource("d")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.45, 2, -4.0)

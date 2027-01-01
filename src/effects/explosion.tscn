@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/effects/burst.gd" id="1"]
+[ext_resource type="Shader" path="res://src/effects/shock.gdshader" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="s_m"]
+transparency = 1
+shading_mode = 0
+disable_receive_shadows = true
+albedo_color = Color(1, 0.48, 0.12, 1)
+
+[sub_resource type="BoxMesh" id="s_b"]
+material = SubResource("s_m")
+size = Vector3(0.028, 0.028, 0.16)
+
+[sub_resource type="Curve" id="s_c"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.5, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="shock"]
+shader = ExtResource("2")
+
+[sub_resource type="SphereMesh" id="ball"]
+material = SubResource("shock")
+radius = 1.0
+height = 2.0
+radial_segments = 24
+rings = 12
+
+[node name="Explosion" type="Node3D" node_paths=PackedStringArray("flash", "lamp")]
+script = ExtResource("1")
+flash = NodePath("Flash")
+lamp = NodePath("Lamp")
+growth = Vector2(0.25, 1.25)
+brightness = 5.0
+time = 0.5
+
+[node name="Flash" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("ball")
+
+[node name="Lamp" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.55, 0.4, 1)
+omni_range = 9.0
+omni_attenuation = 1.4
+
+[node name="Bits" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 22
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("s_b")
+particle_flag_align_y = false
+particle_flag_rotate_y = false
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 5.2
+initial_velocity_max = 13
+scale_amount_curve = SubResource("s_c")

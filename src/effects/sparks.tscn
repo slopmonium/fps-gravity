@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/effects/burst.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="s_m"]
+transparency = 1
+shading_mode = 0
+disable_receive_shadows = true
+albedo_color = Color(0.1, 0.72, 1, 1)
+
+[sub_resource type="BoxMesh" id="s_b"]
+material = SubResource("s_m")
+size = Vector3(0.022, 0.022, 0.154)
+
+[sub_resource type="Curve" id="s_c"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.5, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="StandardMaterial3D" id="f"]
+transparency = 1
+shading_mode = 0
+disable_receive_shadows = true
+albedo_color = Color(0.3, 0.85, 1, 0.9)
+
+[sub_resource type="SphereMesh" id="ball"]
+material = SubResource("f")
+radius = 0.5
+height = 1.0
+radial_segments = 12
+rings = 6
+
+[node name="Burst" type="Node3D" node_paths=PackedStringArray("flash")]
+script = ExtResource("1")
+flash = NodePath("Flash")
+growth = Vector2(0.25, 0.5)
+time = 0.3
+
+[node name="Flash" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("ball")
+
+[node name="Bits" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 7
+lifetime = 0.28
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+mesh = SubResource("s_b")
+particle_flag_align_y = false
+particle_flag_rotate_y = false
+direction = Vector3(0, 1, 0)
+spread = 60.0
+gravity = Vector3(0, -9.0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 5
+scale_amount_curve = SubResource("s_c")
