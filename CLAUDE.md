@@ -34,6 +34,7 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - Headless runs count as `forward_plus`, so the tests have the desktop parts too.
 - Rooms are on visual layer 2, so the headlight of the player's camera only lights things that move.
 - Light maps are imported without loss, as lossy blocks show on softly lit props. `art/tools/denoise.py` cleans them along the surfaces of the room.
+- Exporting empties `@export` properties of the type `PackedStringArray` in scenes. Use `Array[String]`.
 - After adding a class with `class_name`, run `--import` once before the tests.
 - A dynamic `load()` needs a `# godot-ci: keep ...` comment, or the check in CI fails.
 - The picture goes behind the notch and the home bar of phones. Anything to read or touch near an edge goes inside a `SafeArea`.

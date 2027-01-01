@@ -265,7 +265,7 @@ jobs:
           bash build/desktop-smoke-test.sh dist/linux/Antinormal.x86_64 --headless
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends xvfb mesa-vulkan-drivers
-          xvfb-run --auto-servernum bash build/desktop-smoke-test.sh dist/linux/Antinormal.x86_64 \
+          FRAMES=60 xvfb-run --auto-servernum --server-args="-screen 0 640x360x24" bash build/desktop-smoke-test.sh dist/linux/Antinormal.x86_64 \
             --audio-driver Dummy --windowed --resolution 320x180
 
       - name: Upload desktop builds

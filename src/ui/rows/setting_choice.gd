@@ -6,7 +6,7 @@ const WIDTH := 110.0
 
 @export var key: StringName
 @export var title := ""
-@export var names: PackedStringArray = []
+@export var names: Array[String] = []
 @export var values: Array = [] ## In the order of `names`. Empty for 0, 1, 2 and so on.
 @export var is_detail := false ## Whether choosing one means that the game no longer chooses the quality.
 @export var needs: StringName ## Nothing can be chosen while this other setting is 0.

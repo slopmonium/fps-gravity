@@ -104,7 +104,7 @@ text = "Off"
 layout_mode = 2
 key = &"frame_limit"
 title = "Frame limit"
-names = PackedStringArray("None", "60", "120", "144", "240")
+names = Array[String](["None", "60", "120", "144", "240"])
 values = [0, 60, 120, 144, 240]
 
 [node name="Quality" type="HBoxContainer" parent="Safe/Column"]
@@ -196,14 +196,14 @@ horizontal_alignment = 2
 layout_mode = 2
 key = &"room_light"
 title = "Room light"
-names = PackedStringArray("Baked", "Medium", "High", "Ultra")
+names = Array[String](["Baked", "Medium", "High", "Ultra"])
 is_detail = true
 
 [node name="Shadows" parent="Safe/Column/Details" instance=ExtResource("choice")]
 layout_mode = 2
 key = &"shadows"
 title = "Shadows"
-names = PackedStringArray("Low", "Medium", "High", "Ultra")
+names = Array[String](["Low", "Medium", "High", "Ultra"])
 is_detail = true
 needs = &"room_light"
 
@@ -211,7 +211,7 @@ needs = &"room_light"
 layout_mode = 2
 key = &"reflections"
 title = "Reflections"
-names = PackedStringArray("Low", "Medium", "High", "Ultra")
+names = Array[String](["Low", "Medium", "High", "Ultra"])
 is_detail = true
 needs = &"room_light"
 
@@ -219,7 +219,7 @@ needs = &"room_light"
 layout_mode = 2
 key = &"haze"
 title = "Haze"
-names = PackedStringArray("Off", "Low", "Medium", "High")
+names = Array[String](["Off", "Low", "Medium", "High"])
 is_detail = true
 needs = &"room_light"
 
@@ -227,7 +227,7 @@ needs = &"room_light"
 layout_mode = 2
 key = &"smooth_edges"
 title = "Smooth edges"
-names = PackedStringArray("Off", "Low", "Medium", "High")
+names = Array[String](["Off", "Low", "Medium", "High"])
 is_detail = true
 
 [node name="NoDetails" type="Label" parent="Safe/Column"]
