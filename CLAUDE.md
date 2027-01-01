@@ -26,5 +26,6 @@ Godot 4.8 (GDScript, `gl_compatibility`), for the web on GitHub Pages. README.md
 - Phones can be slow: nothing may depend on a short frame. Use exact solutions (`exp`, `Spring`) instead of adding up steps.
 - Walls are bright: additive effects can't be seen on them. Mix in a strong colour instead.
 - Room light is baked. Rooms are on visual layer 2, so the headlight of the player's camera only lights things that move.
+- Light maps are imported without loss, as lossy blocks show on softly lit props. `art/tools/denoise.py` cleans them along the surfaces of the room.
 - After adding a class with `class_name`, run `--import` once before the tests.
 - A dynamic `load()` needs a `# godot-ci: keep ...` comment, or the check in CI fails.

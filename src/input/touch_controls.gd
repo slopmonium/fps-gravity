@@ -1,7 +1,7 @@
 class_name TouchControls
 extends Control
 ## Controls for thumbs: a stick wherever the left one lands, the right one looks, and buttons.
-## The fire button looks too while it is held.
+## The fire and gravity buttons look too while they are held.
 
 signal pause_pressed
 
@@ -60,7 +60,7 @@ func _press(finger: int, place: Vector2) -> void:
 		intent.jump()
 	elif _gravity.has_place(place, size):
 		_gravity.finger = finger
-		intent.switch_gravity()
+		intent.aim_gravity()
 	elif place.x < size.x * 0.45:
 		_stick_finger = finger
 		_stick_from = place
@@ -72,6 +72,8 @@ func _press(finger: int, place: Vector2) -> void:
 func _lift(finger: int) -> void:
 	if finger == _fire.finger:
 		intent.firing = false
+	if finger == _gravity.finger:
+		intent.switch_gravity()
 	if finger == _stick_finger:
 		_stick_finger = -1
 		intent.move = Vector2.ZERO

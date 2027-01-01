@@ -4,6 +4,7 @@ extends RefCounted
 
 var move := Vector2.ZERO ## Right and forward, at most of length 1.
 var firing := false
+var aiming_gravity := false ## Wants to see where gravity would go.
 
 var _look := Vector2.ZERO
 var _jump := false
@@ -19,7 +20,12 @@ func jump() -> void:
 	_jump = true
 
 
+func aim_gravity() -> void:
+	aiming_gravity = true
+
+
 func switch_gravity() -> void:
+	aiming_gravity = false
 	_switch = true
 
 
@@ -45,6 +51,7 @@ func take_switch() -> bool:
 func clear() -> void:
 	move = Vector2.ZERO
 	firing = false
+	aiming_gravity = false
 	_look = Vector2.ZERO
 	_jump = false
 	_switch = false

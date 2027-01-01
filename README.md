@@ -1,7 +1,7 @@
 # Antinormal
 
 A first-person shooter in a space station where down is wherever you choose.
-Look at a wall, a ceiling or a column, press **E**, and that is your floor.
+Hold **E**, look at a wall, a ceiling or a column, let go, and that is your floor.
 
 **Play it in the browser: https://slopmonium.github.io/fps-gravity/**
 
@@ -17,7 +17,7 @@ Beat the Warden in Command to open endless mode, where your best score is kept.
 | Move | WASD or arrow keys | left thumb, anywhere on the left |
 | Look | mouse | right thumb, anywhere on the right |
 | Fire | hold the left button | hold the fire button, drag it to aim |
-| Switch gravity | E | arrow button |
+| Switch gravity | hold E to aim, let go to switch | hold the arrow button, drag it to aim, let go |
 | Jump | Space | chevron button |
 | Pause | Esc or P | pause button |
 

@@ -1,6 +1,6 @@
 class_name GravityMarker
 extends Node3D
-## Shows on the surface ahead where gravity would go: a ring on a wall, a band around a cylinder.
+## Shows where gravity would go while the player aims it: a ring on a wall, a band around a cylinder.
 
 const MIN_TURN := deg_to_rad(20.0) ## Nothing to show for a surface that is the floor already.
 
@@ -23,7 +23,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	var target := player.aimed_gravity()
+	var target := player.aimed_gravity() if player.intent.aiming_gravity else null
 	visible = target != null and _would_turn(target)
 	if not visible:
 		return

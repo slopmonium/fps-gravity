@@ -24,6 +24,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed(&"jump"):
 		intent.jump()
 	elif event.is_action_pressed(&"switch_gravity"):
+		intent.aim_gravity()
+	elif event.is_action_released(&"switch_gravity") and intent.aiming_gravity:
 		intent.switch_gravity()
 
 
