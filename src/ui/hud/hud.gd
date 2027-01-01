@@ -5,11 +5,11 @@ extends Control
 @onready var crosshair: Crosshair = $Crosshair
 @onready var banner: Banner = $Banner
 @onready var way_marker: WayMarker = $WayMarker
-@onready var _vitals: Vitals = $Vitals
+@onready var _vitals: Vitals = $Edges/Vitals
 @onready var _arcs: DamageArcs = $DamageArcs
-@onready var _score: ScoreLabel = $Score
-@onready var _wave: Label = $Wave
-@onready var _boss: BossBar = $BossBar
+@onready var _score: ScoreLabel = $Edges/Score
+@onready var _wave: Label = $Edges/Wave
+@onready var _boss: BossBar = $Edges/BossBar
 @onready var _pointer_hint: PointerHint = $PointerHint
 
 var _wave_text := ""

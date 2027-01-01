@@ -7,7 +7,7 @@ extends Node
 @onready var _score: Score = $Score
 @onready var _flow: GameFlow = $Flow
 @onready var _hud: Hud = $Interface/Hud
-@onready var _touch: TouchControls = $Interface/Touch
+@onready var _touch: TouchControls = $Interface/Safe/Touch
 @onready var _devices: InputDevices = $Interface/Devices
 
 

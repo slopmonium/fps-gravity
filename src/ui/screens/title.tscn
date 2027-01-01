@@ -3,6 +3,7 @@
 [ext_resource type="Theme" path="res://src/ui/theme.tres" id="theme"]
 [ext_resource type="Script" path="res://src/ui/screens/title_screen.gd" id="script"]
 [ext_resource type="Script" path="res://src/ui/screens/wordmark.gd" id="mark"]
+[ext_resource type="Script" path="res://src/ui/safe_area.gd" id="safe"]
 
 [sub_resource type="Gradient" id="fade"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -30,7 +31,15 @@ mouse_filter = 2
 texture = SubResource("shade")
 expand_mode = 1
 
-[node name="Column" type="VBoxContainer" parent="."]
+[node name="Safe" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("safe")
+
+[node name="Column" type="VBoxContainer" parent="Safe"]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -41,49 +50,49 @@ offset_bottom = -30.0
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Wordmark" type="Control" parent="Column"]
+[node name="Wordmark" type="Control" parent="Safe/Column"]
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("mark")
 
-[node name="Gap" type="Control" parent="Column"]
+[node name="Gap" type="Control" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 18)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Actions" type="VBoxContainer" parent="Column"]
+[node name="Actions" type="VBoxContainer" parent="Safe/Column"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Play" type="Button" parent="Column/Actions"]
+[node name="Play" type="Button" parent="Safe/Column/Actions"]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Play"
 alignment = 0
 
-[node name="Endless" type="Button" parent="Column/Actions"]
+[node name="Endless" type="Button" parent="Safe/Column/Actions"]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Endless"
 alignment = 0
 
-[node name="Settings" type="Button" parent="Column/Actions"]
+[node name="Settings" type="Button" parent="Safe/Column/Actions"]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Settings"
 alignment = 0
 
-[node name="Credits" type="Button" parent="Column/Actions"]
+[node name="Credits" type="Button" parent="Safe/Column/Actions"]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Credits"
 alignment = 0
 
-[node name="Gap2" type="Control" parent="Column"]
+[node name="Gap2" type="Control" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Best" type="Label" parent="Column"]
+[node name="Best" type="Label" parent="Safe/Column"]
 layout_mode = 2
 theme_type_variation = &"Quiet"

@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" path="res://src/ui/theme.tres" id="theme"]
 [ext_resource type="Script" path="res://src/ui/screens/end_screen.gd" id="script"]
+[ext_resource type="Script" path="res://src/ui/safe_area.gd" id="safe"]
 
 [sub_resource type="Gradient" id="fade"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -29,7 +30,15 @@ mouse_filter = 2
 texture = SubResource("shade")
 expand_mode = 1
 
-[node name="Column" type="VBoxContainer" parent="."]
+[node name="Safe" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("safe")
+
+[node name="Column" type="VBoxContainer" parent="Safe"]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -40,53 +49,53 @@ offset_bottom = -30.0
 theme_override_constants/separation = 12
 alignment = 1
 
-[node name="Title" type="Label" parent="Column"]
+[node name="Title" type="Label" parent="Safe/Column"]
 layout_mode = 2
 theme_type_variation = &"Heading"
 text = "You are down"
 
-[node name="Text" type="Label" parent="Column"]
+[node name="Text" type="Label" parent="Safe/Column"]
 layout_mode = 2
 autowrap_mode = 2
 
-[node name="Gap" type="Control" parent="Column"]
+[node name="Gap" type="Control" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Points" type="Label" parent="Column"]
+[node name="Points" type="Label" parent="Safe/Column"]
 layout_mode = 2
 theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 84
 text = "0"
 theme_override_constants/line_spacing = 0
 
-[node name="Best" type="Label" parent="Column"]
+[node name="Best" type="Label" parent="Safe/Column"]
 layout_mode = 2
 theme_type_variation = &"Quiet"
 
-[node name="Gap2" type="Control" parent="Column"]
+[node name="Gap2" type="Control" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Actions" type="VBoxContainer" parent="Column"]
+[node name="Actions" type="VBoxContainer" parent="Safe/Column"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Retry" type="Button" parent="Column/Actions"]
+[node name="Retry" type="Button" parent="Safe/Column/Actions"]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Try this room again"
 alignment = 0
 
-[node name="KeepGoing" type="Button" parent="Column/Actions"]
+[node name="KeepGoing" type="Button" parent="Safe/Column/Actions"]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Keep going"
 alignment = 0
 
-[node name="Leave" type="Button" parent="Column/Actions"]
+[node name="Leave" type="Button" parent="Safe/Column/Actions"]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 text = "Leave to title"

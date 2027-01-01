@@ -23,6 +23,7 @@ var _stick_finger := -1
 var _stick_from := Vector2.ZERO
 var _stick_to := Vector2.ZERO
 var _look_finger := -1
+var _places: Dictionary[int, Vector2] = {} ## Where each finger was last.
 
 var _fire := TouchButton.new(Vector2(165, 235), 74.0, TouchIcons.fire)
 var _jump := TouchButton.new(Vector2(95, 88), 54.0, TouchIcons.jump)
@@ -39,6 +40,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if not active or not is_visible_in_tree():
 		return
+	event = make_input_local(event)
 	if event is InputEventScreenTouch:
 		if event.pressed:
 			_press(event.index, event.position)
@@ -46,10 +48,11 @@ func _input(event: InputEvent) -> void:
 			_lift(event.index)
 		queue_redraw()
 	elif event is InputEventScreenDrag:
-		_drag(event.index, event.position, event.relative)
+		_drag(event.index, event.position)
 
 
 func _press(finger: int, place: Vector2) -> void:
+	_places[finger] = place
 	if _pause.has_place(place, size):
 		pause_pressed.emit()
 	elif _fire.has_place(place, size):
@@ -70,6 +73,7 @@ func _press(finger: int, place: Vector2) -> void:
 
 
 func _lift(finger: int) -> void:
+	_places.erase(finger)
 	if finger == _fire.finger:
 		intent.firing = false
 	if finger == _gravity.finger:
@@ -84,7 +88,12 @@ func _lift(finger: int) -> void:
 			button.finger = -1
 
 
-func _drag(finger: int, place: Vector2, by: Vector2) -> void:
+func _drag(finger: int, place: Vector2) -> void:
+	if not _places.has(finger):
+		return
+	# Not `event.relative`: on the web, Godot mixes up the fingers in it when there are several.
+	var by := place - _places[finger]
+	_places[finger] = place
 	if finger == _stick_finger:
 		_stick_to = place
 		var lean := (place - _stick_from) / STICK
@@ -115,6 +124,7 @@ func _place_pause() -> void:
 
 
 func _let_go() -> void:
+	_places.clear()
 	_stick_finger = -1
 	_look_finger = -1
 	for button: TouchButton in [_fire, _jump, _gravity]:

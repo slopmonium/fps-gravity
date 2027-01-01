@@ -40,6 +40,7 @@
 [ext_resource type="Script" path="res://src/audio/player_sounds.gd" id="a7"]
 [ext_resource type="Script" path="res://src/audio/station_sounds.gd" id="a8"]
 [ext_resource type="Script" path="res://src/audio/menu_sounds.gd" id="a9"]
+[ext_resource type="Script" path="res://src/ui/safe_area.gd" id="safe"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1")
@@ -93,7 +94,15 @@ process_mode = 3
 [node name="Hud" parent="Interface" instance=ExtResource("13")]
 process_mode = 1
 
-[node name="Touch" type="Control" parent="Interface" node_paths=PackedStringArray("aim_assist", "eye")]
+[node name="Safe" type="Control" parent="Interface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("safe")
+
+[node name="Touch" type="Control" parent="Interface/Safe" node_paths=PackedStringArray("aim_assist", "eye")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -101,8 +110,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("14")
-aim_assist = NodePath("../../Stage/Player/AimAssist")
-eye = NodePath("../../Stage/Player/View")
+aim_assist = NodePath("../../../Stage/Player/AimAssist")
+eye = NodePath("../../../Stage/Player/View")
 
 [node name="Desktop" type="Node" parent="Interface"]
 script = ExtResource("16")
@@ -110,7 +119,7 @@ script = ExtResource("16")
 [node name="Devices" type="Node" parent="Interface" node_paths=PackedStringArray("desktop", "touch")]
 script = ExtResource("15")
 desktop = NodePath("../Desktop")
-touch = NodePath("../Touch")
+touch = NodePath("../Safe/Touch")
 
 [node name="Screens" type="Control" parent="Interface"]
 layout_mode = 3
