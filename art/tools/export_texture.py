@@ -11,8 +11,8 @@ import os
 import bpy
 import numpy as np
 
-import lightmap
 import meshes
+import pictures
 
 SIZE = 1024
 TILE = 4.0  # Metres in Blender. The game may stretch it, see src/station/room_skin.gd.
@@ -39,8 +39,8 @@ def export(out, name, _quick):
         shader = next(n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         shader.inputs["Roughness"].default_value = shader.inputs["Metallic"].default_value
     accent = _bake(plane, tile, "ROUGHNESS", 4)[..., :1]
-    _save(normal, os.path.join(out, name + "_normal.webp"))
-    _save(np.concatenate([shade, gloss, accent], axis=2), os.path.join(out, name + "_mask.webp"))
+    pictures.save(normal, os.path.join(out, name + "_normal.webp"), 92)
+    pictures.save(np.concatenate([shade, gloss, accent], axis=2), os.path.join(out, name + "_mask.webp"), 92)
 
 
 def _repeat(tile):
@@ -86,13 +86,6 @@ def _bake(plane, tile, kind, samples):
     plane.select_set(True)
     bpy.context.view_layer.objects.active = plane
     bpy.ops.object.bake(type=kind, margin=0)
-    pixels = np.empty(SIZE * SIZE * 4, np.float32)
-    picture.pixels.foreach_get(pixels)
+    pixels = pictures.pixels_of(picture)
     nodes.remove(node)
-    return pixels.reshape(SIZE, SIZE, 4)[::-1, :, :3].copy()
-
-
-def _save(values, path):
-    from PIL import Image
-
-    Image.fromarray((np.clip(values, 0, 1) * 255 + 0.5).astype(np.uint8), "RGB").save(path, quality=92, method=6)
+    return pixels

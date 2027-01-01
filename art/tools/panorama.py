@@ -5,7 +5,7 @@ import os
 
 import bpy
 
-from lightmap import read
+from pictures import read
 
 
 def draw(place, width, samples):

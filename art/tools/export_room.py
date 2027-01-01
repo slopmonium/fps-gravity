@@ -13,6 +13,7 @@ import kinds
 import lightmap
 import meshes
 import panorama
+import pictures
 
 BRIGHTEST = 4.0  # Light above this is cut off.
 GLOW_LIGHT = 0.15  # How much of their shine glowing materials give to the room, unless the scene says otherwise.
@@ -62,7 +63,7 @@ def export(out, name, quick):
     room["low"] = json.dumps(_to_game(Vector((low.x, high.y, low.z))))
     room["high"] = json.dumps(_to_game(Vector((high.x, low.y, high.z))))
     _write(parts, path + ".glb")
-    _tell_godot(path + ".glb.import")
+    _tell_godot(path)
 
 
 def _check(groups):
@@ -120,7 +121,7 @@ def _bake(room, groups, path, texels, samples, middle, panes):
         obj.hide_render = obj is not room
     _dim_glow(room, float(bpy.context.scene.get("glow_light", GLOW_LIGHT)))
     light = lightmap.bake(room, texels, samples)
-    lightmap.save(light, path + "_light.webp", BRIGHTEST, 90)
+    lightmap.save(light, path + "_light.webp", BRIGHTEST, pictures.LOSSLESS)
     around = panorama.draw(middle, 512, samples)
     lightmap.save(around, path + "_around.webp", BRIGHTEST, 85)
 
@@ -148,11 +149,19 @@ def _write(parts, path):
 
 
 def _tell_godot(path):
-    """Names the script that turns the .glb into a room, for a room that Godot has not seen yet."""
+    """Tells Godot how to import the files of a room that it has not seen yet."""
+    _write_import(path + ".glb", "scene", "PackedScene", (
+        'import_script/path="res://src/station/import/import_room.gd"',
+        "meshes/generate_lods=false", "meshes/create_shadow_meshes=false",
+        "meshes/light_baking=0", "meshes/force_disable_compression=true", "animation/import=false"))
+    # Lossy compression would draw blocks on walls that are softly lit.
+    _write_import(path + "_light.webp", "texture", "CompressedTexture2D", (
+        "compress/mode=0", "mipmaps/generate=false", "detect_3d/compress_to=0"))
+
+
+def _write_import(path, importer, kind, params):
+    path += ".import"
     if os.path.exists(path):
         return
     with open(path, "w") as file:
-        file.write('[remap]\n\nimporter="scene"\ntype="PackedScene"\n\n[params]\n\n'
-                   'import_script/path="res://src/station/import/import_room.gd"\n'
-                   'meshes/generate_lods=false\nmeshes/create_shadow_meshes=false\n'
-                   'meshes/light_baking=0\nmeshes/force_disable_compression=true\nanimation/import=false\n')
+        file.write('[remap]\n\nimporter="%s"\ntype="%s"\n\n[params]\n\n%s\n' % (importer, kind, "\n".join(params)))

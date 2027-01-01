@@ -1,12 +1,21 @@
 """Bakes the light of a scene into one picture."""
 
 import math
-import os
 
 import bpy
 import numpy as np
 
+import denoise
+import pictures
+
 UV_NAME = "light"
+TARGET = "bake target"
+MARGIN = 6  # Texels around each piece that get light too.
+# Light straight from lamps has sharp shadows, so it gets more samples and little smoothing.
+DIRECT_SHARE = 4
+DIRECT_STEPS = (4, 2, 1, 1)
+DIRECT_CONTRAST = 0.25
+BOUNCED_STEPS = (8, 4, 2, 1)
 
 
 def unwrap(obj, texels, margin=3):
@@ -31,71 +40,45 @@ def bake(obj, texels, samples):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
-    scene.cycles.samples = samples
-    scene.cycles.max_bounces = 6
     scene.cycles.diffuse_bounces = 5
     scene.cycles.sample_clamp_indirect = 4.0
-    picture = bpy.data.images.new("light", texels, texels, float_buffer=True)
-    for slot in obj.material_slots:
-        nodes = slot.material.node_tree.nodes
-        node = nodes.new("ShaderNodeTexImage")
-        node.image = picture
-        nodes.active = node
     obj.data.uv_layers.active = obj.data.uv_layers[UV_NAME]
     _only(obj)
-    bpy.ops.object.bake(type="DIFFUSE", pass_filter={"DIRECT", "INDIRECT"}, margin=8,
-                        margin_type="EXTEND", use_clear=True)
-    return denoise(picture)
-
-
-def denoise(picture):
-    """Cleans a noisy picture with the compositor."""
-    width, height = picture.size
-    scene = bpy.data.scenes.new("denoise")
-    tree = bpy.data.node_groups.new("denoise", "CompositorNodeTree")
-    tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
-    source = tree.nodes.new("CompositorNodeImage")
-    source.image = picture
-    clean = tree.nodes.new("CompositorNodeDenoise")
-    out = tree.nodes.new("NodeGroupOutput")
-    tree.links.new(source.outputs[0], clean.inputs[0])
-    tree.links.new(clean.outputs[0], out.inputs[0])
-    scene.compositing_node_group = tree
-    scene.render.engine = "CYCLES"
-    scene.cycles.samples = 1
-    camera = bpy.data.objects.new("denoise", bpy.data.cameras.new("denoise"))
-    scene.collection.objects.link(camera)
-    scene.camera = camera
-    render = scene.render
-    render.resolution_x, render.resolution_y, render.resolution_percentage = width, height, 100
-    render.image_settings.file_format = "OPEN_EXR"
-    render.filepath = os.path.join(bpy.app.tempdir, "denoised.exr")
-    bpy.ops.render.render(write_still=True, scene=scene.name)
-    bpy.data.scenes.remove(scene)
-    return read(render_path())
-
-
-def render_path():
-    return os.path.join(bpy.app.tempdir, "denoised.exr")
-
-
-def read(path):
-    """The pixels of a picture file as height x width x 3, top row first."""
-    picture = bpy.data.images.load(path)
-    width, height = picture.size
-    pixels = np.empty(width * height * 4, np.float32)
-    picture.pixels.foreach_get(pixels)
-    bpy.data.images.remove(picture)
-    return pixels.reshape(height, width, 4)[::-1, :, :3].copy()
+    surface = denoise.Surface(_bake(obj, texels, 1, type="POSITION"),
+                              _bake(obj, texels, 1, type="NORMAL", normal_space="OBJECT") * 2.0 - 1.0)
+    scene.cycles.max_bounces = 0
+    direct = _bake(obj, texels, samples * DIRECT_SHARE, type="DIFFUSE", pass_filter={"DIRECT"})
+    scene.cycles.max_bounces = 6
+    bounced = _bake(obj, texels, samples, type="DIFFUSE", pass_filter={"INDIRECT"})
+    lit = denoise.is_lit(direct + bounced, surface)
+    surface.known = lit
+    light = (denoise.smooth(direct, surface, DIRECT_STEPS, DIRECT_CONTRAST)
+             + denoise.smooth(bounced, surface, BOUNCED_STEPS))
+    return denoise.fill(light, lit, MARGIN)
 
 
 def save(light, path, brightest, quality):
     """Writes light as a small picture. The game squares the values and multiplies by `brightest`."""
-    from PIL import Image
+    shades = np.sqrt(np.clip(light / brightest, 0.0, 1.0)) * 255.0
+    # A little noise hides the steps between the 256 shades that a picture can have.
+    noise = np.random.default_rng(0).random(shades.shape[:2], np.float32)[..., None] - 0.5
+    pictures.save(np.where(shades > 0.0, np.rint(shades + noise), 0.0) / 255.0, path, quality)
 
-    squeezed = np.sqrt(np.clip(light / brightest, 0.0, 1.0))
-    bytes_ = (squeezed * 255.0 + 0.5).astype(np.uint8)
-    Image.fromarray(bytes_, "RGB").save(path, quality=quality, method=6)
+
+def _bake(obj, texels, samples, **what):
+    bpy.context.scene.cycles.samples = samples
+    picture = bpy.data.images.new("bake", texels, texels, float_buffer=True)
+    picture.colorspace_settings.name = "Non-Color"
+    for slot in obj.material_slots:
+        nodes = slot.material.node_tree.nodes
+        node = nodes.get(TARGET) or nodes.new("ShaderNodeTexImage")
+        node.name = TARGET
+        node.image = picture
+        nodes.active = node
+    bpy.ops.object.bake(margin=0, use_clear=True, **what)
+    pixels = pictures.pixels_of(picture)
+    bpy.data.images.remove(picture)
+    return pixels
 
 
 def _only(obj):
