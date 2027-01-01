@@ -29,3 +29,5 @@ Godot 4.8 (GDScript, `gl_compatibility`), for the web on GitHub Pages. README.md
 - Light maps are imported without loss, as lossy blocks show on softly lit props. `art/tools/denoise.py` cleans them along the surfaces of the room.
 - After adding a class with `class_name`, run `--import` once before the tests.
 - A dynamic `load()` needs a `# godot-ci: keep ...` comment, or the check in CI fails.
+- The picture goes behind the notch and the home bar of phones. Anything to read or touch near an edge goes inside a `SafeArea`.
+- Don't use `relative` of touch events: on the web, Godot mixes up the fingers in it when there are several.

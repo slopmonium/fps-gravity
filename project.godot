@@ -20,6 +20,7 @@ buses/default_bus_layout="res://src/audio/bus_layout.tres"
 [autoload]
 
 Settings="*res://src/settings/settings.gd"
+ScreenEdges="*res://src/ui/screen_edges.gd"
 
 [debug]
 

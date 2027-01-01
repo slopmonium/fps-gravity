@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://src/ui/rows/setting_slider.gd" id="slider"]
 [ext_resource type="Script" path="res://src/ui/rows/setting_toggle.gd" id="toggle"]
 [ext_resource type="Script" path="res://src/ui/rows/quality_row.gd" id="quality"]
+[ext_resource type="Script" path="res://src/ui/safe_area.gd" id="safe"]
 
 [sub_resource type="Gradient" id="fade"]
 offsets = PackedFloat32Array(0, 0.55, 1)
@@ -34,7 +35,15 @@ mouse_filter = 2
 texture = SubResource("shade")
 expand_mode = 1
 
-[node name="Column" type="VBoxContainer" parent="."]
+[node name="Safe" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("safe")
+
+[node name="Column" type="VBoxContainer" parent="Safe"]
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
@@ -45,24 +54,24 @@ offset_bottom = -30.0
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Title" type="Label" parent="Column"]
+[node name="Title" type="Label" parent="Safe/Column"]
 layout_mode = 2
 theme_type_variation = &"Heading"
 text = "Settings"
 
-[node name="MouseSpeed" type="HBoxContainer" parent="Column"]
+[node name="MouseSpeed" type="HBoxContainer" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 18
 script = ExtResource("slider")
 key = &"mouse_speed"
 
-[node name="Name" type="Label" parent="Column/MouseSpeed"]
+[node name="Name" type="Label" parent="Safe/Column/MouseSpeed"]
 layout_mode = 2
 text = "Mouse speed"
 custom_minimum_size = Vector2(230, 0)
 
-[node name="Slider" type="HSlider" parent="Column/MouseSpeed"]
+[node name="Slider" type="HSlider" parent="Safe/Column/MouseSpeed"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -71,24 +80,24 @@ max_value = 3.0
 step = 0.05
 value = 0.2
 
-[node name="Value" type="Label" parent="Column/MouseSpeed"]
+[node name="Value" type="Label" parent="Safe/Column/MouseSpeed"]
 layout_mode = 2
 custom_minimum_size = Vector2(80, 0)
 horizontal_alignment = 2
 
-[node name="TouchSpeed" type="HBoxContainer" parent="Column"]
+[node name="TouchSpeed" type="HBoxContainer" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 18
 script = ExtResource("slider")
 key = &"touch_speed"
 
-[node name="Name" type="Label" parent="Column/TouchSpeed"]
+[node name="Name" type="Label" parent="Safe/Column/TouchSpeed"]
 layout_mode = 2
 text = "Touch speed"
 custom_minimum_size = Vector2(230, 0)
 
-[node name="Slider" type="HSlider" parent="Column/TouchSpeed"]
+[node name="Slider" type="HSlider" parent="Safe/Column/TouchSpeed"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -97,12 +106,12 @@ max_value = 3.0
 step = 0.05
 value = 0.2
 
-[node name="Value" type="Label" parent="Column/TouchSpeed"]
+[node name="Value" type="Label" parent="Safe/Column/TouchSpeed"]
 layout_mode = 2
 custom_minimum_size = Vector2(80, 0)
 horizontal_alignment = 2
 
-[node name="FieldOfView" type="HBoxContainer" parent="Column"]
+[node name="FieldOfView" type="HBoxContainer" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 18
@@ -111,12 +120,12 @@ key = &"field_of_view"
 format = "%d°"
 shown_as = 1.0
 
-[node name="Name" type="Label" parent="Column/FieldOfView"]
+[node name="Name" type="Label" parent="Safe/Column/FieldOfView"]
 layout_mode = 2
 text = "Field of view"
 custom_minimum_size = Vector2(230, 0)
 
-[node name="Slider" type="HSlider" parent="Column/FieldOfView"]
+[node name="Slider" type="HSlider" parent="Safe/Column/FieldOfView"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -125,24 +134,24 @@ max_value = 105.0
 step = 1.0
 value = 65.0
 
-[node name="Value" type="Label" parent="Column/FieldOfView"]
+[node name="Value" type="Label" parent="Safe/Column/FieldOfView"]
 layout_mode = 2
 custom_minimum_size = Vector2(80, 0)
 horizontal_alignment = 2
 
-[node name="Sound" type="HBoxContainer" parent="Column"]
+[node name="Sound" type="HBoxContainer" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 18
 script = ExtResource("slider")
 key = &"sound_volume"
 
-[node name="Name" type="Label" parent="Column/Sound"]
+[node name="Name" type="Label" parent="Safe/Column/Sound"]
 layout_mode = 2
 text = "Sound"
 custom_minimum_size = Vector2(230, 0)
 
-[node name="Slider" type="HSlider" parent="Column/Sound"]
+[node name="Slider" type="HSlider" parent="Safe/Column/Sound"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -151,24 +160,24 @@ max_value = 1.0
 step = 0.05
 value = 0.0
 
-[node name="Value" type="Label" parent="Column/Sound"]
+[node name="Value" type="Label" parent="Safe/Column/Sound"]
 layout_mode = 2
 custom_minimum_size = Vector2(80, 0)
 horizontal_alignment = 2
 
-[node name="Music" type="HBoxContainer" parent="Column"]
+[node name="Music" type="HBoxContainer" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 18
 script = ExtResource("slider")
 key = &"music_volume"
 
-[node name="Name" type="Label" parent="Column/Music"]
+[node name="Name" type="Label" parent="Safe/Column/Music"]
 layout_mode = 2
 text = "Music"
 custom_minimum_size = Vector2(230, 0)
 
-[node name="Slider" type="HSlider" parent="Column/Music"]
+[node name="Slider" type="HSlider" parent="Safe/Column/Music"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
@@ -177,63 +186,63 @@ max_value = 1.0
 step = 0.05
 value = 0.0
 
-[node name="Value" type="Label" parent="Column/Music"]
+[node name="Value" type="Label" parent="Safe/Column/Music"]
 layout_mode = 2
 custom_minimum_size = Vector2(80, 0)
 horizontal_alignment = 2
 
-[node name="InvertY" type="HBoxContainer" parent="Column"]
+[node name="InvertY" type="HBoxContainer" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 18
 script = ExtResource("toggle")
 key = &"invert_y"
 
-[node name="Name" type="Label" parent="Column/InvertY"]
+[node name="Name" type="Label" parent="Safe/Column/InvertY"]
 layout_mode = 2
 text = "Invert up and down"
 custom_minimum_size = Vector2(230, 0)
 
-[node name="Switch" type="Button" parent="Column/InvertY"]
+[node name="Switch" type="Button" parent="Safe/Column/InvertY"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Off"
 
-[node name="CalmCamera" type="HBoxContainer" parent="Column"]
+[node name="CalmCamera" type="HBoxContainer" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 18
 script = ExtResource("toggle")
 key = &"calm_camera"
 
-[node name="Name" type="Label" parent="Column/CalmCamera"]
+[node name="Name" type="Label" parent="Safe/Column/CalmCamera"]
 layout_mode = 2
 text = "Calm camera"
 custom_minimum_size = Vector2(230, 0)
 
-[node name="Switch" type="Button" parent="Column/CalmCamera"]
+[node name="Switch" type="Button" parent="Safe/Column/CalmCamera"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Off"
 
-[node name="Quality" type="HBoxContainer" parent="Column"]
+[node name="Quality" type="HBoxContainer" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 18
 script = ExtResource("quality")
 
-[node name="Name" type="Label" parent="Column/Quality"]
+[node name="Name" type="Label" parent="Safe/Column/Quality"]
 layout_mode = 2
 text = "Graphics"
 custom_minimum_size = Vector2(230, 0)
 
-[node name="Choices" type="HBoxContainer" parent="Column/Quality"]
+[node name="Choices" type="HBoxContainer" parent="Safe/Column/Quality"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Auto" type="Button" parent="Column/Quality/Choices"]
+[node name="Auto" type="Button" parent="Safe/Column/Quality/Choices"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
@@ -241,7 +250,7 @@ text = "Auto"
 toggle_mode = true
 button_group = SubResource("choices")
 
-[node name="Low" type="Button" parent="Column/Quality/Choices"]
+[node name="Low" type="Button" parent="Safe/Column/Quality/Choices"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
@@ -249,7 +258,7 @@ text = "Low"
 toggle_mode = true
 button_group = SubResource("choices")
 
-[node name="Medium" type="Button" parent="Column/Quality/Choices"]
+[node name="Medium" type="Button" parent="Safe/Column/Quality/Choices"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
@@ -257,7 +266,7 @@ text = "Medium"
 toggle_mode = true
 button_group = SubResource("choices")
 
-[node name="High" type="Button" parent="Column/Quality/Choices"]
+[node name="High" type="Button" parent="Safe/Column/Quality/Choices"]
 custom_minimum_size = Vector2(110, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
@@ -265,16 +274,16 @@ text = "High"
 toggle_mode = true
 button_group = SubResource("choices")
 
-[node name="Gap" type="Control" parent="Column"]
+[node name="Gap" type="Control" parent="Safe/Column"]
 custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Actions" type="VBoxContainer" parent="Column"]
+[node name="Actions" type="VBoxContainer" parent="Safe/Column"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Back" type="Button" parent="Column/Actions"]
+[node name="Back" type="Button" parent="Safe/Column/Actions"]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 text = "Back"

@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://src/ui/hud/score_label.gd" id="8"]
 [ext_resource type="Script" path="res://src/ui/hud/pointer_hint.gd" id="10"]
 [ext_resource type="Theme" path="res://src/ui/theme.tres" id="9"]
+[ext_resource type="Script" path="res://src/ui/safe_area.gd" id="safe"]
 
 [node name="Hud" type="Control"]
 layout_mode = 3
@@ -44,7 +45,15 @@ anchor_bottom = 1.0
 mouse_filter = 2
 script = ExtResource("5")
 
-[node name="Vitals" type="Control" parent="."]
+[node name="Edges" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("safe")
+
+[node name="Vitals" type="Control" parent="Edges"]
 custom_minimum_size = Vector2(330, 38)
 layout_mode = 1
 anchors_preset = 2
@@ -57,7 +66,7 @@ offset_bottom = -34.0
 mouse_filter = 2
 script = ExtResource("3")
 
-[node name="Wave" type="Label" parent="."]
+[node name="Wave" type="Label" parent="Edges"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -69,7 +78,7 @@ offset_bottom = 60.0
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
-[node name="BossBar" type="Control" parent="."]
+[node name="BossBar" type="Control" parent="Edges"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -81,7 +90,7 @@ offset_bottom = 106.0
 mouse_filter = 2
 script = ExtResource("7")
 
-[node name="Score" type="VBoxContainer" parent="."]
+[node name="Score" type="VBoxContainer" parent="Edges"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -94,14 +103,14 @@ mouse_filter = 2
 theme_override_constants/separation = -4
 script = ExtResource("8")
 
-[node name="Points" type="Label" parent="Score"]
+[node name="Points" type="Label" parent="Edges/Score"]
 layout_mode = 2
 theme_type_variation = &"Heading"
 theme_override_font_sizes/font_size = 34
 text = "0"
 horizontal_alignment = 2
 
-[node name="Note" type="Label" parent="Score"]
+[node name="Note" type="Label" parent="Edges/Score"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
