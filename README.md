@@ -92,8 +92,8 @@ The builds use a Godot engine without the parts that the game does not use, whic
 
 ```sh
 godot --headless --path . --import
-godot --headless --path . --script res://build/detect_classes.gd -- build/web.gdbuild res://src/desktop
-godot --headless --path . --script res://build/detect_classes.gd -- build/desktop.gdbuild
+godot --headless --path . --script res://build/detect_classes.gd -- build/web.gdbuild res://tests res://src/desktop
+godot --headless --path . --script res://build/detect_classes.gd -- build/desktop.gdbuild res://tests
 ```
 
 To export by hand, install Godot's export templates, clear *Custom Template* in the preset, and export.

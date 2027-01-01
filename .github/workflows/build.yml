@@ -106,8 +106,8 @@ jobs:
       - name: Regenerate the profiles
         run: |
           "$GODOT" --headless --path . --import
-          "$GODOT" --headless --path . --script res://build/detect_classes.gd -- build/web.gdbuild res://src/desktop
-          "$GODOT" --headless --path . --script res://build/detect_classes.gd -- build/desktop.gdbuild
+          "$GODOT" --headless --path . --script res://build/detect_classes.gd -- build/web.gdbuild res://tests res://src/desktop
+          "$GODOT" --headless --path . --script res://build/detect_classes.gd -- build/desktop.gdbuild res://tests
 
       - name: Compare with the committed profiles
         run: |

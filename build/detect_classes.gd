@@ -4,11 +4,11 @@ extends SceneTree
 ## doubt. Run with the official editor of the pinned version, after --import:
 ##
 ##     godot --headless --path . --import
-##     godot --headless --path . --script res://build/detect_classes.gd -- build/desktop.gdbuild
+##     godot --headless --path . --script res://build/detect_classes.gd -- build/desktop.gdbuild res://tests
 ##
 ## Folders named after the output are not looked at, for a platform that doesn't get them:
 ##
-##     godot --headless --path . --script res://build/detect_classes.gd -- build/web.gdbuild res://src/desktop
+##     godot --headless --path . --script res://build/detect_classes.gd -- build/web.gdbuild res://tests res://src/desktop
 
 ## The editor always keeps these and everything deriving from them.
 const ALWAYS_KEEP_TREES: Array[String] = ["Font", "InputEvent", "ShaderInclude", "StyleBox", "Window"]
