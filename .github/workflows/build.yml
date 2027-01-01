@@ -237,6 +237,7 @@ jobs:
       - name: Export
         run: |
           mkdir -p dist/web dist/linux dist/windows
+          touch dist/.gdignore # Or Godot takes what it exported for a part of the game.
           "$GODOT" --headless --path . --import
           export_preset() {
             local status=0
