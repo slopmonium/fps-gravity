@@ -15,10 +15,15 @@ var _heading := false
 var _idle := 0.0 ## Since the last thing that worked.
 var _wander := 0.0
 var _cornered := 0.0
+var _nearest_yet := INF ## To the door.
+var _no_nearer := 0.0
 
 
 func _ready() -> void:
-	run.heading_to.connect(func(_i: int, _p: RoomPlan) -> void: _heading = true)
+	run.heading_to.connect(func(_i: int, _p: RoomPlan) -> void:
+		_heading = true
+		_nearest_yet = INF
+		_no_nearer = 0.0)
 	run.room_entered.connect(func(_i: int, _p: RoomPlan) -> void: _heading = false)
 	(player.get_node("Rifle") as Rifle).fired.connect(func(_end: Vector3, _normal: Vector3, struck: Hurtbox) -> void:
 		if struck:
@@ -79,22 +84,27 @@ func _travel(delta: float) -> void:
 	var before := posmod(run.index - 1, station.rooms.size())
 	var door := station.doors[before]
 	var way := -door.global_basis.z
+	var tube := _tube_ahead(station.rooms[before], way)
+	_give_up_sometimes(door, delta)
 	if player.gravity.down_at(player.global_position).angle_to(way) > 0.1:
 		_look_at(player.view.global_position + way)
 		_stuck += delta
 		var aimed := player.aimed_gravity()
-		if aimed and aimed.cylinder == null and aimed.normal.angle_to(-way) < 0.1:
+		if aimed and aimed.cylinder == null and aimed.normal.angle_to(-way) < 0.1 and _is_at(door, aimed.point, way):
 			if _stuck > 0.3:
 				_stuck = 0.0
 				player.intent.switch_gravity()
 		else: # Something is in between: go where the door is straight ahead.
-			if aimed and aimed.cylinder:
-				player.intent.move = Vector2(1, 0)
+			if tube:
+				_walk(_past(tube, way))
 			else:
 				_walk(player.gravity.field.way(player.global_position, door.global_position).slide(way))
 			if _stuck > 2.0:
 				_stuck = 0.0
 				player.intent.jump()
+		return
+	if tube and player.is_on_floor() and not _is_at(door, player.global_position, way):
+		_walk(_past(tube, way)) # It landed on the tube. Step off it.
 		return
 	var goal := (door.global_position - player.global_position).slide(way)
 	if goal.length() > 0.3:
@@ -104,6 +114,42 @@ func _travel(delta: float) -> void:
 	if _stuck > 0.5:
 		_stuck = 0.0
 		player.intent.jump()
+
+
+## Tries from somewhere else when the door has not come nearer for a while.
+func _give_up_sometimes(door: Door, delta: float) -> void:
+	var left := player.global_position.distance_to(door.global_position)
+	if left < _nearest_yet - 0.5:
+		_nearest_yet = left
+		_no_nearer = 0.0
+	_no_nearer += delta
+	if _no_nearer > 6.0:
+		_no_nearer = 0.0
+		_nearest_yet = INF
+		_escape()
+
+
+func _is_at(door: Door, place: Vector3, way: Vector3) -> bool:
+	return (door.global_position - place).dot(way) < 2.0
+
+
+## The column or tube that the player would fall onto on the way to the door.
+func _tube_ahead(room: Room, way: Vector3) -> GravityCylinder:
+	for tube in room.find_children("*", "GravityCylinder", true, false):
+		var to := (tube as GravityCylinder).global_position - player.global_position
+		if to.dot(way) > 0.0 and absf(to.dot(_across(tube, way))) < tube.radius + 1.5:
+			return tube
+	return null
+
+
+## The shorter way around it.
+func _past(tube: GravityCylinder, way: Vector3) -> Vector3:
+	var across := _across(tube, way)
+	return across if (player.global_position - tube.global_position).dot(across) >= 0.0 else -across
+
+
+func _across(tube: GravityCylinder, way: Vector3) -> Vector3:
+	return tube.global_basis.y.cross(way).normalized()
 
 
 func _walk(way: Vector3) -> void:
