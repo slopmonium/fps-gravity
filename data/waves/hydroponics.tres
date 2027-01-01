@@ -30,5 +30,4 @@ at_once = 8
 [resource]
 script = ExtResource("1")
 title = "Hydroponics"
-hint = "Walkers follow you to any surface."
 waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])

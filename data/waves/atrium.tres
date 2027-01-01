@@ -30,5 +30,4 @@ at_once = 7
 [resource]
 script = ExtResource("1")
 title = "Atrium"
-hint = "The column has a pull of its own. Switch to it and walk around it."
 waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])

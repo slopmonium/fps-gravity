@@ -30,5 +30,4 @@ at_once = 9
 [resource]
 script = ExtResource("1")
 title = "Reactor"
-hint = "Robots that you shoot while falling count twice."
 waves = Array[ExtResource("2")]([SubResource("wave_1"), SubResource("wave_2"), SubResource("wave_3")])

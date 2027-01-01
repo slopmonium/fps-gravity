@@ -2,7 +2,7 @@ class_name Bolts
 extends MultiMeshInstance3D
 ## All bolts of energy that fly through the station. They are drawn together, which keeps hundreds cheap.
 
-signal burst(point: Vector3, normal: Vector3)
+signal burst(point: Vector3, normal: Vector3, struck: Hurtbox)
 
 const LIFE := 6.0
 
@@ -71,5 +71,5 @@ func _meets_something(space: PhysicsDirectSpaceState3D, bolt: Bolt, delta: float
 	var struck := hit.collider as Hurtbox
 	if struck:
 		struck.strike(Hit.new(bolt.damage, hit.position, bolt.velocity.normalized()))
-	burst.emit(hit.position, hit.normal)
+	burst.emit(hit.position, hit.normal, struck)
 	return true

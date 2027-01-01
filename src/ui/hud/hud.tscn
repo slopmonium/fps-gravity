@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://src/ui/hud/banner.gd" id="6"]
 [ext_resource type="Script" path="res://src/ui/hud/boss_bar.gd" id="7"]
 [ext_resource type="Script" path="res://src/ui/hud/score_label.gd" id="8"]
-[ext_resource type="Script" path="res://src/ui/hud/controls_hint.gd" id="10"]
+[ext_resource type="Script" path="res://src/ui/hud/pointer_hint.gd" id="10"]
 [ext_resource type="Theme" path="res://src/ui/theme.tres" id="9"]
 
 [node name="Hud" type="Control"]
@@ -131,7 +131,7 @@ theme_override_font_sizes/font_size = 25
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Controls" type="Label" parent="."]
+[node name="PointerHint" type="Label" parent="."]
 layout_mode = 1
 anchor_left = 0.5
 anchor_top = 0.72
@@ -141,5 +141,6 @@ offset_left = -380.0
 offset_right = 380.0
 offset_bottom = 70.0
 theme_override_font_sizes/font_size = 23
+text = "Click to take control"
 horizontal_alignment = 1
 script = ExtResource("10")

@@ -8,7 +8,7 @@ extends Node
 
 func _ready() -> void:
 	run.room_entered.connect(func(_index: int, plan: RoomPlan) -> void:
-		hud.banner.tell(plan.title.to_upper(), plan.hint, 4.0))
+		hud.banner.tell(plan.title.to_upper(), "", 2.5))
 	run.room_cleared.connect(func(_index: int) -> void: hud.clear_wave())
 	run.heading_to.connect(func(_index: int, plan: RoomPlan) -> void:
 		hud.banner.tell("ROOM CLEAR", "Next room: %s" % plan.title, 3.0))

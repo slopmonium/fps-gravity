@@ -10,7 +10,7 @@ extends Control
 @onready var _score: ScoreLabel = $Score
 @onready var _wave: Label = $Wave
 @onready var _boss: BossBar = $BossBar
-@onready var _controls: ControlsHint = $Controls
+@onready var _pointer_hint: PointerHint = $PointerHint
 
 var _wave_text := ""
 
@@ -20,7 +20,6 @@ func follow(player: Player, rifle: Rifle, battle: Battle, score: Score) -> void:
 	_vitals.follow(player.health, player.shield)
 	_arcs.follow(player)
 	_score.follow(score)
-	_controls.follow(player)
 	battle.wave_started.connect(func(number: int, total: int) -> void:
 		_wave_text = "WAVE %d/%d" % [number, total]
 		banner.tell(_wave_text, "", 1.2))
@@ -37,7 +36,7 @@ func clear_wave() -> void:
 
 ## Thumbs cover the lower corners, so on touch screens everything moves up.
 func arrange(for_touch: bool) -> void:
-	_controls.use_touch(for_touch)
+	_pointer_hint.is_touch = for_touch
 	_vitals.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT if for_touch else Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_KEEP_SIZE, 34)
 	_score.offset_right = -110.0 if for_touch else -34.0
 	_score.offset_left = _score.offset_right - 260.0
