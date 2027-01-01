@@ -1,19 +1,15 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://src/combat/bolts.gd" id="1"]
+[ext_resource type="Shader" path="res://src/combat/bolt.gdshader" id="2"]
 
-[sub_resource type="StandardMaterial3D" id="shine"]
-transparency = 1
-shading_mode = 0
-albedo_color = Color(1, 0.2, 0.4, 1)
-distance_fade_mode = 1
-distance_fade_min_distance = 0.5
-distance_fade_max_distance = 3.0
+[sub_resource type="ShaderMaterial" id="shine"]
+shader = ExtResource("2")
 
 [sub_resource type="CapsuleMesh" id="bolt"]
 material = SubResource("shine")
-radius = 0.085
-height = 0.8
+radius = 0.17
+height = 1.34
 radial_segments = 8
 rings = 2
 

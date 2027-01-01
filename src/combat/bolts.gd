@@ -5,6 +5,7 @@ extends MultiMeshInstance3D
 signal burst(point: Vector3, normal: Vector3, struck: Hurtbox)
 
 const LIFE := 6.0
+const LENGTH := 1.3
 
 class Bolt:
 	var place: Vector3
@@ -54,12 +55,14 @@ func _process(_delta: float) -> void:
 	multimesh.visible_instance_count = _bolts.size()
 	for i in _bolts.size():
 		var bolt := _bolts[i]
-		multimesh.set_instance_transform(i, Transform3D(_along(bolt.velocity), bolt.place + bolt.velocity * ahead))
+		var flown := bolt.velocity.length() * (LIFE - bolt.left + ahead)
+		multimesh.set_instance_transform(i, Transform3D(
+				_along(bolt.velocity, minf(flown, LENGTH)), bolt.place + bolt.velocity * ahead))
 
 
 ## Points the bolt the way it flies. Its mesh is a capsule, which is long in Y.
-static func _along(velocity: Vector3) -> Basis:
-	return Basis(Quaternion(Vector3.UP, velocity.normalized()))
+static func _along(velocity: Vector3, length: float) -> Basis:
+	return Basis(Quaternion(Vector3.UP, velocity.normalized())).scaled_local(Vector3(1.0, maxf(length, 0.01), 1.0))
 
 
 func _meets_something(space: PhysicsDirectSpaceState3D, bolt: Bolt, delta: float) -> bool:

@@ -74,8 +74,8 @@ func test_bolts_point_the_way_they_fly() -> void:
 	var long := size.max_axis_index()
 	check(size[long] > 2.0 * size[size.min_axis_index()], "a bolt is long")
 	for way: Vector3 in [Vector3.FORWARD, Vector3.RIGHT, Vector3.UP, Vector3.DOWN, Vector3(1, -2, 3)]:
-		var basis := Bolts._along(way * 20.0)
-		near(absf(basis[long].dot(way.normalized())), 1.0, "its long side follows %s" % way)
+		var basis := Bolts._along(way * 20.0, 1.3)
+		near(basis[long].dot(way.normalized()), 1.3, "its long side follows %s" % way)
 
 
 func test_every_robot_attacks() -> void:
