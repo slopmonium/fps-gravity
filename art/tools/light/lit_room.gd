@@ -16,6 +16,8 @@ const FAR := 200.0 ## Metres. In a bake, lamps may reach everywhere.
 const BORDER := 10 ## Texels that the lightmapper needs around a map for its denoiser.
 const BOUNCES := 5
 const BOUNCED_TEXELS := 0.5 ## Bounced light is soft, so that half the texels are enough.
+const LAMP := "lamp" ## The material of white lamps.
+const COLOURFUL := 3.0 ## How much more light coloured strips and screens give where the lamps are real.
 
 var gi: LightmapGI
 var looks: MeshInstance3D
@@ -110,8 +112,15 @@ func _dress() -> void:
 		material.shader = LIT.get(material.shader, material.shader)
 		var shine: Variant = material.get_shader_parameter("glow_strength")
 		if shine:
-			material.set_shader_parameter("glow_strength", shine * _light.glow)
+			material.set_shader_parameter("glow_strength", shine * _share_of_glow(looks.mesh.surface_get_name(i)))
 		looks.set_surface_override_material(i, material)
+
+
+## How much of its shine a material gives to the room.
+func _share_of_glow(material: String) -> float:
+	if _what == Light.ALL or material == LAMP:
+		return _light.glow
+	return _light.glow * COLOURFUL
 
 
 ## The lightmapper takes what is next to this node, which is the one that the game has too.

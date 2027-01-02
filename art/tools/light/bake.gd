@@ -11,6 +11,7 @@ const LitRoom := preload("res://art/tools/light/lit_room.gd")
 
 const ROOMS := "res://assets/rooms"
 const RAYS := "--rays="
+const FEWEST_RAYS := 32 ## With less than it does at once without a graphics card, the lightmapper gives broken light.
 
 
 func _initialize() -> void:
@@ -23,14 +24,14 @@ func _bake_all() -> void:
 	var wanted: Array[String] = []
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with(RAYS):
-			_lightmapping("bake_quality/high_quality_ray_count", argument.trim_prefix(RAYS).to_int())
+			_lightmapping("bake_quality/high_quality_ray_count", maxi(argument.trim_prefix(RAYS).to_int(), FEWEST_RAYS))
 		else:
 			wanted.append(argument)
 	if wanted.is_empty():
 		wanted = _all_rooms()
 	if RenderingServer.get_video_adapter_type() == RenderingDevice.DEVICE_TYPE_CPU:
 		# Without a graphics card there is none that would hang, so that it can do more at once.
-		_lightmapping("bake_performance/max_rays_per_pass", 32)
+		_lightmapping("bake_performance/max_rays_per_pass", FEWEST_RAYS)
 		_lightmapping("bake_performance/region_size", 1024)
 	var button := BakeButton.new(self)
 	for title: String in wanted:
