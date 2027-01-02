@@ -120,6 +120,7 @@ player = NodePath("../..")
 rifle = NodePath("..")
 
 [node name="Headlight" type="DirectionalLight3D" parent="View/Camera" groups=["headlights"]]
+layers = 9
 transform = Transform3D(0.819, -0.329, 0.47, 0, 0.819, 0.574, -0.574, -0.47, 0.671, 0, 0, 0)
 light_color = Color(1, 0.97, 0.92, 1)
 light_energy = 0.9

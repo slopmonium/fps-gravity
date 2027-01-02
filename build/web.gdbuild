@@ -146,7 +146,6 @@
 		"RDShaderSPIRV",
 		"RayCast3D",
 		"ReferenceRect",
-		"ReflectionProbe",
 		"RemoteTransform3D",
 		"ResourcePreloader",
 		"RichTextEffect",

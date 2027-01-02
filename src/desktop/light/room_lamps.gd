@@ -43,4 +43,5 @@ func _make(lamp: Dictionary) -> AreaLight3D:
 	made.light_color = colour_of(lamp)
 	made.light_energy = lamp.energy
 	made.light_bake_mode = Light3D.BAKE_DYNAMIC
+	made.layers |= Mirror.SHOWN_LAYER
 	return made

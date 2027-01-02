@@ -12,7 +12,7 @@ import meshes
 WIDEST_EDGE = 0.012  # Metres.
 
 
-def export(out, name, _quick):
+def export(out, name, _bakes):
     scene = bpy.context.scene
     # Whatever is hidden from renders is a helper for modelling.
     wanted = [o for o in scene.objects if o.type in {"MESH", "ARMATURE", "EMPTY"} and not o.hide_render]

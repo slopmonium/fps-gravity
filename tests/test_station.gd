@@ -69,3 +69,17 @@ func test_cylinders_can_be_held() -> void:
 	var station := _station()
 	var counts := station.rooms.map(func(room: Room) -> int: return room.find_children("*", "GravityCylinder", true, false).size())
 	check(counts == [0, 1, 5, 5, 3], "cylinders per room: %s" % [counts])
+
+
+func test_mirrors_look_from_the_open() -> void:
+	var station := _station()
+	await physics(3)
+	var space := station.get_world_3d().direct_space_state
+	for room: Room in station.rooms + station.corridors:
+		var ball := PhysicsShapeQueryParameters3D.new()
+		ball.shape = SphereShape3D.new()
+		ball.shape.radius = 1.0
+		ball.transform.origin = room.to_global(room.clear_spot)
+		ball.collision_mask = Layers.SOLID
+		check(room.has_place(ball.transform.origin), "the mirror of %s is inside" % room.name)
+		check(space.intersect_shape(ball, 1).is_empty(), "nothing is around the mirror of %s" % room.name)

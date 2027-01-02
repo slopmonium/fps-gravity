@@ -16,7 +16,7 @@ import tile
 MAKERS = {"Tile": tile, "Finish": finish, "Mask": mask, "Stickers": stickers}
 
 
-def export(out, name, _quick):
+def export(out, name, _bakes):
     kinds = [kind for kind in MAKERS if kind in bpy.data.collections]
     if len(kinds) != 1:
         raise SystemExit("A texture needs one of the collections %s." % ", ".join(MAKERS))

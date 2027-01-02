@@ -22,8 +22,8 @@ WIDEST_EDGE = 0.045  # Metres.
 GLOW_LIGHT = 0.15  # How much of their shine glowing materials give to the room, unless the scene says otherwise.
 
 
-def export(out, name, quick):
-    """Writes the open room. `quick` keeps the light of the last full export."""
+def export(out, name, bakes):
+    """Writes the open room. Of "light" and "around", it keeps those of the last export that `bakes` leaves out."""
     scene = bpy.context.scene
     texels = int(scene.get("light_texels", 1024))
     samples = int(scene.get("light_samples", 48))
@@ -56,8 +56,8 @@ def export(out, name, quick):
 
     low, high = _bounds(solid[kinds.STRUCTURE])
     middle = Vector(scene.get("reflect_from", (low + high) / 2))
-    if not quick:
-        _bake(room, groups, path, texels, samples, middle, solid[kinds.GLASS])
+    if bakes:
+        _bake(room, groups, path, texels, samples, middle, solid[kinds.GLASS], bakes)
 
         _dim_glow(room, 1.0 / float(scene.get("glow_light", GLOW_LIGHT)))
 
@@ -116,7 +116,7 @@ def _bounds(objects):
             Vector([max(p[i] for p in points) for i in range(3)]))
 
 
-def _bake(room, groups, path, texels, samples, middle, panes):
+def _bake(room, groups, path, texels, samples, middle, panes, bakes):
     """The sources are hidden while their joined copy takes the light. Panes let all light through."""
     for objects in groups.values():
         for obj in objects:
@@ -130,10 +130,12 @@ def _bake(room, groups, path, texels, samples, middle, panes):
     for obj in bpy.data.collections["export"].objects:
         obj.hide_render = obj is not room
     _dim_glow(room, float(bpy.context.scene.get("glow_light", GLOW_LIGHT)))
-    light = lightmap.bake(room, texels, samples)
-    lightmap.save(light, path + "_light.webp", BRIGHTEST, pictures.LOSSLESS)
-    around = panorama.draw(middle, 512, samples)
-    lightmap.save(around, path + "_around.webp", BRIGHTEST, 85)
+    if "light" in bakes:
+        light = lightmap.bake(room, texels, samples)
+        lightmap.save(light, path + "_light.webp", BRIGHTEST, pictures.LOSSLESS)
+    if "around" in bakes:
+        around = panorama.draw(middle, 512, samples)
+        lightmap.save(around, path + "_around.webp", BRIGHTEST, 85)
 
 
 def _dim_glow(room, share):

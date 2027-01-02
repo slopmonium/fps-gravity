@@ -15,6 +15,7 @@ func _post_import(scene: Node) -> Object:
 	var parts: Dictionary[String, Array] = {}
 	_collect(scene, parts)
 	_add_looks(room, parts)
+	_add_mirror(room)
 	for kind in LAYERS:
 		_add_solids(room, kind, parts.get(kind, []))
 	for node: Node3D in parts.get("Cylinders", []):
@@ -46,11 +47,19 @@ func _add_looks(room: Room, parts: Dictionary[String, Array]) -> void:
 		for node: MeshInstance3D in parts.get(kind, []):
 			library.dress(node.mesh)
 			_add_mesh(room, kind, node)
+			if kind == "Glass":
+				(room.get_child(-1) as MeshInstance3D).layers |= Mirror.SHINY_LAYER
 	var skin := RoomSkin.new()
 	skin.name = "Skin"
 	skin.pictures = get_source_file().get_basename()
 	skin.surfaces = library.surfaces
 	_add(room, skin, room)
+
+
+func _add_mirror(room: Room) -> void:
+	var mirror := Mirror.for_room(room)
+	mirror.name = "Mirror"
+	_add(room, mirror, room)
 
 
 func _vector(text: String) -> Vector3:
