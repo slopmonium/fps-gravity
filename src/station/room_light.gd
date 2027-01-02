@@ -10,8 +10,6 @@ const ALL := "_probes" ## All the light there is.
 
 
 func _ready() -> void:
-	if Engine.is_editor_hint() and not is_inside_tree():
-		return
 	take(ALL)
 
 
