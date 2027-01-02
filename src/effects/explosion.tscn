@@ -31,9 +31,9 @@ rings = 12
 script = ExtResource("1")
 flash = NodePath("Flash")
 lamp = NodePath("Lamp")
-growth = Vector2(0.25, 1.25)
+growth = Vector2(0.3, 1.05)
 brightness = 5.0
-time = 0.5
+time = 0.4
 
 [node name="Flash" type="MeshInstance3D" parent="."]
 cast_shadow = 0

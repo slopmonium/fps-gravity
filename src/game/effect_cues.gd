@@ -24,5 +24,6 @@ func _on_bolt_burst(point: Vector3, normal: Vector3, struck: Hurtbox) -> void:
 
 func _on_destroyed(robot: Robot) -> void:
 	stage.effects.explosion(robot.heart.global_position, robot.size)
+	stage.wreckage.leave(robot)
 	var near := 1.0 - robot.global_position.distance_to(stage.player.global_position) / 20.0
 	stage.camera.shake(clampf(near, 0.0, 1.0) * robot.size * 0.3)

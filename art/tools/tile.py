@@ -1,4 +1,4 @@
-"""Turns a modelled tile into textures that repeat over walls and floors.
+"""Turns a modelled tile into textures that repeat over walls, floors and robots.
 
 Everything in the collection is drawn from above onto a square of 4 by 4 metres around the origin:
   <name>_normal.webp   the shape of the surface
@@ -16,7 +16,7 @@ import meshes
 import pictures
 
 SIZE = 1024
-TILE = 4.0  # Metres in Blender. The game may stretch it, see src/station/room_skin.gd.
+TILE = 4.0  # Metres in Blender. The game may stretch it, see src/station/tiles.gd.
 
 
 def export(out, name, collection):

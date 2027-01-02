@@ -4,8 +4,10 @@ extends Effect
 
 @export var column: MeshInstance3D
 
+@onready var _fade := Fade.new(column)
+
 
 func _show_at(moment: float) -> void:
 	var width := sin(moment * PI)
 	column.scale = Vector3(width, 1.0, width)
-	column.transparency = moment * moment
+	_fade.leave(1.0 - moment * moment)

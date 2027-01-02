@@ -17,6 +17,7 @@
 [ext_resource type="Script" path="res://src/station/rescue.gd" id="15"]
 [ext_resource type="Environment" path="res://src/station/space.tres" id="16"]
 [ext_resource type="Script" path="res://src/game/warm_up.gd" id="warm"]
+[ext_resource type="Script" path="res://src/effects/wreckage.gd" id="17"]
 
 [node name="Stage" type="Node3D"]
 script = ExtResource("1")
@@ -35,6 +36,9 @@ environment = ExtResource("16")
 [node name="Supplies" type="Node3D" parent="."]
 script = ExtResource("6")
 pickup = ExtResource("7")
+
+[node name="Wreckage" type="Node3D" parent="."]
+script = ExtResource("17")
 
 [node name="Robots" type="Node3D" parent="." node_paths=PackedStringArray("player", "bolts", "effects")]
 script = ExtResource("8")

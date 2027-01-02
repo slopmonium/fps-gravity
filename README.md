@@ -70,6 +70,12 @@ In a room, the **collection** decides what an object is:
 Robots, the door, the rifle and the pickup have a `Stickers` collection too. Each sticker moves with what it lies on.
 To add one, copy a sticker and move it, or turn its corners to another part of the sheet in the UV editor.
 
+Robots hang on bones, and everything that belongs to a bone is stiff:
+
+- Their actions are single moves and poses. `idle` always plays. `stowed` and `ready` say where the guns are before and while they shoot. `bite`, `crouch` and `land` are laid over the rest. How they are mixed is in `src/enemies/look/mixes`.
+- There is no action for walking: the game puts each foot on what is under it. Each leg needs the bones `upper`, `lower` and `foot` with its number, in the order in which the legs sit around the body.
+- When a robot breaks, most bones fly off with what hangs on them.
+
 What a surface feels like from close up comes from its material's custom property `finish`:
 
 | `finish` | | Made from |
@@ -77,6 +83,8 @@ What a surface feels like from close up comes from its material's custom propert
 | `paint`, `brushed`, `rubber`, `composite` | painted and brushed metal, rubber, woven fibre | nodes in Blender |
 | `fabric`, `grip` | gloves, and what hands hold on to | photos |
 | `stickers` | takes the shape from the sheet in `art/textures/stickers.blend`, and the colour from the material | models in Blender |
+
+Materials whose name begins with `wall`, `floor` or `armour` also get the panels from the file of that name in `art/textures`. `src/station/tiles.gd` says how large they are.
 
 A new `.blend` in `art/textures` with a `Finish` collection makes another one: a square of 25 cm that repeats.
 The exporter finds rounded edges by itself and lets a little paint come off there. `worn` in `src/station/shaders/finish.gdshaderinc` says how much.

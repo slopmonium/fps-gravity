@@ -8,6 +8,13 @@
 [ext_resource type="Script" path="res://src/enemies/gunner.gd" id="6"]
 [ext_resource type="PackedScene" path="res://assets/models/turret.glb" id="7"]
 [ext_resource type="Script" path="res://src/enemies/turret_mind.gd" id="8"]
+[ext_resource type="Script" path="res://src/enemies/look/moves.gd" id="9"]
+[ext_resource type="AnimationNodeBlendTree" path="res://src/enemies/look/mixes/turret.tres" id="10"]
+[ext_resource type="Script" path="res://src/enemies/look/glow.gd" id="11"]
+[ext_resource type="PackedScene" path="res://src/enemies/look/wounds.tscn" id="12"]
+[ext_resource type="Script" path="res://src/gravity/personal_gravity.gd" id="13"]
+[ext_resource type="Script" path="res://src/enemies/look/sway.gd" id="14"]
+[ext_resource type="Script" path="res://src/enemies/look/recoil.gd" id="15"]
 
 [sub_resource type="SphereShape3D" id="body"]
 radius = 0.1
@@ -21,7 +28,7 @@ size = Vector3(0.42, 0.34, 0.66)
 [sub_resource type="SphereShape3D" id="box2"]
 radius = 0.11
 
-[node name="Turret" type="CharacterBody3D" node_paths=PackedStringArray("heart")]
+[node name="Turret" type="CharacterBody3D" node_paths=PackedStringArray("heart", "model", "gravity")]
 collision_layer = 0
 collision_mask = 7
 motion_mode = 1
@@ -29,7 +36,9 @@ script = ExtResource("1")
 kind = &"turret"
 points = 200
 size = 1.2
-heart = NodePath("Look/Model/Base/Yaw/Pitch")
+heart = NodePath("Yaw/Pitch")
+model = NodePath("Look/Model")
+gravity = NodePath("Gravity")
 
 [node name="Shape" type="CollisionShape3D" parent="."]
 shape = SubResource("body")
@@ -41,19 +50,28 @@ most = 110.0
 [node name="Armour" type="Node" parent="." node_paths=PackedStringArray("health", "boxes")]
 script = ExtResource("3")
 health = NodePath("../Health")
-boxes = [NodePath("../Foot"), NodePath("../Look/Model/Base/Yaw/Pitch/Head"), NodePath("../Look/Model/Base/Yaw/Pitch/Eye")]
+boxes = [NodePath("../Foot"), NodePath("../Yaw/Pitch/Head"), NodePath("../Yaw/Pitch/Eye")]
 
 [node name="Mind" type="Node" parent="." node_paths=PackedStringArray("robot", "yaw", "pitch")]
 script = ExtResource("8")
 robot = NodePath("..")
-yaw = NodePath("../Look/Model/Base/Yaw")
-pitch = NodePath("../Look/Model/Base/Yaw/Pitch")
+yaw = NodePath("../Yaw")
+pitch = NodePath("../Yaw/Pitch")
 
-[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("robot")]
-script = ExtResource("5")
-robot = NodePath("..")
+[node name="Gravity" type="Node" parent="."]
+script = ExtResource("13")
 
-[node name="Model" parent="Look" instance=ExtResource("7")]
+[node name="Yaw" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="Pitch" type="Node3D" parent="Yaw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+
+[node name="Muzzle1" type="Marker3D" parent="Yaw/Pitch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, -0.06, -0.82)
+
+[node name="Muzzle2" type="Marker3D" parent="Yaw/Pitch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, -0.06, -0.82)
 
 [node name="Foot" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
@@ -65,17 +83,17 @@ script = ExtResource("4")
 [node name="Shape" type="CollisionShape3D" parent="Foot"]
 shape = SubResource("box0")
 
-[node name="Head" type="Area3D" parent="Look/Model/Base/Yaw/Pitch"]
+[node name="Head" type="Area3D" parent="Yaw/Pitch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.05)
 collision_layer = 16
 collision_mask = 0
 monitoring = false
 script = ExtResource("4")
 
-[node name="Shape" type="CollisionShape3D" parent="Look/Model/Base/Yaw/Pitch/Head"]
+[node name="Shape" type="CollisionShape3D" parent="Yaw/Pitch/Head"]
 shape = SubResource("box1")
 
-[node name="Eye" type="Area3D" parent="Look/Model/Base/Yaw/Pitch"]
+[node name="Eye" type="Area3D" parent="Yaw/Pitch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, -0.3)
 collision_layer = 16
 collision_mask = 0
@@ -83,13 +101,13 @@ monitoring = false
 script = ExtResource("4")
 factor = 2.0
 
-[node name="Shape" type="CollisionShape3D" parent="Look/Model/Base/Yaw/Pitch/Eye"]
+[node name="Shape" type="CollisionShape3D" parent="Yaw/Pitch/Eye"]
 shape = SubResource("box2")
 
 [node name="Gun" type="Node" parent="." node_paths=PackedStringArray("robot", "muzzles")]
 script = ExtResource("6")
 robot = NodePath("..")
-muzzles = [NodePath("../Look/Model/Base/Yaw/Pitch/Muzzle1"), NodePath("../Look/Model/Base/Yaw/Pitch/Muzzle2")]
+muzzles = [NodePath("../Yaw/Pitch/Muzzle1"), NodePath("../Yaw/Pitch/Muzzle2")]
 burst = 5
 burst_gap = 0.11
 pause = 2.8
@@ -99,5 +117,57 @@ speed = 25.0
 spread = 1.4
 lead = 0.8
 reach = 48.0
+
+[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("robot")]
+script = ExtResource("5")
+robot = NodePath("..")
+
+[node name="Model" parent="Look" instance=ExtResource("7")]
+
+[node name="Moves" type="AnimationTree" parent="Look"]
+script = ExtResource("9")
+tree_root = ExtResource("10")
+anim_player = NodePath("../Model/AnimationPlayer")
+parameters/guns/blend_amount = 1.0
+parameters/fold/blend_amount = 0.0
+
+[node name="Glow" type="Node" parent="Look" node_paths=PackedStringArray("model")]
+script = ExtResource("11")
+model = NodePath("../Model")
+
+[node name="Wounds" parent="Look" node_paths=PackedStringArray("health") instance=ExtResource("12")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.6, 0)
+health = NodePath("../../Health")
+
+[node name="Turn" type="CopyTransformModifier3D" parent="Look/Model/Turret/Skeleton3D"]
+setting_count = 2
+settings/0/apply_bone_name = "yaw"
+settings/0/reference_type = 1
+settings/0/reference_node = NodePath("../../../../../Yaw")
+settings/0/copy = 2
+settings/1/apply_bone_name = "pitch"
+settings/1/reference_type = 1
+settings/1/reference_node = NodePath("../../../../../Yaw/Pitch")
+settings/1/copy = 2
+
+[node name="Sway" type="SkeletonModifier3D" parent="Look/Model/Turret/Skeleton3D"]
+script = ExtResource("14")
+bone = "pitch"
+weight = 1.6
+
+[node name="Recoil" type="SkeletonModifier3D" parent="Look/Model/Turret/Skeleton3D" node_paths=PackedStringArray("gunner")]
+script = ExtResource("15")
+bones = Array[String](["barrel_l", "barrel_r"])
+strength = 0.16
+gunner = NodePath("../../../../../Gun")
+
+[connection signal="struck" from="Armour" to="Look" method="flash" unbinds=1]
+[connection signal="struck" from="Armour" to="Look/Model/Turret/Skeleton3D/Sway" method="flinch"]
+[connection signal="opened" from="Look/Wounds" to="Look/Glow" method="flicker"]
+[connection signal="aiming" from="Gun" to="Look/Moves" method="draw_guns"]
+[connection signal="aiming" from="Gun" to="Look/Glow" method="charge"]
+[connection signal="fired" from="Gun" to="Look/Moves" method="shoot"]
+[connection signal="fired" from="Gun" to="Look/Glow" method="discharge"]
+[connection signal="fired" from="Gun" to="Look/Model/Turret/Skeleton3D/Sway" method="kick"]
 
 [editable path="Look/Model"]

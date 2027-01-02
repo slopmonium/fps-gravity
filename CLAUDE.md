@@ -15,6 +15,7 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 
 - `src/gravity`: the gimmick, without any game around it
 - `src/player`, `src/weapon`, `src/combat`, `src/enemies`, `src/pickups`, `src/station`: things in the world
+- `src/enemies/look`: how robots move, glow, smoke and flinch. One node for each, joined by signal connections in the robots' scenes
 - `src/run`: waves, rooms in order, the tour without robots, score, records
 - `src/game`: the state of the game, the title, and the nodes that connect parts
 - `src/input`: devices write a `PlayerIntent`, the player only reads that
@@ -50,3 +51,9 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - A dynamic `load()` needs a `# godot-ci: keep ...` comment, or the check in CI fails.
 - The picture goes behind the notch and the home bar of phones. Anything to read or touch near an edge goes inside a `SafeArea`.
 - Don't use `relative` of touch events: on the web, Godot mixes up the fingers in it when there are several.
+- Put a robot somewhere with `Robot.place`, as its gravity has to follow. Setting its transform alone leaves that as it was.
+- Robots' poses come from the `AnimationTree`, then from the modifiers below the skeleton, in their order. `get_bone_global_pose` only knows the modifiers' part while `modification_processed` is emitted.
+- `GeometryInstance3D.transparency` does nothing in `gl_compatibility`. Use `Fade`.
+- Robots share their materials. `RobotLights` gives one robot its own before changing them.
+- What hangs on each bone is measured while a model is imported (`PartBoxes`). After changing that, delete `.godot/imported/*.glb-*` and import again.
+- Engine classes that only the engine itself names, such as `AnimationNodeOutput`, go into `build/keep.txt`. Then write `build/pinned-classes.txt` again: `python3 -I -B build/audit/audit_project.py . --godot-version <v> --godot-commit <c> --emit-pins build/pinned-classes.txt`, with the values from `build/versions.env`.

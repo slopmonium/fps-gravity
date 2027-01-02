@@ -1,0 +1,30 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_4xb07"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_565co"]
+filter_enabled = true
+filters = ["Turret/Skeleton3D:barrel_l", "Turret/Skeleton3D:barrel_r", "Turret/Skeleton3D:shutter_l", "Turret/Skeleton3D:shutter_r"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3b87p"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ohvnu"]
+animation = &"ready"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_pv56e"]
+animation = &"stowed"
+
+[resource]
+nodes/output/position = Vector2(720, 60)
+nodes/idle/node = SubResource("AnimationNodeAnimation_3b87p")
+nodes/idle/position = Vector2(0, 0)
+nodes/stowed/node = SubResource("AnimationNodeAnimation_pv56e")
+nodes/stowed/position = Vector2(0, 160)
+nodes/ready/node = SubResource("AnimationNodeAnimation_ohvnu")
+nodes/ready/position = Vector2(0, 320)
+nodes/fold/node = SubResource("AnimationNodeBlend2_4xb07")
+nodes/fold/position = Vector2(240, 220)
+nodes/guns/node = SubResource("AnimationNodeBlend2_565co")
+nodes/guns/position = Vector2(480, 60)
+node_connections = [&"output", 0, &"guns", &"fold", 0, &"stowed", &"fold", 1, &"ready", &"guns", 0, &"idle", &"guns", 1, &"fold"]

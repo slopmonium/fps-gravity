@@ -10,6 +10,7 @@ signal set_up ## Somewhere else is shown from now on.
 @onready var player: Player = $Player
 @onready var bolts: Bolts = $Bolts
 @onready var effects: Effects = $Effects
+@onready var wreckage: Wreckage = $Wreckage
 @onready var supplies: Supplies = $Supplies
 @onready var robots: RobotFactory = $Robots
 @onready var rifle: Rifle = $Player/Rifle
@@ -39,6 +40,7 @@ func put_player_in_room(index: int) -> void:
 	bolts.clear()
 	supplies.clear()
 	robots.clear()
+	wreckage.clear()
 	rifle.heat.reset()
 	player.revive(station.entry(index))
 	hands.raise()

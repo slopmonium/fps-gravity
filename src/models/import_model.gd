@@ -11,12 +11,17 @@ var _made: Dictionary[Material, Material] = {}
 func _post_import(scene: Node) -> Object:
 	var skin := ModelSkin.new()
 	skin.name = "Skin"
+	var skinned: Array[MeshInstance3D] = []
 	for node: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
+		if node.skin:
+			skinned.append(node)
 		for i in node.mesh.get_surface_count():
 			var source := node.mesh.surface_get_material(i) as BaseMaterial3D
 			if not _made.has(source):
 				_made[source] = _material(source, skin)
 			node.mesh.surface_set_material(i, _made[source])
+	if skinned:
+		PartBoxes.measure(skinned[0].get_node(skinned[0].skeleton), skinned)
 	scene.add_child(skin)
 	skin.owner = scene
 	return scene
