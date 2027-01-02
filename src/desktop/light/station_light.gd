@@ -5,6 +5,7 @@ extends Node3D
 const HEADLIGHT := 0.35 ## How much of the light from the player's eyes is left. It keeps robots easy to see.
 const LIT: Dictionary[Shader, Shader] = { ## From the shaders for baked light to those for lamps.
 	preload("res://src/station/shaders/surface.gdshader"): preload("res://src/station/shaders/lit_surface.gdshader"),
+	preload("res://src/station/shaders/sticker.gdshader"): preload("res://src/station/shaders/lit_sticker.gdshader"),
 	preload("res://src/station/shaders/glass.gdshader"): preload("res://src/station/shaders/lit_glass.gdshader"),
 }
 
@@ -49,7 +50,7 @@ func _dress(room: Room) -> void:
 			var material := mesh.mesh.surface_get_material(i) as ShaderMaterial
 			material.shader = _shader_like(material.shader)
 		# Walls have only an inside, but the sun shines on them from outside.
-		var casts := _by_lamps and not mesh.name.begins_with("Glass")
+		var casts := _by_lamps and mesh.name == "Looks"
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_DOUBLE_SIDED if casts \
 				else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 

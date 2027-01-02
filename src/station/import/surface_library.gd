@@ -1,10 +1,11 @@
 @tool
 class_name SurfaceLibrary
 extends RefCounted
-## Makes the game's materials from those in Blender. Colours come from Blender, the rest from the name:
+## Makes the game's materials from those in Blender. Colours and finishes come from Blender, the rest from the name:
 ## "wall..." and "floor..." get panels, "glass..." can be seen through, all others are plain.
 
 const SURFACE := preload("res://src/station/shaders/surface.gdshader")
+const STICKER := preload("res://src/station/shaders/sticker.gdshader")
 const GLASS := preload("res://src/station/shaders/glass.gdshader")
 
 ## All opaque materials that were made.
@@ -33,6 +34,18 @@ func dress(mesh: Mesh) -> void:
 		mesh.surface_set_material(i, _material(mesh.surface_get_material(i) as BaseMaterial3D))
 
 
+## Gives a material the looks that one from Blender has.
+static func take_over(material: ShaderMaterial, source: BaseMaterial3D) -> void:
+	material.resource_name = source.resource_name
+	material.set_shader_parameter("colour", source.albedo_color)
+	material.set_shader_parameter("roughness", source.roughness)
+	material.set_shader_parameter("reflectivity", lerpf(0.05, 0.6, source.metallic))
+	if source.emission_enabled:
+		material.set_shader_parameter("glow", source.emission)
+		material.set_shader_parameter("glow_strength", source.emission_energy_multiplier)
+	Finish.choose(material, Finish.wanted_by(source))
+
+
 func _material(source: BaseMaterial3D) -> Material:
 	var title := source.resource_name if source else ""
 	if not _made.has(title):
@@ -49,7 +62,7 @@ func _glass(source: BaseMaterial3D) -> Material:
 
 func _surface(source: BaseMaterial3D) -> Material:
 	var material := ShaderMaterial.new()
-	material.shader = SURFACE
+	material.shader = STICKER if Finish.wanted_by(source) == Finish.STICKERS else SURFACE
 	surfaces.append(material)
 	material.set_shader_parameter("room_low", _low)
 	material.set_shader_parameter("room_high", _high)
@@ -57,12 +70,6 @@ func _surface(source: BaseMaterial3D) -> Material:
 	material.set_shader_parameter("accent", _accent)
 	if source == null:
 		return material
-	material.resource_name = source.resource_name
-	material.set_shader_parameter("colour", source.albedo_color)
-	material.set_shader_parameter("roughness", source.roughness)
-	material.set_shader_parameter("reflectivity", lerpf(0.05, 0.6, source.metallic))
-	if source.emission_enabled:
-		material.set_shader_parameter("glow", source.emission)
-		material.set_shader_parameter("glow_strength", source.emission_energy_multiplier)
+	take_over(material, source)
 	material.set_shader_parameter("tiled", RoomSkin.tile_of(material) != "")
 	return material

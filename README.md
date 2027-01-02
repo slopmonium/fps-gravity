@@ -61,8 +61,23 @@ In a room, the **collection** decides what an object is:
 | `Cylinders` | yes | yes, around the axis | columns and tubes |
 | `Props` | yes | no | crates, benches, planters |
 | `Details` | no | no | everything that is only to look at |
+| `Stickers` | no | no | labels, screws, hatches and vents: flat pieces that lie on other things |
 | `Spawns` | | | empties. Their `what` says for whom: `player`, `drone`, `walker`, `turret`, `warden`, `pickup`. Their Z axis is up |
 | `Lights` | | | lamps for the bake |
+
+Robots, the door, the rifle and the pickup have a `Stickers` collection too. Each sticker moves with what it lies on.
+To add one, copy a sticker and move it, or turn its corners to another part of the sheet in the UV editor.
+
+What a surface feels like from close up comes from its material's custom property `finish`:
+
+| `finish` | | Made from |
+| --- | --- | --- |
+| `paint`, `brushed`, `rubber`, `composite` | painted and brushed metal, rubber, woven fibre | nodes in Blender |
+| `fabric`, `grip` | gloves, and what hands hold on to | photos |
+| `stickers` | takes the shape from the sheet in `art/textures/stickers.blend`, and the colour from the material | models in Blender |
+
+A new `.blend` in `art/textures` with a `Finish` collection makes another one: a square of 25 cm that repeats.
+The exporter finds rounded edges by itself and lets a little paint come off there. `worn` in `src/station/shaders/finish.gdshaderinc` says how much.
 
 ### Changing the waves
 

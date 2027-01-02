@@ -4,6 +4,8 @@ import math
 
 import bpy
 import numpy as np
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 
 import denoise
 import pictures
@@ -33,6 +35,36 @@ def unwrap(obj, texels, margin=3):
     bpy.ops.uv.pack_islands(rotate=True, rotate_method="AXIS_ALIGNED", margin_method="FRACTION",
                             margin=margin / texels, shape_method="AABB")
     bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def borrow(obj, other):
+    """Gives thin things the place in the light map of whatever they lie on, so that they are lit like it."""
+    under = other.data
+    light = under.uv_layers[UV_NAME].data
+    tree = BVHTree.FromPolygons([v.co for v in under.vertices], [p.vertices for p in under.polygons])
+    mesh = obj.data
+    layer = mesh.uv_layers.get(UV_NAME) or mesh.uv_layers.new(name=UV_NAME)
+    for face in mesh.polygons:
+        middle = sum((mesh.vertices[v].co for v in face.vertices), Vector()) / len(face.vertices)
+        found = tree.find_nearest(middle)[2]
+        to_light = _light_places(under, light, under.polygons[found])
+        for corner in face.loop_indices:
+            layer.data[corner].uv = to_light(mesh.vertices[mesh.loops[corner].vertex_index].co)
+
+
+def _light_places(mesh, light, face):
+    """Tells for any point on the plane of a face where its light is in the map."""
+    corners = [(mesh.vertices[mesh.loops[i].vertex_index].co, light[i].uv) for i in face.loop_indices]
+    start, start_uv = corners[0]
+    # The two corners that span the widest triangle with the first one.
+    (a, a_uv), (b, b_uv) = max(((p, q) for p in corners[1:] for q in corners[1:] if p is not q),
+                               key=lambda pair: (pair[0][0] - start).cross(pair[1][0] - start).length)
+    ways = Matrix((a - start, b - start, face.normal)).transposed().inverted()
+
+    def place(point):
+        share = ways @ (point - start)
+        return start_uv + (a_uv - start_uv) * share.x + (b_uv - start_uv) * share.y
+    return place
 
 
 def bake(obj, texels, samples):
