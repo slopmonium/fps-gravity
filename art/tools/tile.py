@@ -11,6 +11,7 @@ import os
 import bpy
 import numpy as np
 
+import baking
 import flat_bake
 import meshes
 import pictures
@@ -20,18 +21,18 @@ TILE = 4.0  # Metres in Blender. The game may stretch it, see src/station/tiles.
 
 
 def export(out, name, collection):
-    flat_bake.prepare()
+    baking.prepare()
     tile = _repeat(collection)
     plane = flat_bake.square(TILE, list(tile.objects))
 
-    normal = flat_bake.bake(plane, "NORMAL", SIZE, 8)
+    normal = baking.bake(plane, SIZE, 8, type="NORMAL")
     # One sample, as Blender adds up those of positions.
-    shade = pictures.halve(_shade(flat_bake.bake(plane, "POSITION", SIZE * 2, 1)[..., 2]))
-    gloss = 1.0 - flat_bake.bake(plane, "ROUGHNESS", SIZE, 4)[..., :1]
+    shade = pictures.halve(_shade(baking.bake(plane, SIZE * 2, 1, type="POSITION")[..., 2]))
+    gloss = 1.0 - baking.bake(plane, SIZE, 4, type="ROUGHNESS")[..., :1]
     for material in {s.material for o in tile.objects for s in o.material_slots if s.material}:
         shader = next(n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         shader.inputs["Roughness"].default_value = shader.inputs["Metallic"].default_value
-    accent = flat_bake.bake(plane, "ROUGHNESS", SIZE, 4)[..., :1]
+    accent = baking.bake(plane, SIZE, 4, type="ROUGHNESS")[..., :1]
     pictures.save(normal, os.path.join(out, name + "_normal.webp"), 92)
     pictures.save(np.concatenate([shade, gloss, accent], axis=2), os.path.join(out, name + "_mask.webp"), 92)
 

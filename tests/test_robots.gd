@@ -182,10 +182,11 @@ func test_wrecks_fall_to_the_robots_own_floor_and_go_away() -> void:
 
 
 func test_flashes_fade_in_every_renderer() -> void:
-	var burst: Burst = load("res://src/effects/sparks.tscn").instantiate()
+	var burst: Burst = load("res://src/effects/wall_hit.tscn").instantiate()
 	add_child(burst)
 	burst.play()
-	var begun := (burst.flash.material_override as StandardMaterial3D).albedo_color.a
-	await get_tree().create_timer(burst.time * 0.5).timeout
-	var later := (burst.flash.material_override as StandardMaterial3D).albedo_color.a
+	var flash: Flash = burst.get_node("Flash")
+	var begun := float((flash.light.material_override as ShaderMaterial).get_shader_parameter(&"strength"))
+	await get_tree().create_timer(flash.lasts * 0.5).timeout
+	var later := float((flash.light.material_override as ShaderMaterial).get_shader_parameter(&"strength"))
 	check(later < begun * 0.8, "it fades: %.2f, %.2f" % [begun, later])

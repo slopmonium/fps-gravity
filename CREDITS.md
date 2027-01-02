@@ -1,6 +1,6 @@
 # Credits
 
-Everything in `art/` and the models, rooms and textures in `assets/` were made for this game in Blender, apart from two photos of cloth and leather.
+Everything in `art/` and the models, rooms, sprites and textures in `assets/` were made for this game in Blender, apart from two photos of cloth and leather.
 
 | What | By | Licence |
 | --- | --- | --- |

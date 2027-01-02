@@ -21,7 +21,7 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - `src/input`: devices write a `PlayerIntent`, the player only reads that
 - `src/ui`, `src/audio`, `src/effects`: show and play what the rest announces
 - `src/settings`: the player's choices, and the nodes that carry them out everywhere
-- `src/models`: brings robots, the rifle, the door and pickups in from Blender
+- `src/models`: brings robots, the door, pickups and what the player holds in from Blender
 - `src/desktop`: real lamps, bounced light, reflections, haze and more effects, and a node for each graphics detail
 - `data/`: waves, sounds, credits
 
@@ -31,6 +31,7 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - Phones can be slow: nothing may depend on a short frame. Use exact solutions (`exp`, `Spring`) instead of adding up steps.
 - Walls are bright: additive effects can't be seen on them. Mix in a strong colour instead.
 - Room light is baked on the web, and on desktop with *Room light: Baked*. Otherwise the lamps in `assets/rooms/*_lamps.json` light the rooms, which come from the same `.blend`.
+- Hits and explosions are a `Burst` of parts in `src/effects/parts`. An effect's Y axis points away from the surface that was hit. Flashes and filmed fire turn to the camera in their shader, with the Y axis as "up".
 - Godot gives colours to shaders differently in `gl_compatibility`. `web_colours.gdshaderinc` makes them look the same in both.
 - Bounced light (SDFGI) does not notice rooms that are hidden or shown, so on desktop rooms out of sight stay and move to visual layer 3, which no camera sees.
 - Headless runs count as `forward_plus`, so the tests have the desktop parts too.
@@ -38,6 +39,7 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - Materials name their `finish` in a custom property in Blender, and `Finish` gives them its pictures. At Low quality the grain is left out (`fine_grain`). All surfaces share the shaders in `src/station/shaders`: `baked.gdshaderinc` with baked light, `lit.gdshaderinc` with lamps.
 - The station is nearly new. Keep wear on edges so faint that it only shows from close up.
 - Stickers are a mesh of their own in a room, with the light of what they lie on, so `--quick` is enough after changing them.
+- The rifle and the hands have baked pictures of their own (`skin.py`) and Godot's standard material, which `HeldModel` draws with a narrower view and in front of walls. Glowing materials aren't baked, as the game changes how bright they are.
 - If a model lost its colours, a shader did not compile while it was imported. Delete `.godot/imported/*.glb-*` and import again.
 - Each room has a `Mirror`, a reflection probe. With baked light only meshes on visual layer `Mirror.SHINY_LAYER` reflect it, as phones have no time for more, and baked surfaces have a picture from Blender for that. Both are taken from `reflect_from`, a custom property of the Blender scene, or from the middle of the room if nothing is there.
 - Probes see only visual layer 2 and `Mirror.SHOWN_LAYER`. A lamp that is on neither leaves what they see dark.
