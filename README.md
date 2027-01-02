@@ -66,6 +66,9 @@ It writes three things next to the room:
 | `dock_probes.lmbake` | all light in the air, for robots, doors and the rifle | the same |
 | `dock_bounced.lmbake` and `.exr` | only light that has bounced off something, on walls and in the air | desktop, where the lamps are real |
 
+Two custom properties of the Blender scene say how much light the glowing materials give to the room, where 1 is as much as they shine:
+`glow_light` (0.15 unless it is set), and for coloured strips and screens on desktop `coloured_glow_light` (3, as real white lamps outshine them).
+
 Lamps have to be in the open: Godot only looks whether something is in front of their middle.
 
 `python art/tools/export.py art/rooms/dock.blend` does the same with the `bpy` package (`pip install bpy`).

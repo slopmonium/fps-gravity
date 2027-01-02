@@ -8,6 +8,7 @@ from mathutils import Matrix, Quaternion, Vector
 
 LONGEST = 13.5  # Metres. Shadows fall away from the middle of a lamp, which looks wrong for very long ones.
 GLOW = 0.15  # How much of their shine glowing materials give to the room, unless the scene says otherwise.
+COLOURED_GLOW = 3.0  # The same for coloured strips and screens on computers, where real white lamps outshine them.
 TO_GAME = Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0)))  # Blender's Z is up, the game's is Y.
 
 
@@ -25,6 +26,7 @@ def save(path):
         "areas": areas,
         "sky": _sky(scene.world),
         "glow": float(scene.get("glow_light", GLOW)),
+        "coloured_glow": float(scene.get("coloured_glow_light", COLOURED_GLOW)),
         "texels": int(scene.get("light_texels", 1024)),
     }
     with open(path, "w") as file:

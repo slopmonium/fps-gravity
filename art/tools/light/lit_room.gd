@@ -17,7 +17,6 @@ const BORDER := 10 ## Texels that the lightmapper needs around a map for its den
 const BOUNCES := 5
 const BOUNCED_TEXELS := 0.5 ## Bounced light is soft, so that half the texels are enough.
 const LAMP := "lamp" ## The material of white lamps.
-const COLOURFUL := 3.0 ## How much more light coloured strips and screens give where the lamps are real.
 
 var gi: LightmapGI
 var looks: MeshInstance3D
@@ -118,9 +117,7 @@ func _dress() -> void:
 
 ## How much of its shine a material gives to the room.
 func _share_of_glow(material: String) -> float:
-	if _what == Light.ALL or material == LAMP:
-		return _light.glow
-	return _light.glow * COLOURFUL
+	return _light.glow if _what == Light.ALL or material == LAMP else _light.coloured_glow
 
 
 ## The lightmapper takes what is next to this node, which is the one that the game has too.

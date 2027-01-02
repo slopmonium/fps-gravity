@@ -1066,5 +1066,6 @@
 		0.06
 	],
 	"glow": 0.15,
+	"coloured_glow": 1.6,
 	"texels": 2048
 }
