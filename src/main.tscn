@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://src/run/battle.gd" id="3"]
 [ext_resource type="Script" path="res://src/run/run.gd" id="4"]
 [ext_resource type="Script" path="res://src/run/score.gd" id="5"]
+[ext_resource type="Script" path="res://src/run/tour.gd" id="tour"]
 [ext_resource type="Script" path="res://src/game/game_flow.gd" id="6"]
 [ext_resource type="Script" path="res://src/game/effect_cues.gd" id="7"]
 [ext_resource type="Script" path="res://src/game/way_guide.gd" id="8"]
@@ -62,6 +63,11 @@ player = NodePath("../Stage/Player")
 plans = Array[ExtResource("26")]([ExtResource("20"), ExtResource("21"), ExtResource("22"), ExtResource("23"), ExtResource("24")])
 endless = ExtResource("25")
 
+[node name="Tour" type="Node" parent="." node_paths=PackedStringArray("station", "player")]
+script = ExtResource("tour")
+station = NodePath("../Stage/Station")
+player = NodePath("../Stage/Player")
+
 [node name="Score" type="Node" parent="." node_paths=PackedStringArray("player", "battle")]
 script = ExtResource("5")
 player = NodePath("../Stage/Player")
@@ -79,9 +85,10 @@ station = NodePath("../Stage/Station")
 player = NodePath("../Stage/Player")
 marker = NodePath("../Interface/Hud/WayMarker")
 
-[node name="Announcer" type="Node" parent="." node_paths=PackedStringArray("run", "hud")]
+[node name="Announcer" type="Node" parent="." node_paths=PackedStringArray("run", "tour", "hud")]
 script = ExtResource("9")
 run = NodePath("../Run")
+tour = NodePath("../Tour")
 hud = NodePath("../Interface/Hud")
 
 [node name="Graphics" type="Node" parent="." node_paths=PackedStringArray("world")]
@@ -185,10 +192,11 @@ vertical_alignment = 1
 process_mode = 3
 script = ExtResource("12")
 
-[node name="Flow" type="Node" parent="." node_paths=PackedStringArray("run", "score", "player", "stage", "screens", "devices")]
+[node name="Flow" type="Node" parent="." node_paths=PackedStringArray("run", "tour", "score", "player", "stage", "screens", "devices")]
 process_mode = 3
 script = ExtResource("6")
 run = NodePath("../Run")
+tour = NodePath("../Tour")
 score = NodePath("../Score")
 player = NodePath("../Stage/Player")
 stage = NodePath("../Stage")

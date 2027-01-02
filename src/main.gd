@@ -6,6 +6,7 @@ const DESKTOP := "res://src/desktop/desktop.tscn" ## Left out of the web version
 @onready var _stage: Stage = $Stage
 @onready var _battle: Battle = $Battle
 @onready var _run: Run = $Run
+@onready var _tour: Tour = $Tour
 @onready var _score: Score = $Score
 @onready var _flow: GameFlow = $Flow
 @onready var _hud: Hud = $Interface/Hud
@@ -22,6 +23,8 @@ func _ready() -> void:
 	_hud.follow(_stage.player, _stage.rifle, _battle, _score)
 	_flow.entered.connect(func(state: GameFlow.State) -> void:
 		_hud.visible = state == GameFlow.State.PLAYING or state == GameFlow.State.FALLEN)
+	_tour.started.connect(_hud.show_fight.bind(false))
+	_tour.ended.connect(_hud.show_fight.bind(true))
 	_touch.pause_pressed.connect(_flow.pause)
 	_stage.set_up.connect(($Interface/Curtain as Curtain).drop)
 	($Interface/TurnHint as TurnHint).shown.connect(_flow.pause)

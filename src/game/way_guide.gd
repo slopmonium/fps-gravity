@@ -16,6 +16,7 @@ func _ready() -> void:
 	set_process(false)
 	run.heading_to.connect(_on_heading)
 	run.room_entered.connect(func(_index: int, _plan: RoomPlan) -> void: _stop())
+	run.stopped.connect(_stop)
 
 
 func _on_heading(index: int, _plan: RoomPlan) -> void:

@@ -20,6 +20,12 @@ def pixels_of(picture, colours=3):
     return pixels.reshape(height, width, 4)[::-1, :, :colours].copy()
 
 
+def halve(values):
+    """Half as many pixels each way, which makes edges smooth."""
+    height, width, colours = values.shape
+    return values.reshape(height // 2, 2, width // 2, 2, colours).mean(axis=(1, 3))
+
+
 def save(values, path, quality):
     """Writes values from 0 to 1 as a WebP picture."""
     height, width, colours = values.shape

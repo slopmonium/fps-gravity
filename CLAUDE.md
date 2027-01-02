@@ -15,7 +15,7 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 
 - `src/gravity`: the gimmick, without any game around it
 - `src/player`, `src/weapon`, `src/combat`, `src/enemies`, `src/pickups`, `src/station`: things in the world
-- `src/run`: waves, rooms in order, score, records
+- `src/run`: waves, rooms in order, the tour without robots, score, records
 - `src/game`: the state of the game, the title, and the nodes that connect parts
 - `src/input`: devices write a `PlayerIntent`, the player only reads that
 - `src/ui`, `src/audio`, `src/effects`: show and play what the rest announces

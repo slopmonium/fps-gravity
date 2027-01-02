@@ -22,6 +22,11 @@ func lock_all() -> void:
 		door.locked = true
 
 
+func unlock_all() -> void:
+	for door in doors:
+		door.locked = false
+
+
 ## Where to stand when coming into a room.
 func entry(index: int) -> Transform3D:
 	var point := rooms[index].spawn_points("player")[0]
