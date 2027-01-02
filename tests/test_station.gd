@@ -88,6 +88,20 @@ func test_things_that_move_take_light_from_the_air() -> void:
 		scene.free()
 
 
+func test_light_of_rooms_reaches_their_doors() -> void:
+	var station := _station()
+	await physics(1)
+	for door in station.doors:
+		for mesh: MeshInstance3D in door.find_children("*", "MeshInstance3D", true, false):
+			var middle := mesh.global_transform * mesh.get_aabb().get_center()
+			check(station.rooms.any(_is_lit_by.bind(middle)), "a room lights %s of %s" % [mesh.name, door.name])
+
+
+func _is_lit_by(room: Room, place: Vector3) -> bool:
+	var probes: Dictionary = room.light.light_data.get("probe_data")
+	return (probes.bounds as AABB).has_point(room.light.to_local(place))
+
+
 func test_mirrors_look_from_the_open() -> void:
 	var station := _station()
 	await physics(3)

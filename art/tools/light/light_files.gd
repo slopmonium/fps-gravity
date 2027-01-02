@@ -9,7 +9,7 @@ const LitRoom := preload("res://art/tools/light/lit_room.gd")
 
 const BRIGHTEST := 4.0 ## Light above this is cut off. The shader in src/station/shaders/baked.gdshaderinc has it too.
 
-const WALL := 0.5 ## Metres. Doors hang in walls, just outside the room, and need its light too.
+const WALL := 1.0 ## Metres. Doors hang in walls, just outside the room, and need its light too.
 
 var _room_path: String
 var _path: String

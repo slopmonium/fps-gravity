@@ -56,7 +56,8 @@ godot --editor --path . --script res://art/tools/light/bake.gd -- dock          
 godot --editor --path . --script res://art/tools/light/bake.gd -- dock --rays=32             # a quick try
 ```
 
-Without a name, it bakes all rooms. Large ones take minutes with a graphics card, and up to an hour without one.
+Without a name, it bakes all rooms. A graphics card makes this much quicker. Without one, `--rays=64` keeps it bearable:
+the light in this repository was baked like that, in 20 to 35 minutes for each large room.
 It writes three things next to the room:
 
 | | | |
