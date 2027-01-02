@@ -1,4 +1,4 @@
-"""Bakes the light of a scene into one picture."""
+"""Gives rooms the UV map that Godot bakes their light into, and writes light as small pictures."""
 
 import math
 
@@ -8,16 +8,9 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 import baking
-import denoise
 import pictures
 
 UV_NAME = "light"
-MARGIN = 6  # Texels around each piece that get light too.
-# Light straight from lamps has sharp shadows, so it gets more samples and little smoothing.
-DIRECT_SHARE = 4
-DIRECT_STEPS = (4, 2, 1, 1)
-DIRECT_CONTRAST = 0.25
-BOUNCED_STEPS = (8, 4, 2, 1)
 
 
 def unwrap(obj, texels, margin=3):
@@ -65,28 +58,6 @@ def _light_places(mesh, light, face):
         share = ways @ (point - start)
         return start_uv + (a_uv - start_uv) * share.x + (b_uv - start_uv) * share.y
     return place
-
-
-def bake(obj, texels, samples):
-    """Returns the light that falls on a mesh, as an array of height x width x 3."""
-    scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
-    scene.cycles.diffuse_bounces = 5
-    scene.cycles.sample_clamp_indirect = 4.0
-    obj.data.uv_layers.active = obj.data.uv_layers[UV_NAME]
-    baking.only(obj)
-    surface = denoise.Surface(baking.bake(obj, texels, 1, type="POSITION"),
-                              baking.bake(obj, texels, 1, type="NORMAL", normal_space="OBJECT") * 2.0 - 1.0)
-    scene.cycles.max_bounces = 0
-    direct = baking.bake(obj, texels, samples * DIRECT_SHARE, type="DIFFUSE", pass_filter={"DIRECT"})
-    scene.cycles.max_bounces = 6
-    bounced = baking.bake(obj, texels, samples, type="DIFFUSE", pass_filter={"INDIRECT"})
-    lit = denoise.is_lit(direct + bounced, surface)
-    surface.known = lit
-    light = (denoise.smooth(direct, surface, DIRECT_STEPS, DIRECT_CONTRAST)
-             + denoise.smooth(bounced, surface, BOUNCED_STEPS))
-    return denoise.fill(light, lit, MARGIN)
 
 
 def save(light, path, brightest, quality):

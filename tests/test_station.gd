@@ -71,6 +71,23 @@ func test_cylinders_can_be_held() -> void:
 	check(counts == [0, 1, 5, 5, 3], "cylinders per room: %s" % [counts])
 
 
+func test_every_room_has_baked_light() -> void:
+	var station := _station()
+	for room: Room in station.rooms + station.corridors:
+		var data := room.light.light_data
+		check(data != null, "%s has light in its air" % room.name)
+		if data:
+			check(data.get_user_count() == 0, "%s takes light on its walls from a picture" % room.name)
+
+
+func test_things_that_move_take_light_from_the_air() -> void:
+	for model: String in ["drone.glb", "walker.glb", "turret.glb", "warden.glb", "door.glb", "pickup.glb", "rifle.gltf", "hands.gltf"]:
+		var scene := (load("res://assets/models/" + model) as PackedScene).instantiate()
+		for mesh: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
+			check(mesh.gi_mode == GeometryInstance3D.GI_MODE_DYNAMIC, "%s of %s does" % [mesh.name, model])
+		scene.free()
+
+
 func test_mirrors_look_from_the_open() -> void:
 	var station := _station()
 	await physics(3)

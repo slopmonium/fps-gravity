@@ -3,7 +3,7 @@ extends Node3D
 ## Lights the station with its real lamps, or with the light that was baked in Blender.
 
 const HEADLIGHT := 0.35 ## How much of the light from the player's eyes is left. It keeps robots easy to see.
-const MIRRORED := 1.7 ## How much brighter mirrors show things by lamps. Their pictures lack bounced light.
+const BOUNCED := "_bounced" ## The bake of a room that leaves out what comes straight from its lamps.
 const LIT: Dictionary[Shader, Shader] = { ## From the shaders for baked light to those for lamps.
 	preload("res://src/station/shaders/surface.gdshader"): preload("res://src/station/shaders/lit_surface.gdshader"),
 	preload("res://src/station/shaders/sticker.gdshader"): preload("res://src/station/shaders/lit_sticker.gdshader"),
@@ -35,11 +35,10 @@ func use_lamps(yes: bool) -> void:
 	visible = yes
 	for room: Room in stage.station.rooms + stage.station.corridors:
 		_dress(room)
-		room.mirror.intensity = MIRRORED if yes else 1.0
+		room.light.take(BOUNCED if yes else RoomLight.ALL)
 		room.mirror.look_again(yes)
 	for headlight: DirectionalLight3D in get_tree().get_nodes_in_group(&"headlights"):
 		headlight.light_energy *= HEADLIGHT if yes else 1.0 / HEADLIGHT
-	stage.station_view.keeps_all = yes
 	stage.world.environment = look if yes else _baked_look
 
 

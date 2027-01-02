@@ -30,15 +30,16 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - The web build has no threads, so sounds play as samples. Keep music loops short, as they are held in memory unpacked.
 - Phones can be slow: nothing may depend on a short frame. Use exact solutions (`exp`, `Spring`) instead of adding up steps.
 - Walls are bright: additive effects can't be seen on them. Mix in a strong colour instead.
-- Room light is baked on the web, and on desktop with *Room light: Baked*. Otherwise the lamps in `assets/rooms/*_lamps.json` light the rooms, which come from the same `.blend`.
+- Godot bakes the light of rooms with `LightmapGI` (`art/tools/light`), from the lamps, sky and glow that the exporter writes into `assets/rooms/*_lamps.json`. On the web, and on desktop with *Room light: Baked*, all light is baked. Otherwise the lamps are real (`RoomLamps`) and only bounced light is baked.
+- All baked light on walls is a small picture (`_light.webp`) that `baked.gdshaderinc` shows, as `LightmapGI`'s own are too large for the web. Bounced light is used as `LightmapGI` made it. In both cases the light probes in the `.lmbake` files light what moves: its meshes need `GI_MODE_DYNAMIC`, which `import_model.gd` sets.
+- The lightmapper skips nodes without an owner, bakes area lamps twice as bright as Godot draws them (`LAMP_SHARE`), and only looks from a surface to the middle of a lamp: lamps in `.blend` files must not be sunk into anything.
 - Hits and explosions are a `Burst` of parts in `src/effects/parts`. An effect's Y axis points away from the surface that was hit. Flashes and filmed fire turn to the camera in their shader, with the Y axis as "up".
 - Godot gives colours to shaders differently in `gl_compatibility`. `web_colours.gdshaderinc` makes them look the same in both.
-- Bounced light (SDFGI) does not notice rooms that are hidden or shown, so on desktop rooms out of sight stay and move to visual layer 3, which no camera sees.
 - Headless runs count as `forward_plus`, so the tests have the desktop parts too.
 - Rooms are on visual layer 2, so the headlight of the player's camera only lights things that move.
 - Materials name their `finish` in a custom property in Blender, and `Finish` gives them its pictures. At Low quality the grain is left out (`fine_grain`). All surfaces share the shaders in `src/station/shaders`: `baked.gdshaderinc` with baked light, `lit.gdshaderinc` with lamps.
 - The station is nearly new. Keep wear on edges so faint that it only shows from close up.
-- Stickers are a mesh of their own in a room, with the light of what they lie on, so `--quick` is enough after changing them.
+- Stickers are a mesh of their own in a room, with the light of what they lie on, so `--quick` is enough after changing them, without baking light.
 - The rifle and the hands have baked pictures of their own (`skin.py`) and Godot's standard material, which `HeldModel` draws with a narrower view and in front of walls. Glowing materials aren't baked, as the game changes how bright they are.
 - If a model lost its colours, a shader did not compile while it was imported. Delete `.godot/imported/*.glb-*` and import again.
 - Each room has a `Mirror`, a reflection probe. With baked light only meshes on visual layer `Mirror.SHINY_LAYER` reflect it, as phones have no time for more, and baked surfaces have a picture from Blender for that. Both are taken from `reflect_from`, a custom property of the Blender scene, or from the middle of the room if nothing is there.
@@ -47,8 +48,9 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - Window panes have a colour attribute: red is 0 at the polished edge, green is 0 for the sheet outside. A pane without it is plain glass.
 - In `blend_premul_alpha` shaders, leave `PREMUL_ALPHA_FACTOR` alone: at 0 nothing of the surface is left.
 - Adding an object to a Blender scene is slow when there are thousands. Use `meshes.solid_copies` for many.
-- Light maps are imported without loss, as lossy blocks show on softly lit props. `art/tools/denoise.py` cleans them along the surfaces of the room.
+- Light maps are imported without loss, as lossy blocks show on softly lit props.
 - Exporting empties `@export` properties of the type `PackedStringArray` in scenes. Use `Array[String]`.
+- Opening the editor, also for a bake, writes `project.godot` in another layout. `git checkout project.godot` undoes that.
 - After adding a class with `class_name`, run `--import` once before the tests.
 - A dynamic `load()` needs a `# godot-ci: keep ...` comment, or the check in CI fails.
 - The picture goes behind the notch and the home bar of phones. Anything to read or touch near an edge goes inside a `SafeArea`.

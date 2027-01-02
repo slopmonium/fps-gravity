@@ -1,1 +1,2 @@
 AnimationNodeOutput # Godot puts one into every AnimationNodeBlendTree by itself, and no file names it.
+LightmapGIData # The baked light of rooms, in .lmbake files.

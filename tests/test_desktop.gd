@@ -45,6 +45,17 @@ func test_every_room_has_its_lamps() -> void:
 			check(room.has_place(lamp.global_position, 0.5), "a lamp of %s is inside" % room.name)
 
 
+func test_light_bounces_off_walls() -> void:
+	await _open()
+	for room: Room in stage.station.rooms + stage.station.corridors:
+		var data := room.light.light_data
+		check(data != null and not data.lightmap_textures.is_empty(), "bounced light of %s is baked" % room.name)
+		if data:
+			for index in data.get_user_count():
+				check(room.light.get_node_or_null(data.get_user_path(index)) is MeshInstance3D, "%s has what was lit" % room.name)
+			check(data.get_user_count() == (2 if room.has_node("Stickers") else 1), "all surfaces of %s are lit" % room.name)
+
+
 func test_only_rooms_in_sight_are_lit() -> void:
 	await _open()
 	stage.show_game()
@@ -54,7 +65,6 @@ func test_only_rooms_in_sight_are_lit() -> void:
 		for other in stage.station.rooms.size():
 			var room := stage.station.rooms[other]
 			check(_lamps_of(room).visible == (other == index), "lamps of room %d while in room %d" % [other, index])
-			check(room.visible, "room %d stays for light to bounce off" % other)
 
 
 func test_baked_light_can_be_chosen_while_playing() -> void:

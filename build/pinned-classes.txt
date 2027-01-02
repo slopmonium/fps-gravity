@@ -1,3 +1,4 @@
 # Engine classes pinned by `# godot-ci: keep ...` comments and build/keep.txt.
 # Written by audit_project.py --emit-pins; CI fails when it is out of date. Don't edit by hand.
 AnimationNodeOutput
+LightmapGIData

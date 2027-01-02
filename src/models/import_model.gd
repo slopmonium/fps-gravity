@@ -13,6 +13,7 @@ func _post_import(scene: Node) -> Object:
 	skin.name = "Skin"
 	var skinned: Array[MeshInstance3D] = []
 	for node: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
+		node.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC # Models take the light of the room that they are in.
 		if node.skin:
 			skinned.append(node)
 		for i in node.mesh.get_surface_count():

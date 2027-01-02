@@ -15,7 +15,6 @@ import bpy
 import numpy as np
 
 import baking
-import denoise
 import edges
 import parts
 import pictures
@@ -121,7 +120,7 @@ def _light(obj, size, rig):
 def _spread(values, known):
     """Carries the looks of each piece out over its rim, and their average to where nothing is."""
     usual = values[known].mean(axis=0)
-    filled = denoise.fill(np.dstack([values, known]), known, MARGIN)
+    filled = baking.fill(np.dstack([values, known]), known, MARGIN)
     values[:] = np.where(filled[..., -1:] > 0.0, filled[..., :-1], usual)
 
 

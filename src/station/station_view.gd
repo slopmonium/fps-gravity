@@ -5,10 +5,6 @@ extends Node
 signal changed(seen: Array[Room])
 
 @export var station: Station
-@export var keeps_all := false: ## Whether rooms out of sight stay there, for light to bounce off them.
-	set(value):
-		keeps_all = value
-		_seen.clear() # So that all is looked at again.
 
 var _seen: Array[Room] = []
 
@@ -46,7 +42,6 @@ func _process(_delta: float) -> void:
 
 func _show() -> void:
 	for room: Room in station.rooms + station.corridors:
-		room.visible = keeps_all or _seen.has(room)
-		room.set_unseen(not _seen.has(room))
+		room.visible = _seen.has(room)
 	for i in station.doors.size():
 		station.doors[i].visible = _seen.has(station.rooms[i]) or _seen.has(station.corridors[i])

@@ -25,6 +25,13 @@ func cast_shadows(how_many: int) -> void:
 		_lamps[i].shadow_enabled = i < how_many
 
 
+## Turns a sun to where it shines in the .blend, just as bright.
+static func aim_sun(sun: DirectionalLight3D, described: Dictionary) -> void:
+	sun.basis = Basis(turn_of(described))
+	sun.light_color = colour_of(described)
+	sun.light_energy = described.energy
+
+
 static func colour_of(lamp: Dictionary) -> Color:
 	return Color(lamp.colour[0], lamp.colour[1], lamp.colour[2]).linear_to_srgb()
 

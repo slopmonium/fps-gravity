@@ -1,4 +1,4 @@
-"""Writes down the lamps of a room, so that the desktop version can light it while the game runs."""
+"""Writes down what lights a room. Godot bakes the room's light with it, and the desktop version takes the lamps."""
 
 import json
 import math
@@ -7,6 +7,7 @@ import bpy
 from mathutils import Matrix, Quaternion, Vector
 
 LONGEST = 13.5  # Metres. Shadows fall away from the middle of a lamp, which looks wrong for very long ones.
+GLOW = 0.15  # How much of their shine glowing materials give to the room, unless the scene says otherwise.
 TO_GAME = Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0)))  # Blender's Z is up, the game's is Y.
 
 
@@ -18,9 +19,27 @@ def save(path):
     others = [o.name for o in lamps if o.data.type not in {"SUN", "AREA"}]
     if others:
         print("The desktop version leaves out these lamps, as they are neither areas nor suns:", ", ".join(others))
+    scene = bpy.context.scene
+    found = {
+        "sun": suns[0] if suns else None,
+        "areas": areas,
+        "sky": _sky(scene.world),
+        "glow": float(scene.get("glow_light", GLOW)),
+        "texels": int(scene.get("light_texels", 1024)),
+    }
     with open(path, "w") as file:
-        json.dump({"sun": suns[0] if suns else None, "areas": areas}, file, indent="\t")
+        json.dump(found, file, indent="\t")
         file.write("\n")
+
+
+def _sky(world):
+    """The light that comes in from all around, as red, green and blue."""
+    nodes = world.node_tree.nodes if world and world.node_tree else ()
+    for node in nodes:
+        if node.type == "BACKGROUND":
+            strength = node.inputs["Strength"].default_value
+            return _rounded([part * strength for part in node.inputs["Color"].default_value[:3]])
+    return [0.0, 0.0, 0.0]
 
 
 def _describe(obj):

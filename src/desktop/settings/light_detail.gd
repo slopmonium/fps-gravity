@@ -1,14 +1,8 @@
 class_name LightDetail
 extends Detail
-## Whether the lamps of the rooms are real, and how well light bounces off walls.
+## Whether the lamps of the rooms are real, and how well light bounces off small things. Off walls it is baked.
 
 enum { BAKED, MEDIUM, HIGH, ULTRA }
-
-const RAYS: Dictionary[int, RenderingServer.EnvironmentSDFGIRayCount] = {
-	MEDIUM: RenderingServer.ENV_SDFGI_RAY_COUNT_16,
-	HIGH: RenderingServer.ENV_SDFGI_RAY_COUNT_32,
-	ULTRA: RenderingServer.ENV_SDFGI_RAY_COUNT_64,
-}
 
 @export var light: StationLight
 
@@ -18,5 +12,4 @@ func _use(level: int) -> void:
 	if level == BAKED:
 		return
 	light.look.ssil_enabled = level != MEDIUM
-	RenderingServer.gi_set_use_half_resolution(level != ULTRA)
-	RenderingServer.environment_set_sdfgi_ray_count(RAYS[level])
+	RenderingServer.environment_set_ssil_quality(RenderingServer.ENV_SSIL_QUALITY_MEDIUM, level != ULTRA, 0.5, 4, 50.0, 300.0)

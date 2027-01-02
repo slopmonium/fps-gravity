@@ -15,6 +15,7 @@ func _post_import(scene: Node) -> Object:
 	var parts: Dictionary[String, Array] = {}
 	_collect(scene, parts)
 	_add_looks(room, parts)
+	_add_light(room)
 	_add_mirror(room)
 	for kind in LAYERS:
 		_add_solids(room, kind, parts.get(kind, []))
@@ -54,6 +55,13 @@ func _add_looks(room: Room, parts: Dictionary[String, Array]) -> void:
 	skin.pictures = get_source_file().get_basename()
 	skin.surfaces = library.surfaces
 	_add(room, skin, room)
+
+
+func _add_light(room: Room) -> void:
+	var light := RoomLight.new()
+	light.name = "Light"
+	light.files = get_source_file().get_basename()
+	_add(room, light, room)
 
 
 func _add_mirror(room: Room) -> void:

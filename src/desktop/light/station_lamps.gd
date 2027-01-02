@@ -19,7 +19,7 @@ func put_into(station: Station) -> void:
 		add_child(_rooms[room])
 		_rooms[room].global_transform = room.global_transform
 		if file.data.sun:
-			_take_sun(file.data.sun)
+			RoomLamps.aim_sun(_sun, file.data.sun) # The same for all rooms, as it shines on the whole station.
 
 
 func light_only(rooms: Array[Room]) -> void:
@@ -31,10 +31,3 @@ func cast_shadows(lamps_per_room: int) -> void:
 	_with_shadows = lamps_per_room
 	for room in _rooms:
 		_rooms[room].cast_shadows(lamps_per_room)
-
-
-## All rooms have the same one, as it shines on the whole station.
-func _take_sun(sun: Dictionary) -> void:
-	_sun.basis = Basis(RoomLamps.turn_of(sun))
-	_sun.light_color = RoomLamps.colour_of(sun)
-	_sun.light_energy = sun.energy

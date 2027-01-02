@@ -44,15 +44,31 @@ Models, rooms and textures are made in [Blender](https://www.blender.org) 5.3 or
 The `.blend` files in `art/` are the source, and the files in `assets/` are made from them. Edit, save, and export:
 
 ```sh
-blender -b art/rooms/dock.blend -P art/tools/export.py            # with baked light, some minutes
-blender -b art/rooms/dock.blend -P art/tools/export.py -- --quick # new shapes, old light, some seconds
-blender -b art/rooms/dock.blend -P art/tools/export.py -- --reflections # draws only what shiny walls reflect
+blender -b art/rooms/dock.blend -P art/tools/export.py            # some seconds, and for rooms up to a minute
+blender -b art/rooms/dock.blend -P art/tools/export.py -- --quick # rooms keep what their shiny walls reflect
 ```
 
-The lamps are written down too, next to the baked light. Desktop versions light the room with them.
+After changing a room, let Godot bake its light. It takes the room's lamps, its sky and how much its lights glow from the `.blend`:
+
+```sh
+godot --headless --path . --import                                                           # the new shapes
+godot --editor --path . --script res://art/tools/light/bake.gd -- dock                       # the light
+godot --editor --path . --script res://art/tools/light/bake.gd -- dock --rays=32             # a quick try
+```
+
+Without a name, it bakes all rooms. Large ones take minutes with a graphics card, and up to an hour without one.
+It writes three things next to the room:
+
+| | | |
+| --- | --- | --- |
+| `dock_light.webp` | all light on walls and things | web, and desktop with *Room light: Baked* |
+| `dock_probes.lmbake` | all light in the air, for robots, doors and the rifle | the same |
+| `dock_bounced.lmbake` and `.exr` | only light that has bounced off something, on walls and in the air | desktop, where the lamps are real |
+
+Lamps have to be in the open: Godot only looks whether something is in front of their middle.
 
 `python art/tools/export.py art/rooms/dock.blend` does the same with the `bpy` package (`pip install bpy`).
-Commit the `.blend` file and what was exported together.
+Commit the `.blend` file, what was exported and the light together.
 
 In a room, the **collection** decides what an object is:
 
@@ -65,7 +81,7 @@ In a room, the **collection** decides what an object is:
 | `Details` | no | no | everything that is only to look at |
 | `Stickers` | no | no | labels, hatches and vents: flat pieces that lie on other things. The screws of walls and floors are in `art/textures/wall.blend` and `floor.blend` |
 | `Spawns` | | | empties. Their `what` says for whom: `player`, `drone`, `walker`, `turret`, `warden`, `pickup`. Their Z axis is up |
-| `Lights` | | | lamps for the bake |
+| `Lights` | | | lamps |
 
 Robots, the door, the pickup and what the player holds have a `Stickers` collection too. Each sticker moves with what it lies on.
 To add one, copy a sticker and move it, or turn its corners to another part of the sheet in the UV editor.

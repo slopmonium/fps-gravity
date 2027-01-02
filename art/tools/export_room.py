@@ -1,6 +1,6 @@
-"""Turns a room's .blend into a .glb, its baked light, its reflections and a list of its lamps.
+"""Turns a room's .blend into a .glb, its reflections and a list of what lights it.
 
-Reads the .blend and never changes it.
+Reads the .blend and never changes it. Godot bakes the light, see art/tools/light.
 """
 
 import json
@@ -15,15 +15,13 @@ import lamps
 import lightmap
 import meshes
 import panorama
-import pictures
 
 BRIGHTEST = 4.0  # Light above this is cut off.
 WIDEST_EDGE = 0.045  # Metres.
-GLOW_LIGHT = 0.15  # How much of their shine glowing materials give to the room, unless the scene says otherwise.
 
 
-def export(out, name, bakes):
-    """Writes the open room. Of "light" and "around", it keeps those of the last export that `bakes` leaves out."""
+def export(out, name, draws):
+    """Writes the open room. Without `draws`, it keeps the reflections of the last export."""
     scene = bpy.context.scene
     texels = int(scene.get("light_texels", 1024))
     samples = int(scene.get("light_samples", 48))
@@ -56,10 +54,8 @@ def export(out, name, bakes):
 
     low, high = _bounds(solid[kinds.STRUCTURE])
     middle = Vector(scene.get("reflect_from", (low + high) / 2))
-    if bakes:
-        _bake(room, groups, path, texels, samples, middle, solid[kinds.GLASS], bakes)
-
-        _dim_glow(room, 1.0 / float(scene.get("glow_light", GLOW_LIGHT)))
+    if draws:
+        _draw_around(room, groups, path, samples, middle, solid[kinds.GLASS])
 
     parts = [room] + labels + tubes + marks
     for kind, objects in solid.items():
@@ -116,8 +112,8 @@ def _bounds(objects):
             Vector([max(p[i] for p in points) for i in range(3)]))
 
 
-def _bake(room, groups, path, texels, samples, middle, panes, bakes):
-    """The sources are hidden while their joined copy takes the light. Panes let all light through."""
+def _draw_around(room, groups, path, samples, middle, panes):
+    """The sources are hidden, as their joined copy is there. Panes let all light through."""
     for objects in groups.values():
         for obj in objects:
             if obj.type != "LIGHT":
@@ -129,13 +125,10 @@ def _bake(room, groups, path, texels, samples, middle, panes, bakes):
             obj.hide_render = obj is not room
     for obj in bpy.data.collections["export"].objects:
         obj.hide_render = obj is not room
-    _dim_glow(room, float(bpy.context.scene.get("glow_light", GLOW_LIGHT)))
-    if "light" in bakes:
-        light = lightmap.bake(room, texels, samples)
-        lightmap.save(light, path + "_light.webp", BRIGHTEST, pictures.LOSSLESS)
-    if "around" in bakes:
-        around = panorama.draw(middle, 512, samples)
-        lightmap.save(around, path + "_around.webp", BRIGHTEST, 85)
+    glow = float(bpy.context.scene.get("glow_light", lamps.GLOW))
+    _dim_glow(room, glow)
+    lightmap.save(panorama.draw(middle, 512, samples), path + "_around.webp", BRIGHTEST, 85)
+    _dim_glow(room, 1.0 / glow)
 
 
 def _dim_glow(room, share):
