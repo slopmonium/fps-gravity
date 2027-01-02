@@ -1,6 +1,5 @@
 // A surface that lamps shine on while the game runs: robots, the rifle, and on computers the whole station.
 // Shaders that define STICKER first draw stickers instead.
-// Those that define HELD draw what the player holds with a narrower view than the world, and in front of walls.
 
 #include "panels.gdshaderinc"
 #ifdef STICKER
@@ -12,21 +11,9 @@ const float POLISHED = 0.6;
 
 global uniform float station_power; // 1 is normal, lower when the lights fail.
 
-#ifdef HELD
-uniform float view = 68.0; // Degrees from top to bottom.
-uniform float nearness = 0.25; // How close it is drawn, compared to where it is.
-#endif
-
 void vertex() {
 #ifdef STICKER
 	VERTEX = raised(VERTEX, (inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz);
-#endif
-#ifdef HELD
-	float aspect = PROJECTION_MATRIX[1][1] / PROJECTION_MATRIX[0][0];
-	float narrow = sign(PROJECTION_MATRIX[1][1]) / tan(radians(view) * 0.5);
-	PROJECTION_MATRIX[0][0] = narrow / aspect;
-	PROJECTION_MATRIX[1][1] = narrow;
-	Z_CLIP_SCALE = nearness;
 #endif
 }
 

@@ -11,6 +11,7 @@ import os
 import bpy
 import numpy as np
 
+import baking
 import flat_bake
 import meshes
 import pictures
@@ -23,7 +24,7 @@ CROWDED = 0.01  # Metres. Things that are closer than this shade each other.
 
 
 def export(out, name, collection):
-    flat_bake.prepare()
+    baking.prepare()
     work = bpy.data.collections.new("bake")
     bpy.context.scene.collection.children.link(work)
     things = meshes.solid_copies([o for o in collection.objects if o.type in {"MESH", "FONT", "CURVE"}], work)
@@ -31,11 +32,11 @@ def export(out, name, collection):
         obj.hide_render = True  # They would shade their own copies.
     sheet = meshes.join(things, "sheet")
     plane = flat_bake.square(SHEET, [sheet])
-    shape = flat_bake.bake(plane, "NORMAL", SIZE, 16)[..., :2]
+    shape = baking.bake(plane, SIZE, 16, type="NORMAL")[..., :2]
     bpy.context.scene.world.light_settings.distance = CROWDED
-    shade = (flat_bake.bake(plane, "DIFFUSE", SIZE, 16, pass_filter={"COLOR"})
-             * flat_bake.bake(plane, "AO", SIZE, 64)).mean(axis=2, keepdims=True)
-    inside = flat_bake.bake(plane, "POSITION", SIZE * FINER, 1)
+    shade = (baking.bake(plane, SIZE, 16, type="DIFFUSE", pass_filter={"COLOR"})
+             * baking.bake(plane, SIZE, 64, type="AO")).mean(axis=2, keepdims=True)
+    inside = baking.bake(plane, SIZE * FINER, 1, type="POSITION")
     rim = _nearness(np.abs(inside).sum(axis=2) > 1e-6)
     seen = _spread(np.concatenate([shape, shade], axis=2), rim > 0.5 + 0.5 / REACH)
     pictures.save(np.concatenate([seen, rim], axis=2), os.path.join(out, name + ".webp"), 95)

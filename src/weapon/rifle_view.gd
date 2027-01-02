@@ -1,54 +1,44 @@
 class_name RifleView
 extends Node3D
-## The rifle and the hands that hold it, as the player sees them.
+## Moves the rifle and the hands that hold it, as the player sees them.
 
 const HEAT_MATERIAL := "heat"
-const VIEW := 68.0 ## Degrees from top to bottom.
-const NEARNESS := 0.25 ## How close it is drawn, compared to where it is. This keeps it out of walls.
-const HELD: Dictionary[Shader, Shader] = { ## From the shaders for models to those for things in the player's hands.
-	preload("res://src/station/shaders/lit_surface.gdshader"): preload("res://src/station/shaders/held_surface.gdshader"),
-	preload("res://src/station/shaders/lit_sticker.gdshader"): preload("res://src/station/shaders/held_sticker.gdshader"),
-}
 
 @export var rifle: Rifle
 @export var heat: HeatGauge
 @export var player: Player
+@export var hands: HeldModel
+@export var gun: HeldModel ## Sits in the hands, and has moves of its own.
 
-var _heat_light: StandardMaterial3D
 var _home: Vector3
 var _sway := Vector2.ZERO
 var _last_way := Basis.IDENTITY
 var _stride := 0.0
 var _dip := Spring.new(11.0)
 
-@onready var _moves: AnimationPlayer = find_child("AnimationPlayer", true, false)
+@onready var _heat_light: BaseMaterial3D = gun.surface(HEAT_MATERIAL)
 @onready var _muzzle: Node3D = $Muzzle
 @onready var _flash: Effect = $Muzzle/Flash
 
 
 func _ready() -> void:
 	_home = position
-	_prepare_materials()
+	_heat_light.emission_enabled = true
 	rifle.fired.connect(_on_fired)
 	heat.overheated.connect(func() -> void: _play("vent"))
 	heat.changed.connect(_on_heat)
 	player.gravity_switched.connect(func(_target: GravityTarget) -> void: _play("switch"))
 	player.landed.connect(func(speed: float) -> void: _dip.push(-clampf(speed * 0.05, 0.1, 1.0)))
-	_moves.animation_finished.connect(func(_which: StringName) -> void: _moves.play("idle", 0.2))
 	raise()
 
 
 func raise() -> void:
-	_moves.stop()
-	_moves.play("raise")
+	_move("raise")
 
 
 ## Where the muzzle appears to be in the world, which is drawn with a wider view than the rifle.
 func muzzle() -> Vector3:
-	var camera := get_viewport().get_camera_3d()
-	var place := camera.to_local(_muzzle.global_position)
-	var wider := tan(deg_to_rad(camera.fov * 0.5)) / tan(deg_to_rad(VIEW * 0.5))
-	return camera.to_global(Vector3(place.x * wider, place.y * wider, place.z))
+	return HeldModel.seen_by(get_viewport().get_camera_3d(), _muzzle.global_position)
 
 
 func _process(delta: float) -> void:
@@ -66,47 +56,22 @@ func _process(delta: float) -> void:
 	rotation = Vector3(-_sway.y + dip * 0.5, -_sway.x, _sway.x * 0.8) * calm
 
 
-func _play(move: String) -> void:
-	if _moves.current_animation == "vent" and move != "raise":
-		return
-	_moves.stop()
-	_moves.play(move)
+func _play(move: StringName) -> void:
+	if not hands.is_playing("vent"):
+		_move(move)
+
+
+func _move(move: StringName) -> void:
+	hands.play(move)
+	gun.play(move)
 
 
 func _on_fired(_end: Vector3, _normal: Vector3, _struck: Hurtbox) -> void:
 	if not heat.is_locked():
 		_play("fire")
+	_flash.global_position = muzzle()
 	_flash.play()
 
 
 func _on_heat(now: float) -> void:
 	_heat_light.emission_energy_multiplier = now * now * 5.0
-
-
-## Draws the rifle with a narrower view than the world, and in front of walls.
-func _prepare_materials() -> void:
-	for node in find_children("*", "MeshInstance3D", true, false):
-		var mesh := node as MeshInstance3D
-		# Nobody is holding it as far as lamps can see, and a rifle alone casts an odd shadow.
-		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		for i in mesh.mesh.get_surface_count():
-			mesh.set_surface_override_material(i, _held(mesh.get_active_material(i)))
-
-
-func _held(source: Material) -> Material:
-	var material: Material = source.duplicate()
-	var surface := material as ShaderMaterial
-	if surface:
-		surface.shader = HELD[surface.shader]
-		surface.set_shader_parameter("view", VIEW)
-		surface.set_shader_parameter("nearness", NEARNESS)
-		return surface
-	var light := material as StandardMaterial3D
-	light.use_z_clip_scale = true
-	light.z_clip_scale = NEARNESS
-	light.use_fov_override = true
-	light.fov_override = VIEW
-	if light.resource_name == HEAT_MATERIAL:
-		light.emission_enabled = true
-		_heat_light = light
-	return light

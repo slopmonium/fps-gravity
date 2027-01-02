@@ -1,17 +1,6 @@
-"""Bakes what is seen from above onto a flat square."""
+"""Makes a flat square that gets to look like what is above and below it, to bake that into a texture."""
 
 import bpy
-
-import pictures
-
-TARGET = "bake target"
-
-
-def prepare():
-    scene = bpy.context.scene
-    scene.render.engine = "CYCLES"
-    scene.cycles.device = "CPU"
-    scene.render.bake.use_selected_to_active = False
 
 
 def square(size, sources):
@@ -26,22 +15,3 @@ def square(size, sources):
     for obj in bpy.context.view_layer.objects:
         obj.select_set(obj in sources)
     return plane
-
-
-def bake(plane, kind, size, samples, **what):
-    """Returns an array of height x width x 3."""
-    bpy.context.scene.cycles.samples = samples
-    picture = bpy.data.images.new(kind, size, size, float_buffer=True)
-    picture.colorspace_settings.name = "Non-Color"
-    nodes = plane.active_material.node_tree.nodes
-    node = nodes.new("ShaderNodeTexImage")
-    node.name = TARGET
-    node.image = picture
-    nodes.active = node
-    plane.select_set(True)
-    bpy.context.view_layer.objects.active = plane
-    bpy.ops.object.bake(type=kind, margin=0, **what)
-    pixels = pictures.pixels_of(picture)
-    nodes.remove(node)
-    bpy.data.images.remove(picture)
-    return pixels

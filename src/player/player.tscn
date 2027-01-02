@@ -13,13 +13,18 @@
 [ext_resource type="Script" path="res://src/weapon/heat_gauge.gd" id="11"]
 [ext_resource type="Script" path="res://src/weapon/aim_assist.gd" id="12"]
 [ext_resource type="Script" path="res://src/weapon/rifle_view.gd" id="13"]
-[ext_resource type="PackedScene" path="res://assets/models/rifle.glb" id="14"]
+[ext_resource type="PackedScene" path="res://assets/models/rifle.gltf" id="14"]
+[ext_resource type="PackedScene" path="res://assets/models/hands.gltf" id="arms"]
+[ext_resource type="Script" path="res://src/weapon/held_model.gd" id="held"]
 [ext_resource type="Script" path="res://src/player/camera_feel.gd" id="15"]
 [ext_resource type="Script" path="res://src/player/gravity_marker.gd" id="16"]
 [ext_resource type="PackedScene" path="res://assets/models/marker.glb" id="17"]
 [ext_resource type="Script" path="res://src/player/rifle_trigger.gd" id="18"]
 [ext_resource type="Script" path="res://src/effects/burst.gd" id="19"]
 [ext_resource type="Script" path="res://src/player/footsteps.gd" id="feet"]
+[ext_resource type="Script" path="res://src/effects/parts/flash.gd" id="flash"]
+[ext_resource type="Script" path="res://src/effects/parts/glare.gd" id="glare"]
+[ext_resource type="Shader" path="res://src/effects/parts/flash.gdshader" id="flashing"]
 
 [sub_resource type="Resource" id="walk"]
 script = ExtResource("5")
@@ -31,22 +36,13 @@ height = 1.8
 [sub_resource type="SphereShape3D" id="hurt"]
 radius = 0.55
 
-[sub_resource type="StandardMaterial3D" id="flash"]
-transparency = 1
-blend_mode = 1
-shading_mode = 0
-albedo_color = Color(0.45, 0.88, 1, 0.9)
-use_fov_override = true
-fov_override = 68.0
-use_z_clip_scale = true
-z_clip_scale = 0.25
+[sub_resource type="ShaderMaterial" id="flash"]
+shader = ExtResource("flashing")
+shader_parameter/colour = Color(0.25, 0.85, 1, 1)
+shader_parameter/nearer = 0.1
 
-[sub_resource type="SphereMesh" id="flash_ball"]
+[sub_resource type="QuadMesh" id="flash_star"]
 material = SubResource("flash")
-radius = 0.05
-height = 0.16
-radial_segments = 10
-rings = 5
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 0
@@ -128,32 +124,53 @@ light_volumetric_fog_energy = 0.0
 light_bake_mode = 0
 light_cull_mask = 1
 
-[node name="Hands" type="Node3D" parent="View/Camera" node_paths=PackedStringArray("rifle", "heat", "player")]
+[node name="Hands" type="Node3D" parent="View/Camera" node_paths=PackedStringArray("rifle", "heat", "player", "hands", "gun")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.185, -0.22, -0.5)
 script = ExtResource("13")
 rifle = NodePath("../../../Rifle")
 heat = NodePath("../../../Rifle/Heat")
 player = NodePath("../../..")
+hands = NodePath("Model")
+gun = NodePath("Grip/Gun")
 
-[node name="Model" parent="View/Camera/Hands" instance=ExtResource("14")]
+[node name="Model" parent="View/Camera/Hands" instance=ExtResource("arms")]
+script = ExtResource("held")
+
+[node name="Grip" type="BoneAttachment3D" parent="View/Camera/Hands"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.15)
+bone_name = "gun"
+use_external_skeleton = true
+external_skeleton = NodePath("../Model/Hands/Skeleton3D")
+
+[node name="Gun" parent="View/Camera/Hands/Grip" instance=ExtResource("14")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.15, 0)
+script = ExtResource("held")
 
 [node name="Muzzle" type="Marker3D" parent="View/Camera/Hands"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, -0.58)
 
-[node name="Flash" type="Node3D" parent="View/Camera/Hands/Muzzle" node_paths=PackedStringArray("flash", "lamp")]
+[node name="Flash" type="Node3D" parent="View/Camera/Hands/Muzzle"]
 script = ExtResource("19")
-flash = NodePath("Ball")
-lamp = NodePath("Lamp")
-growth = Vector2(0.8, 1.5)
-brightness = 1.6
 time = 0.06
 
-[node name="Ball" type="MeshInstance3D" parent="View/Camera/Hands/Muzzle/Flash"]
-transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
-cast_shadow = 0
-mesh = SubResource("flash_ball")
+[node name="Flash" type="Node3D" parent="View/Camera/Hands/Muzzle/Flash" node_paths=PackedStringArray("light")]
+script = ExtResource("flash")
+light = NodePath("Light")
+growth = Vector2(0.22, 0.38)
+lasts = 0.06
 
-[node name="Lamp" type="OmniLight3D" parent="View/Camera/Hands/Muzzle/Flash"]
+[node name="Light" type="MeshInstance3D" parent="View/Camera/Hands/Muzzle/Flash/Flash"]
+cast_shadow = 0
+extra_cull_margin = 1.0
+mesh = SubResource("flash_star")
+
+[node name="Glare" type="Node3D" parent="View/Camera/Hands/Muzzle/Flash" node_paths=PackedStringArray("lamp")]
+script = ExtResource("glare")
+lamp = NodePath("Lamp")
+brightness = 1.6
+lasts = 0.06
+
+[node name="Lamp" type="OmniLight3D" parent="View/Camera/Hands/Muzzle/Flash/Glare"]
 light_color = Color(0.5, 0.88, 1, 1)
 omni_range = 7.0
 

@@ -26,6 +26,12 @@ def halve(values):
     return values.reshape(height // 2, 2, width // 2, 2, colours).mean(axis=(1, 3))
 
 
+def as_srgb(values):
+    """Turns amounts of light into what pictures of colours hold."""
+    values = np.clip(values, 0.0, 1.0)
+    return np.where(values <= 0.0031308, values * 12.92, 1.055 * values ** (1.0 / 2.4) - 0.055)
+
+
 def save(values, path, quality):
     """Writes values from 0 to 1 as a WebP picture."""
     height, width, colours = values.shape

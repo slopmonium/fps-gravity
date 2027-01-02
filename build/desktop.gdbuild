@@ -31,7 +31,6 @@
 		"AudioStreamWAV",
 		"BitMap",
 		"BlitMaterial",
-		"BoneAttachment3D",
 		"BoneMap",
 		"BoneSpaceAdjuster3D",
 		"BoneTwistDisperser3D",

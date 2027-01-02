@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/effects/burst.gd" id="burst"]
+[ext_resource type="Script" path="res://src/effects/parts/flash.gd" id="flash"]
+[ext_resource type="Shader" path="res://src/effects/parts/flash.gdshader" id="flashsh"]
+[ext_resource type="Script" path="res://src/effects/parts/film.gd" id="film"]
+[ext_resource type="Texture2D" path="res://assets/sprites/explosion.webp" id="sheet"]
+[ext_resource type="Shader" path="res://src/effects/parts/film.gdshader" id="filmsh"]
+[ext_resource type="Script" path="res://src/effects/parts/ember.gd" id="ember"]
+[ext_resource type="Shader" path="res://src/effects/parts/ember.gdshader" id="embersh"]
+[ext_resource type="Texture2D" path="res://assets/sprites/smoke.webp" id="smoketex"]
+
+[sub_resource type="ShaderMaterial" id="flashing"]
+shader = ExtResource("flashsh")
+shader_parameter/colour = Color(0.25, 0.85, 1, 1)
+
+[sub_resource type="QuadMesh" id="star"]
+material = SubResource("flashing")
+
+[sub_resource type="ShaderMaterial" id="fire"]
+shader = ExtResource("filmsh")
+shader_parameter/sheet = ExtResource("sheet")
+shader_parameter/cooling = Color(0.03, 0.16, 0.55, 1)
+shader_parameter/burning = Color(0.08, 0.62, 1, 1)
+shader_parameter/bright = Color(0.62, 0.95, 1, 1)
+shader_parameter/ground = -0.28
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("fire")
+
+[sub_resource type="ShaderMaterial" id="glowing"]
+shader = ExtResource("embersh")
+shader_parameter/hot = Color(0.8, 0.97, 1, 1)
+shader_parameter/warm = Color(0.1, 0.62, 1, 1)
+
+[sub_resource type="PlaneMesh" id="spot"]
+material = SubResource("glowing")
+size = Vector2(0.42, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="hot_Sparks"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+disable_receive_shadows = true
+
+[sub_resource type="BoxMesh" id="bit_Sparks"]
+material = SubResource("hot_Sparks")
+size = Vector3(0.014, 0.17, 0.014)
+
+[sub_resource type="Gradient" id="cools_Sparks"]
+offsets = PackedFloat32Array(0, 0.2, 0.5, 1)
+colors = PackedColorArray(0.85, 1, 1, 1, 0.35, 0.88, 1, 1, 1, 0.62, 0.2, 1, 0.6, 0.14, 0.04, 1)
+
+[sub_resource type="Curve" id="shrinks_Sparks"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 0.8), -0.6, -0.6, 0, 0, Vector2(1, 0), -2.5, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="StandardMaterial3D" id="cloud_Smoke"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("smoketex")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="puff_Smoke"]
+material = SubResource("cloud_Smoke")
+size = Vector2(1, 1)
+
+[sub_resource type="Curve" id="grows_Smoke"]
+_data = [Vector2(0, 0.3), 0.0, 2.2, 0, 0, Vector2(1, 1), 0.25, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="thins_Smoke"]
+offsets = PackedFloat32Array(0, 0.06, 0.35, 0.7, 1)
+colors = PackedColorArray(0.2, 0.2, 0.21, 0, 0.2, 0.2, 0.21, 0.95, 0.35, 0.35, 0.36, 0.7125, 0.5, 0.5, 0.52, 0.304, 0.5, 0.5, 0.52, 0)
+
+[node name="WallHit" type="Node3D"]
+script = ExtResource("burst")
+time = 2.2
+
+[node name="Flash" type="Node3D" parent="." node_paths=PackedStringArray("light")]
+script = ExtResource("flash")
+light = NodePath("Light")
+growth = Vector2(0.5, 1.3)
+lasts = 0.08
+
+[node name="Light" type="MeshInstance3D" parent="Flash"]
+cast_shadow = 0
+extra_cull_margin = 1.3
+mesh = SubResource("star")
+
+[node name="Fire" type="Node3D" parent="." node_paths=PackedStringArray("sheet")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0.25, 0)
+script = ExtResource("film")
+sheet = NodePath("Sheet")
+delay = 0
+lasts = 0.42
+
+[node name="Sheet" type="MeshInstance3D" parent="Fire"]
+cast_shadow = 0
+extra_cull_margin = 0.95
+mesh = SubResource("quad")
+
+[node name="Ember" type="Node3D" parent="." node_paths=PackedStringArray("spot")]
+script = ExtResource("ember")
+spot = NodePath("Spot")
+lasts = 2.2
+
+[node name="Spot" type="MeshInstance3D" parent="Ember"]
+cast_shadow = 0
+mesh = SubResource("spot")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 10
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.6
+local_coords = true
+mesh = SubResource("bit_Sparks")
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 58
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 2.5
+initial_velocity_max = 7.5
+damping_min = 0
+damping_max = 0
+scale_amount_min = 0.5
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("shrinks_Sparks")
+color_ramp = SubResource("cools_Sparks")
+
+[node name="Smoke" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 3
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.95
+lifetime_randomness = 0.3
+local_coords = true
+mesh = SubResource("puff_Smoke")
+emission_shape = 1
+emission_sphere_radius = 0.02
+direction = Vector3(0, 1, 0)
+spread = 35
+gravity = Vector3(0, 0.4, 0)
+initial_velocity_min = 0.4
+initial_velocity_max = 1.3
+angular_velocity_min = -25.0
+angular_velocity_max = 25.0
+damping_min = 1
+damping_max = 2
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.7
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("grows_Smoke")
+color_ramp = SubResource("thins_Smoke")
+anim_offset_max = 1.0

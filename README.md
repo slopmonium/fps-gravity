@@ -67,8 +67,16 @@ In a room, the **collection** decides what an object is:
 | `Spawns` | | | empties. Their `what` says for whom: `player`, `drone`, `walker`, `turret`, `warden`, `pickup`. Their Z axis is up |
 | `Lights` | | | lamps for the bake |
 
-Robots, the door, the rifle and the pickup have a `Stickers` collection too. Each sticker moves with what it lies on.
+Robots, the door, the pickup and what the player holds have a `Stickers` collection too. Each sticker moves with what it lies on.
 To add one, copy a sticker and move it, or turn its corners to another part of the sheet in the UV editor.
+
+`rifle.blend` and `hands.blend` are seen from close up, so each has a UV map named `skin` and pictures of its own. Everything in their
+materials and on their stickers gets baked into those: colour, shape, and light, roughness and metal.
+
+- Their seams are marked. To change how a part is laid out, move its seams, select the part and unwrap it in the UV map `skin`.
+- After changing materials or stickers, export without `--quick`, which takes some minutes. With `--quick` they keep the pictures that they have.
+- The custom property `skin_size` of the mesh says how many pixels wide the pictures are.
+- The rifle sits on the bone `gun` of the hands. What moves both is an action of the hands. Actions of the same name in the rifle only move its own parts.
 
 Robots hang on bones, and everything that belongs to a bone is stiff:
 
@@ -88,6 +96,16 @@ Materials whose name begins with `wall`, `floor` or `armour` also get the panels
 
 A new `.blend` in `art/textures` with a `Finish` collection makes another one: a square of 25 cm that repeats.
 The exporter finds rounded edges by itself and lets a little paint come off there. `worn` in `src/station/shaders/finish.gdshaderinc` says how much.
+
+### Changing an explosion or a hit
+
+Each effect is a scene in `src/effects`, made of parts from `src/effects/parts` and of particles: a flash, light on what is around,
+filmed fire, an ember on the wall, sparks and smoke. Each part has its own `delay` and how long it `lasts`.
+
+The fire is filmed in `art/sprites/explosion.blend`, a cloud of noise that burns and turns to smoke. Its material has keyframes for how large, hot and dense it is
+(`Size`, `Heat`, `Density` and more).
+The export draws all its frames into one picture, as the scene has the custom property `columns`. Red is heat, green is light on the smoke. The game adds the colours,
+so the same film is orange on robots, blue where the rifle hits a wall and red where a robot's shot does.
 
 ### Changing the waves
 

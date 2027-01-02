@@ -2,15 +2,14 @@
 
 import os
 
-import flat_bake
+import baking
 import pictures
 
 SIZE = 1024
 
 
 def export(out, name, collection):
-    flat_bake.prepare()
+    baking.prepare()
     square = collection.objects[0]
-    for other in collection.objects:
-        other.select_set(other is square)
-    pictures.save(flat_bake.bake(square, "EMIT", SIZE, 8), os.path.join(out, name + ".webp"), 92)
+    baking.only(square)
+    pictures.save(baking.bake(square, SIZE, 8, type="EMIT"), os.path.join(out, name + ".webp"), 92)
