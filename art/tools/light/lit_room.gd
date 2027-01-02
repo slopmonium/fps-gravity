@@ -126,6 +126,8 @@ func _set_up_gi() -> void:
 	gi.quality = LightmapGI.BAKE_QUALITY_HIGH
 	gi.interior = true
 	gi.bounces = BOUNCES
+	# Next to thin strips of light, a texel is either too bright or too dark without this.
+	gi.supersampling = _what == Light.BOUNCED
 	gi.generate_probes_subdiv = LightmapGI.GENERATE_PROBES_SUBDIV_16
 	gi.environment_mode = LightmapGI.ENVIRONMENT_MODE_CUSTOM_COLOR
 	gi.environment_custom_color = Color(_light.sky[0], _light.sky[1], _light.sky[2])

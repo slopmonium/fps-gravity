@@ -10,7 +10,9 @@ const Files := preload("res://art/tools/light/light_files.gd")
 const LitRoom := preload("res://art/tools/light/lit_room.gd")
 
 const ROOMS := "res://assets/rooms"
+const LIGHTMAPPING := "rendering/lightmapping/"
 const RAYS := "--rays="
+const RAY_COUNT := "bake_quality/high_quality_ray_count"
 const FEWEST_RAYS := 32 ## With less than it does at once without a graphics card, the lightmapper gives broken light.
 
 
@@ -22,9 +24,10 @@ func _bake_all() -> void:
 	while not EditorInterface.get_resource_filesystem() or EditorInterface.get_resource_filesystem().is_scanning():
 		await process_frame
 	var wanted: Array[String] = []
+	var rays: int = ProjectSettings.get_setting(LIGHTMAPPING + RAY_COUNT)
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with(RAYS):
-			_lightmapping("bake_quality/high_quality_ray_count", maxi(argument.trim_prefix(RAYS).to_int(), FEWEST_RAYS))
+			rays = argument.trim_prefix(RAYS).to_int()
 		else:
 			wanted.append(argument)
 	if wanted.is_empty():
@@ -37,6 +40,8 @@ func _bake_all() -> void:
 	for title: String in wanted:
 		for what: LitRoom.Light in [LitRoom.Light.ALL, LitRoom.Light.BOUNCED]:
 			var start := Time.get_ticks_msec()
+			# A texel of bounced light is the average of several, so that each needs less.
+			_lightmapping(RAY_COUNT, maxi(rays if what == LitRoom.Light.ALL else rays / 2, FEWEST_RAYS))
 			var room := LitRoom.new(ROOMS.path_join(title), what)
 			root.add_child(room)
 			var files := Files.new(ROOMS.path_join(title), room, what)
@@ -59,4 +64,4 @@ func _all_rooms() -> Array[String]:
 
 ## Only for this run, as nothing saves it.
 func _lightmapping(setting: String, value: int) -> void:
-	ProjectSettings.set_setting("rendering/lightmapping/" + setting, value)
+	ProjectSettings.set_setting(LIGHTMAPPING + setting, value)
