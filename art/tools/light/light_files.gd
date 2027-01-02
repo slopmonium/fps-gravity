@@ -9,6 +9,8 @@ const LitRoom := preload("res://art/tools/light/lit_room.gd")
 
 const BRIGHTEST := 4.0 ## Light above this is cut off. The shader in src/station/shaders/baked.gdshaderinc has it too.
 
+const WALL := 0.5 ## Metres. Doors hang in walls, just outside the room, and need its light too.
+
 var _room_path: String
 var _path: String
 var _what: LitRoom.Light
@@ -42,7 +44,15 @@ func keep() -> void:
 		data.clear_users()
 	elif _room.stickers:
 		data.add_user(_room.gi.get_path_to(_room.stickers), user[1], user[2], user[3])
+	_keep_inside(data)
 	ResourceSaver.save(data, _path + ".lmbake", ResourceSaver.FLAG_COMPRESS)
+
+
+## Godot takes what can be seen through windows for a part of the room, and would mix its darkness into other rooms.
+func _keep_inside(data: LightmapGIData) -> void:
+	var probes: Dictionary = data.get("probe_data")
+	probes.bounds = _room.space.grow(WALL)
+	data.set("probe_data", probes)
 
 
 ## Turns the large picture that the game can't load on phones into a small one.

@@ -1,8 +1,8 @@
 class_name StationLight
 extends Node3D
-## Lights the station with its real lamps, or with the light that was baked in Blender.
+## Lights the station with its real lamps, or with the light that was baked.
 
-const HEADLIGHT := 0.35 ## How much of the light from the player's eyes is left. It keeps robots easy to see.
+const HEADLIGHT := 0.8 ## How much of the light from the player's eyes is left. It keeps robots easy to see.
 const BOUNCED := "_bounced" ## The bake of a room that leaves out what comes straight from its lamps.
 const LIT: Dictionary[Shader, Shader] = { ## From the shaders for baked light to those for lamps.
 	preload("res://src/station/shaders/surface.gdshader"): preload("res://src/station/shaders/lit_surface.gdshader"),

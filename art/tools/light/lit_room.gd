@@ -20,6 +20,7 @@ const BOUNCED_TEXELS := 0.5 ## Bounced light is soft, so that half the texels ar
 var gi: LightmapGI
 var looks: MeshInstance3D
 var stickers: MeshInstance3D ## Null if the room has none.
+var space: AABB ## The inside of the room.
 
 var _what: Light
 var _room: Room
@@ -33,6 +34,7 @@ func _init(path: String, what: Light) -> void:
 	_light = (load(path + "_lamps.json") as JSON).data
 	_room = (load(path + ".glb") as PackedScene).instantiate()
 	add_child(_room)
+	space = AABB(_room.low, _room.high - _room.low)
 	_add_lamps()
 	_set_up_gi()
 
