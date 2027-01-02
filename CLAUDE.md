@@ -57,3 +57,4 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - Robots share their materials. `RobotLights` gives one robot its own before changing them.
 - What hangs on each bone is measured while a model is imported (`PartBoxes`). After changing that, delete `.godot/imported/*.glb-*` and import again.
 - Engine classes that only the engine itself names, such as `AnimationNodeOutput`, go into `build/keep.txt`. Then write `build/pinned-classes.txt` again: `python3 -I -B build/audit/audit_project.py . --godot-version <v> --godot-commit <c> --emit-pins build/pinned-classes.txt`, with the values from `build/versions.env`.
+- The web version is built without the files in its preset's `exclude_filter`. The test group `export` fails when something outside `src/desktop` uses one of them.
