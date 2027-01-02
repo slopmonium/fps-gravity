@@ -10,6 +10,14 @@
 [ext_resource type="Script" path="res://src/enemies/crawler_mind.gd" id="8"]
 [ext_resource type="Script" path="res://src/gravity/personal_gravity.gd" id="9"]
 [ext_resource type="Script" path="res://src/gravity/locomotion.gd" id="10"]
+[ext_resource type="Script" path="res://src/enemies/look/moves.gd" id="11"]
+[ext_resource type="AnimationNodeBlendTree" path="res://src/enemies/look/mixes/walker.tres" id="12"]
+[ext_resource type="Script" path="res://src/enemies/look/glow.gd" id="13"]
+[ext_resource type="PackedScene" path="res://src/enemies/look/wounds.tscn" id="14"]
+[ext_resource type="Script" path="res://src/enemies/look/sway.gd" id="15"]
+[ext_resource type="Script" path="res://src/enemies/look/stare.gd" id="16"]
+[ext_resource type="Script" path="res://src/enemies/look/recoil.gd" id="17"]
+[ext_resource type="Script" path="res://src/enemies/look/gait.gd" id="18"]
 
 [sub_resource type="SphereShape3D" id="body"]
 radius = 0.42
@@ -27,7 +35,7 @@ ground_acceleration = 40.0
 air_acceleration = 8.0
 jump_speed = 8.0
 
-[node name="Walker" type="CharacterBody3D"]
+[node name="Walker" type="CharacterBody3D" node_paths=PackedStringArray("model", "gravity")]
 collision_layer = 0
 collision_mask = 7
 motion_mode = 0
@@ -35,6 +43,8 @@ script = ExtResource("1")
 kind = &"walker"
 points = 150
 size = 1.1
+model = NodePath("Look/Model")
+gravity = NodePath("Gravity")
 
 [node name="Shape" type="CollisionShape3D" parent="."]
 shape = SubResource("body")
@@ -56,14 +66,6 @@ script = ExtResource("8")
 robot = NodePath("..")
 gravity = NodePath("../Gravity")
 locomotion = SubResource("walk")
-
-[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("robot", "crawler")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43, 0)
-script = ExtResource("5")
-robot = NodePath("..")
-crawler = NodePath("../Mind")
-
-[node name="Model" parent="Look" instance=ExtResource("7")]
 
 [node name="Hull" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
@@ -102,3 +104,88 @@ damage = 7.0
 speed = 17.0
 spread = 2.5
 reach = 22.0
+
+[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("robot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.43, 0)
+script = ExtResource("5")
+robot = NodePath("..")
+
+[node name="Model" parent="Look" instance=ExtResource("7")]
+
+[node name="Moves" type="AnimationTree" parent="Look"]
+script = ExtResource("11")
+tree_root = ExtResource("12")
+anim_player = NodePath("../Model/AnimationPlayer")
+parameters/guns/blend_amount = 1.0
+parameters/fold/blend_amount = 0.0
+
+[node name="Glow" type="Node" parent="Look" node_paths=PackedStringArray("model")]
+script = ExtResource("13")
+model = NodePath("../Model")
+
+[node name="Wounds" parent="Look" node_paths=PackedStringArray("health") instance=ExtResource("14")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0.6, 0)
+health = NodePath("../../Health")
+
+[node name="Sway" type="SkeletonModifier3D" parent="Look/Model/Walker/Skeleton3D"]
+script = ExtResource("15")
+weight = 1.0
+
+[node name="Stare" type="LookAtModifier3D" parent="Look/Model/Walker/Skeleton3D" node_paths=PackedStringArray("robot")]
+script = ExtResource("16")
+bone_name = "head"
+forward_axis = 2
+primary_rotation_axis = 2
+duration = 0.25
+use_angle_limitation = true
+primary_limit_angle = 1.6
+secondary_limit_angle = 1.2
+robot = NodePath("../../../../..")
+
+[node name="Recoil" type="SkeletonModifier3D" parent="Look/Model/Walker/Skeleton3D" node_paths=PackedStringArray("gunner")]
+script = ExtResource("17")
+bones = Array[String](["gun_l", "gun_r"])
+strength = 0.07
+gunner = NodePath("../../../../../Gun")
+
+[node name="Legs" type="TwoBoneIK3D" parent="Look/Model/Walker/Skeleton3D"]
+setting_count = 4
+settings/0/root_bone_name = "upper0"
+settings/0/middle_bone_name = "lower0"
+settings/0/end_bone_name = "foot0"
+settings/1/root_bone_name = "upper1"
+settings/1/middle_bone_name = "lower1"
+settings/1/end_bone_name = "foot1"
+settings/2/root_bone_name = "upper2"
+settings/2/middle_bone_name = "lower2"
+settings/2/end_bone_name = "foot2"
+settings/3/root_bone_name = "upper3"
+settings/3/middle_bone_name = "lower3"
+settings/3/end_bone_name = "foot3"
+
+[node name="Gait" type="Node3D" parent="Look" node_paths=PackedStringArray("robot", "gravity", "legs")]
+script = ExtResource("18")
+stride = 0.3
+lift = 0.18
+reach = 0.5
+robot = NodePath("../..")
+gravity = NodePath("../../Gravity")
+legs = NodePath("../Model/Walker/Skeleton3D/Legs")
+
+[connection signal="struck" from="Armour" to="Look" method="flash" unbinds=1]
+[connection signal="struck" from="Armour" to="Look/Model/Walker/Skeleton3D/Sway" method="flinch"]
+[connection signal="opened" from="Look/Wounds" to="Look/Glow" method="flicker"]
+[connection signal="aiming" from="Gun" to="Look/Moves" method="draw_guns"]
+[connection signal="aiming" from="Gun" to="Look/Glow" method="charge"]
+[connection signal="fired" from="Gun" to="Look/Moves" method="shoot"]
+[connection signal="fired" from="Gun" to="Look/Glow" method="discharge"]
+[connection signal="fired" from="Gun" to="Look/Model/Walker/Skeleton3D/Sway" method="kick"]
+[connection signal="leaping" from="Mind" to="Look" method="flash" unbinds=1]
+[connection signal="leaping" from="Mind" to="Look/Glow" method="charge"]
+[connection signal="leaping" from="Mind" to="Look/Moves" method="crouch"]
+[connection signal="biting" from="Mind" to="Look/Moves" method="bite"]
+[connection signal="landed" from="Look/Gait" to="Look/Moves" method="land"]
+[connection signal="stepped" from="Look/Gait" to="Look/Model/Walker/Skeleton3D/Sway" method="step"]
+[connection signal="opened" from="Look/Wounds" to="Look/Gait" method="limp"]
+
+[editable path="Look/Model"]

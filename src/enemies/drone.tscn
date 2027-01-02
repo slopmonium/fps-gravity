@@ -8,6 +8,13 @@
 [ext_resource type="Script" path="res://src/enemies/gunner.gd" id="6"]
 [ext_resource type="PackedScene" path="res://assets/models/drone.glb" id="7"]
 [ext_resource type="Script" path="res://src/enemies/drone_mind.gd" id="8"]
+[ext_resource type="Script" path="res://src/enemies/look/moves.gd" id="9"]
+[ext_resource type="AnimationNodeBlendTree" path="res://src/enemies/look/mixes/drone.tres" id="10"]
+[ext_resource type="Script" path="res://src/enemies/look/glow.gd" id="11"]
+[ext_resource type="PackedScene" path="res://src/enemies/look/wounds.tscn" id="12"]
+[ext_resource type="Script" path="res://src/enemies/look/bank.gd" id="13"]
+[ext_resource type="Script" path="res://src/enemies/look/sway.gd" id="14"]
+[ext_resource type="Script" path="res://src/enemies/look/recoil.gd" id="15"]
 
 [sub_resource type="SphereShape3D" id="body"]
 radius = 0.5
@@ -18,13 +25,14 @@ radius = 0.4
 [sub_resource type="SphereShape3D" id="box1"]
 radius = 0.14
 
-[node name="Drone" type="CharacterBody3D"]
+[node name="Drone" type="CharacterBody3D" node_paths=PackedStringArray("model")]
 collision_layer = 0
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1")
 points = 100
 size = 1.0
+model = NodePath("Look/Model")
 
 [node name="Shape" type="CollisionShape3D" parent="."]
 shape = SubResource("body")
@@ -41,13 +49,6 @@ boxes = [NodePath("../Hull"), NodePath("../Eye")]
 [node name="Mind" type="Node" parent="." node_paths=PackedStringArray("robot")]
 script = ExtResource("8")
 robot = NodePath("..")
-
-[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("robot", "spinning")]
-script = ExtResource("5")
-robot = NodePath("..")
-spinning = [NodePath("Model/Ring")]
-
-[node name="Model" parent="Look" instance=ExtResource("7")]
 
 [node name="Hull" type="Area3D" parent="."]
 collision_layer = 16
@@ -72,10 +73,58 @@ shape = SubResource("box1")
 [node name="Gun" type="Node" parent="." node_paths=PackedStringArray("robot", "muzzles")]
 script = ExtResource("6")
 robot = NodePath("..")
-muzzles = [NodePath("../Look/Model/Body/Muzzle")]
+muzzles = [NodePath("../Muzzle")]
 burst = 3
 pause = 2.0
 damage = 6.0
 speed = 19.0
 spread = 2.5
 reach = 32.0
+
+[node name="Look" type="Node3D" parent="." node_paths=PackedStringArray("robot")]
+script = ExtResource("5")
+robot = NodePath("..")
+
+[node name="Model" parent="Look" instance=ExtResource("7")]
+
+[node name="Moves" type="AnimationTree" parent="Look"]
+script = ExtResource("9")
+tree_root = ExtResource("10")
+anim_player = NodePath("../Model/AnimationPlayer")
+parameters/guns/blend_amount = 1.0
+parameters/fold/blend_amount = 0.0
+
+[node name="Glow" type="Node" parent="Look" node_paths=PackedStringArray("model")]
+script = ExtResource("11")
+model = NodePath("../Model")
+
+[node name="Wounds" parent="Look" node_paths=PackedStringArray("health") instance=ExtResource("12")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0)
+health = NodePath("../../Health")
+
+[node name="Bank" type="SkeletonModifier3D" parent="Look/Model/Drone/Skeleton3D" node_paths=PackedStringArray("robot")]
+script = ExtResource("13")
+robot = NodePath("../../../../..")
+
+[node name="Sway" type="SkeletonModifier3D" parent="Look/Model/Drone/Skeleton3D"]
+script = ExtResource("14")
+weight = 0.7
+
+[node name="Recoil" type="SkeletonModifier3D" parent="Look/Model/Drone/Skeleton3D" node_paths=PackedStringArray("gunner")]
+script = ExtResource("15")
+bones = Array[String](["gun"])
+gunner = NodePath("../../../../../Gun")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.245, -0.46)
+
+[connection signal="struck" from="Armour" to="Look" method="flash" unbinds=1]
+[connection signal="struck" from="Armour" to="Look/Model/Drone/Skeleton3D/Sway" method="flinch"]
+[connection signal="opened" from="Look/Wounds" to="Look/Glow" method="flicker"]
+[connection signal="aiming" from="Gun" to="Look/Moves" method="draw_guns"]
+[connection signal="aiming" from="Gun" to="Look/Glow" method="charge"]
+[connection signal="fired" from="Gun" to="Look/Moves" method="shoot"]
+[connection signal="fired" from="Gun" to="Look/Glow" method="discharge"]
+[connection signal="fired" from="Gun" to="Look/Model/Drone/Skeleton3D/Sway" method="kick"]
+
+[editable path="Look/Model"]

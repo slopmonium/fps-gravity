@@ -12,8 +12,7 @@ func make(kind: StringName, where: Transform3D) -> Robot:
 	var robot: Robot = kinds[kind].instantiate()
 	robot.enlist(player, bolts)
 	add_child(robot)
-	robot.global_transform = where
-	robot.reset_physics_interpolation()
+	robot.place(where)
 	robot.destroyed.connect(func(gone: Robot) -> void: gone.queue_free())
 	effects.appearance(where)
 	return robot

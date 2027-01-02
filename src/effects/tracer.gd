@@ -6,6 +6,8 @@ extends Effect
 
 var _length := 1.0
 
+@onready var _fade := Fade.new(line)
+
 
 func span(from: Vector3, to: Vector3) -> void:
 	_length = maxf(0.1, from.distance_to(to))
@@ -16,4 +18,4 @@ func span(from: Vector3, to: Vector3) -> void:
 func _show_at(moment: float) -> void:
 	line.scale.x = 1.0 - moment
 	line.scale.y = 1.0 - moment
-	line.transparency = moment
+	_fade.leave(1.0 - moment)

@@ -1,0 +1,69 @@
+[gd_resource type="AnimationNodeBlendTree" format=3]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_la5q6"]
+filter_enabled = true
+filters = ["Walker/Skeleton3D:blade_l", "Walker/Skeleton3D:blade_r", "Walker/Skeleton3D:body", "Walker/Skeleton3D:head"]
+fadein_time = 0.05
+fadeout_time = 0.12
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uvhyp"]
+animation = &"bite"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_gmaic"]
+filter_enabled = true
+filters = ["Walker/Skeleton3D:blade_l", "Walker/Skeleton3D:blade_r", "Walker/Skeleton3D:body", "Walker/Skeleton3D:head"]
+fadein_time = 0.05
+fadeout_time = 0.12
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hfb5d"]
+animation = &"crouch"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_w68p8"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_gobn8"]
+filter_enabled = true
+filters = ["Walker/Skeleton3D:gun_l", "Walker/Skeleton3D:gun_r"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gwc3q"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_lw1vu"]
+filter_enabled = true
+filters = ["Walker/Skeleton3D:blade_l", "Walker/Skeleton3D:blade_r", "Walker/Skeleton3D:body", "Walker/Skeleton3D:head"]
+fadein_time = 0.05
+fadeout_time = 0.12
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jne23"]
+animation = &"land"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xjbd8"]
+animation = &"ready"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5nfks"]
+animation = &"stowed"
+
+[resource]
+nodes/output/position = Vector2(1440, 60)
+nodes/idle/node = SubResource("AnimationNodeAnimation_gwc3q")
+nodes/idle/position = Vector2(0, 0)
+nodes/stowed/node = SubResource("AnimationNodeAnimation_5nfks")
+nodes/stowed/position = Vector2(0, 160)
+nodes/ready/node = SubResource("AnimationNodeAnimation_xjbd8")
+nodes/ready/position = Vector2(0, 320)
+nodes/fold/node = SubResource("AnimationNodeBlend2_w68p8")
+nodes/fold/position = Vector2(240, 220)
+nodes/guns/node = SubResource("AnimationNodeBlend2_gobn8")
+nodes/guns/position = Vector2(480, 60)
+nodes/crouch_move/node = SubResource("AnimationNodeAnimation_hfb5d")
+nodes/crouch_move/position = Vector2(500, 320)
+nodes/crouch/node = SubResource("AnimationNodeOneShot_gmaic")
+nodes/crouch/position = Vector2(720, 60)
+nodes/land_move/node = SubResource("AnimationNodeAnimation_jne23")
+nodes/land_move/position = Vector2(740, 320)
+nodes/land/node = SubResource("AnimationNodeOneShot_lw1vu")
+nodes/land/position = Vector2(960, 60)
+nodes/bite_move/node = SubResource("AnimationNodeAnimation_uvhyp")
+nodes/bite_move/position = Vector2(980, 320)
+nodes/bite/node = SubResource("AnimationNodeOneShot_la5q6")
+nodes/bite/position = Vector2(1200, 60)
+node_connections = [&"output", 0, &"bite", &"fold", 0, &"stowed", &"fold", 1, &"ready", &"guns", 0, &"idle", &"guns", 1, &"fold", &"crouch", 0, &"guns", &"crouch", 1, &"crouch_move", &"land", 0, &"crouch", &"land", 1, &"land_move", &"bite", 0, &"land", &"bite", 1, &"bite_move"]

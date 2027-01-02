@@ -3,6 +3,7 @@ extends Node
 ## Walks on any surface, and takes over the player's gravity when it cannot reach them on its own.
 
 signal leaping(time: float) ## It is about to let go of its floor.
+signal biting(time: float) ## Its jaws are about to close.
 signal bit
 
 @export var robot: Robot
@@ -14,8 +15,11 @@ signal bit
 @export var leap_warning := 0.55
 @export var leap_pause := 3.5
 
+const BITE_WARNING := 0.25
+
 var _righting := Upright.new()
 var _bite_wait := 0.0
+var _closing := -1.0
 var _leap_wait := 0.0
 var _letting_go := -1.0
 var _stuck := 0.0
@@ -23,7 +27,6 @@ var _around := 1.0
 
 
 func _ready() -> void:
-	gravity.reset(FlatGravity.new(-robot.global_basis.y))
 	_leap_wait = randf_range(1.0, leap_pause)
 
 
@@ -38,14 +41,6 @@ func _physics_process(delta: float) -> void:
 		_bite(to_player, delta)
 	_move(wish, down, delta)
 	_face(wish if wish != Vector3.ZERO else to_player, down, delta)
-
-
-func is_walking() -> bool:
-	return robot.is_on_floor() and robot.velocity.length_squared() > 0.3
-
-
-func is_leaping() -> bool:
-	return not robot.is_on_floor()
 
 
 ## Takes over the player's gravity if that is another one. The player may be on a wall, a ceiling or a tube.
@@ -99,9 +94,15 @@ func _face(way: Vector3, down: Vector3, delta: float) -> void:
 
 
 func _bite(to_player: Vector3, delta: float) -> void:
+	var near := to_player.length() < close + 0.6
 	_bite_wait -= delta
-	if _bite_wait <= 0.0 and to_player.length() < close + 0.6:
+	if _closing >= 0.0:
+		_closing -= delta
+		if _closing < 0.0 and near:
+			bit.emit()
+			robot.target.armour.boxes[0].strike(
+					Hit.new(bite_damage, robot.target.global_position, to_player.normalized()))
+	elif _bite_wait <= 0.0 and near:
 		_bite_wait = bite_pause
-		bit.emit()
-		robot.target.armour.boxes[0].strike(
-				Hit.new(bite_damage, robot.target.global_position, to_player.normalized()))
+		_closing = BITE_WARNING
+		biting.emit(BITE_WARNING)

@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/enemies/look/wounds.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/smoke.webp" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="smoke"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2")
+disable_receive_shadows = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="puff"]
+material = SubResource("smoke")
+size = Vector2(1.7, 1.7)
+
+[sub_resource type="Curve" id="grows"]
+_data = [Vector2(0, 0.3), 0.0, 1.4, 0, 0, Vector2(1, 1), 0.3, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="fades"]
+offsets = PackedFloat32Array(0, 0.1, 0.5, 1)
+colors = PackedColorArray(0.07, 0.07, 0.09, 0, 0.07, 0.07, 0.09, 0.75, 0.15, 0.15, 0.18, 0.5, 0.28, 0.28, 0.32, 0)
+
+[sub_resource type="StandardMaterial3D" id="spark"]
+transparency = 1
+shading_mode = 0
+disable_receive_shadows = true
+albedo_color = Color(1, 0.45, 0.1, 1)
+
+[sub_resource type="BoxMesh" id="bit"]
+material = SubResource("spark")
+size = Vector3(0.02, 0.13, 0.02)
+
+[sub_resource type="Curve" id="cools"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.5, 0.0, 0, 0]
+point_count = 2
+
+[node name="Wounds" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Smoke" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 26
+lifetime = 1.5
+mesh = SubResource("puff")
+emission_shape = 1
+emission_sphere_radius = 0.12
+spread = 180.0
+gravity = Vector3(0, 1.6, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.4
+angle_max = 360.0
+anim_offset_max = 1.0
+scale_amount_min = 0.7
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("grows")
+color_ramp = SubResource("fades")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 9
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("bit")
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 100.0
+gravity = Vector3(0, -9, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 4.0
+scale_amount_curve = SubResource("cools")

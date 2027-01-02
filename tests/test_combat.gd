@@ -20,7 +20,7 @@ func _robot(kind: String, where: Transform3D) -> Robot:
 	var robot: Robot = load("res://src/enemies/%s.tscn" % kind).instantiate()
 	robot.enlist(player, bolts)
 	add_child(robot)
-	robot.global_transform = where
+	robot.place(where)
 	return robot
 
 

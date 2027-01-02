@@ -43,6 +43,7 @@ static func take_over(material: ShaderMaterial, source: BaseMaterial3D) -> void:
 	if source.emission_enabled:
 		material.set_shader_parameter("glow", source.emission)
 		material.set_shader_parameter("glow_strength", source.emission_energy_multiplier)
+	material.set_shader_parameter("tiled", Tiles.wanted_by(material) != "")
 	Finish.choose(material, Finish.wanted_by(source))
 
 
@@ -71,5 +72,4 @@ func _surface(source: BaseMaterial3D) -> Material:
 	if source == null:
 		return material
 	take_over(material, source)
-	material.set_shader_parameter("tiled", RoomSkin.tile_of(material) != "")
 	return material
