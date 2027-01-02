@@ -32,6 +32,7 @@ Beat the Warden in Command to open endless mode, where your best score is kept.
 - The shield comes back by itself, health only from green cells.
 - Robots that you destroy while falling count twice.
 - Walkers switch gravity too, and follow you.
+- *Explore* in the menu opens all doors and sends no robots, for a walk around the station.
 
 ## Working on it
 
@@ -61,7 +62,7 @@ In a room, the **collection** decides what an object is:
 | `Cylinders` | yes | yes, around the axis | columns and tubes |
 | `Props` | yes | no | crates, benches, planters |
 | `Details` | no | no | everything that is only to look at |
-| `Stickers` | no | no | labels, screws, hatches and vents: flat pieces that lie on other things |
+| `Stickers` | no | no | labels, hatches and vents: flat pieces that lie on other things. The screws of walls and floors are in `art/textures/wall.blend` and `floor.blend` |
 | `Spawns` | | | empties. Their `what` says for whom: `player`, `drone`, `walker`, `turret`, `warden`, `pickup`. Their Z axis is up |
 | `Lights` | | | lamps for the bake |
 

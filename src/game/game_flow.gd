@@ -9,6 +9,7 @@ enum State { TITLE, PLAYING, PAUSED, FALLEN, OVER }
 const FALL_TIME := 1.4 ## From the last blow to the menu.
 
 @export var run: Run
+@export var tour: Tour
 @export var score: Score
 @export var player: Player
 @export var stage: Stage
@@ -29,6 +30,7 @@ func _ready() -> void:
 func show_title() -> void:
 	_enter(State.TITLE)
 	run.stop()
+	tour.stop()
 	stage.show_title()
 	var title: TitleScreen = screens.open_only(&"Title")
 	title.tell(records)
@@ -39,6 +41,14 @@ func play(endless := false) -> void:
 	stage.show_game()
 	stage.put_player_in_room(0)
 	run.start(0, endless)
+	_resume()
+
+
+## The station without robots.
+func explore() -> void:
+	stage.show_game()
+	stage.put_player_in_room(0)
+	tour.start()
 	_resume()
 
 
@@ -85,6 +95,8 @@ func _on_chosen(action: StringName) -> void:
 			play()
 		&"Endless":
 			play(true)
+		&"Explore":
+			explore()
 		&"Resume":
 			_resume()
 		&"Retry":

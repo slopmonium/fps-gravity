@@ -25,7 +25,8 @@ def export(out, name, collection):
     plane = flat_bake.square(TILE, list(tile.objects))
 
     normal = flat_bake.bake(plane, "NORMAL", SIZE, 8)
-    shade = _shade(flat_bake.bake(plane, "POSITION", SIZE, 4)[..., 2])
+    # One sample, as Blender adds up those of positions.
+    shade = pictures.halve(_shade(flat_bake.bake(plane, "POSITION", SIZE * 2, 1)[..., 2]))
     gloss = 1.0 - flat_bake.bake(plane, "ROUGHNESS", SIZE, 4)[..., :1]
     for material in {s.material for o in tile.objects for s in o.material_slots if s.material}:
         shader = next(n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -53,13 +54,13 @@ def _repeat(tile):
 def _shade(height):
     """How open each place is: gaps, which lie below what is around them, get dark."""
     dark = np.zeros_like(height)
-    for spread, strength in ((0.012, 9.0), (0.05, 7.0)):
-        dark += np.clip(_blur(height, spread * SIZE / TILE) - height, 0, None) * strength
+    for spread, strength in ((0.012, 36.0), (0.05, 28.0)):
+        dark += np.clip(_blur(height, spread * len(height) / TILE) - height, 0, None) * strength
     return np.clip(1.0 - dark, 0.12, 1.0)[..., None]
 
 
 def _blur(values, pixels):
     """A soft blur that goes on over the edges, as the tile does."""
-    step = np.fft.fftfreq(SIZE)
+    step = np.fft.fftfreq(len(values))
     soften = np.exp(-2.0 * (np.pi * pixels) ** 2 * (step[:, None] ** 2 + step[None, :] ** 2))
     return np.fft.ifft2(np.fft.fft2(values) * soften).real

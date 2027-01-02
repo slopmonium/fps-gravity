@@ -6,6 +6,7 @@ signal heading_to(index: int, plan: RoomPlan) ## The way to this room is open.
 signal room_entered(index: int, plan: RoomPlan)
 signal room_cleared(index: int)
 signal campaign_won
+signal stopped ## Before the next room was reached or won.
 
 @export var station: Station
 @export var battle: Battle
@@ -43,6 +44,7 @@ func retry() -> void:
 func stop() -> void:
 	_waiting_for_player = false
 	battle.stop()
+	stopped.emit()
 
 
 ## Goes on after the campaign was won, through the same rooms again and again.

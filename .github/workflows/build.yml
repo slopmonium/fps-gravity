@@ -59,7 +59,7 @@ jobs:
       fail-fast: false
       matrix:
         # The names of the files tests/test_*.gd.
-        group: [gravity, player, input, combat, station, feel, desktop, campaign]
+        group: [gravity, player, input, combat, station, feel, desktop, tour, campaign]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

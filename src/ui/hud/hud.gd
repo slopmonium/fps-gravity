@@ -30,6 +30,13 @@ func follow(player: Player, rifle: Rifle, battle: Battle, score: Score) -> void:
 			_boss.follow(robot))
 
 
+## What only matters in a fight is hidden on a walk.
+func show_fight(yes: bool) -> void:
+	_vitals.visible = yes
+	_score.visible = yes
+	_wave.visible = yes
+
+
 func clear_wave() -> void:
 	_wave.text = ""
 
