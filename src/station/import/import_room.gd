@@ -42,9 +42,10 @@ func _add_looks(room: Room, parts: Dictionary[String, Array]) -> void:
 	var library := SurfaceLibrary.new(room.low, room.high, room.clear_spot)
 	library.dress(source.mesh)
 	_add_mesh(room, "Looks", source)
-	for node: MeshInstance3D in parts.get("Glass", []):
-		library.dress(node.mesh)
-		_add_mesh(room, "Glass", node)
+	for kind: String in ["Stickers", "Glass"]:
+		for node: MeshInstance3D in parts.get(kind, []):
+			library.dress(node.mesh)
+			_add_mesh(room, kind, node)
 	var skin := RoomSkin.new()
 	skin.name = "Skin"
 	skin.pictures = get_source_file().get_basename()

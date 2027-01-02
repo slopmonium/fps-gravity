@@ -1,6 +1,6 @@
 class_name Graphics
 extends Node
-## Fits the drawing to the chosen quality: how many pixels, smooth edges and glow.
+## Fits the drawing to the chosen quality: how many pixels, smooth edges, glow and the grain of surfaces.
 
 const LINES: Dictionary[int, int] = { ## Most lines of pixels that the 3D picture gets.
 	Settings.Quality.LOW: 480,
@@ -27,3 +27,4 @@ func _apply() -> void:
 	view.scaling_3d_scale = clampf(LINES[quality] / maxf(1.0, lines), 0.25, 1.0)
 	view.msaa_3d = Viewport.MSAA_2X if quality >= Settings.Quality.HIGH else Viewport.MSAA_DISABLED
 	world.environment.glow_enabled = quality != Settings.Quality.LOW
+	RenderingServer.global_shader_parameter_set(&"fine_grain", quality != Settings.Quality.LOW)

@@ -5,6 +5,9 @@ Licensed under [url=https://creativecommons.org/licenses/by/4.0/]Creative Common
 [font_size=26][b]Sounds[/b][/font_size]
 Mixed from Sci-Fi Sounds, Interface Sounds, Digital Audio and Impact Sounds by [url=https://kenney.nl]Kenney[/url] (CC0).
 
+[font_size=26][b]Photos for textures[/b][/font_size]
+Waffle Pique Cotton by Colormass and Rico Cilliers, and Brown Leather by Rob Tuytel, both from [url=https://polyhaven.com]Poly Haven[/url] (CC0).
+
 [font_size=26][b]Typeface[/b][/font_size]
 Saira Semi Condensed by the Saira Project Authors, under the SIL Open Font License 1.1.
 

@@ -9,6 +9,7 @@ import os
 import bpy
 from mathutils import Vector
 
+import edges
 import kinds
 import lamps
 import lightmap
@@ -17,6 +18,7 @@ import panorama
 import pictures
 
 BRIGHTEST = 4.0  # Light above this is cut off.
+WIDEST_EDGE = 0.045  # Metres.
 GLOW_LIGHT = 0.15  # How much of their shine glowing materials give to the room, unless the scene says otherwise.
 
 
@@ -35,16 +37,22 @@ def export(out, name, quick):
 
     solid = {}
     for kind in (kinds.STRUCTURE, kinds.PROPS, kinds.GLASS):
-        solid[kind] = [meshes.solid_copy(o, work) for o in groups[kind] if o.type == "MESH"]
+        solid[kind] = meshes.solid_copies([o for o in groups[kind] if o.type == "MESH"], work)
     tubes = [_tube(o, work) for o in groups[kinds.CYLINDERS]]
     marks = [_mark(o, work) for o in groups[kinds.SPAWNS]]
 
-    seen = [meshes.solid_copy(o, work) for kind in kinds.BAKED for o in groups[kind]
-            if o.type in {"MESH", "CURVE", "FONT"}]
+    seen = meshes.solid_copies([o for kind in kinds.BAKED for o in groups[kind]
+                                if o.type in {"MESH", "CURVE", "FONT"}], work)
     room = meshes.join(seen, "Room")
     meshes.tile_uvs(room)
     lightmap.unwrap(room, texels)
+    edges.mark(room, WIDEST_EDGE)
     room["kind"] = "Room"
+    labels = meshes.solid_copies(groups[kinds.STICKERS], work)
+    if labels:
+        labels = [meshes.join(labels, "Labels")]
+        labels[0]["kind"] = kinds.STICKERS
+        lightmap.borrow(labels[0], room)
 
     low, high = _bounds(solid[kinds.STRUCTURE])
     middle = Vector(scene.get("reflect_from", (low + high) / 2))
@@ -53,7 +61,7 @@ def export(out, name, quick):
 
         _dim_glow(room, 1.0 / float(scene.get("glow_light", GLOW_LIGHT)))
 
-    parts = [room] + tubes + marks
+    parts = [room] + labels + tubes + marks
     for kind, objects in solid.items():
         for number, obj in enumerate(objects):
             obj["kind"] = kind
@@ -147,6 +155,7 @@ def _write(parts, path):
         obj.select_set(True)
     bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_yup=True, export_extras=True,
                               export_animations=False, export_apply=False, export_image_format="NONE",
+                              export_vertex_color="ACTIVE", export_all_vertex_colors=False,
                               export_tangents=False)
 
 

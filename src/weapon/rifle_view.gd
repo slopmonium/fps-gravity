@@ -4,6 +4,11 @@ extends Node3D
 
 const HEAT_MATERIAL := "heat"
 const VIEW := 68.0 ## Degrees from top to bottom.
+const NEARNESS := 0.25 ## How close it is drawn, compared to where it is. This keeps it out of walls.
+const HELD: Dictionary[Shader, Shader] = { ## From the shaders for models to those for things in the player's hands.
+	preload("res://src/station/shaders/lit_surface.gdshader"): preload("res://src/station/shaders/held_surface.gdshader"),
+	preload("res://src/station/shaders/lit_sticker.gdshader"): preload("res://src/station/shaders/held_sticker.gdshader"),
+}
 
 @export var rifle: Rifle
 @export var heat: HeatGauge
@@ -85,15 +90,23 @@ func _prepare_materials() -> void:
 		# Nobody is holding it as far as lamps can see, and a rifle alone casts an odd shadow.
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i in mesh.mesh.get_surface_count():
-			var material := mesh.get_active_material(i) as StandardMaterial3D
-			if material == null:
-				continue
-			material = material.duplicate()
-			material.use_z_clip_scale = true
-			material.z_clip_scale = 0.25
-			material.use_fov_override = true
-			material.fov_override = VIEW
-			if material.resource_name == HEAT_MATERIAL:
-				material.emission_enabled = true
-				_heat_light = material
-			mesh.set_surface_override_material(i, material)
+			mesh.set_surface_override_material(i, _held(mesh.get_active_material(i)))
+
+
+func _held(source: Material) -> Material:
+	var material: Material = source.duplicate()
+	var surface := material as ShaderMaterial
+	if surface:
+		surface.shader = HELD[surface.shader]
+		surface.set_shader_parameter("view", VIEW)
+		surface.set_shader_parameter("nearness", NEARNESS)
+		return surface
+	var light := material as StandardMaterial3D
+	light.use_z_clip_scale = true
+	light.z_clip_scale = NEARNESS
+	light.use_fov_override = true
+	light.fov_override = VIEW
+	if light.resource_name == HEAT_MATERIAL:
+		light.emission_enabled = true
+		_heat_light = light
+	return light

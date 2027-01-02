@@ -20,6 +20,7 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - `src/input`: devices write a `PlayerIntent`, the player only reads that
 - `src/ui`, `src/audio`, `src/effects`: show and play what the rest announces
 - `src/settings`: the player's choices, and the nodes that carry them out everywhere
+- `src/models`: brings robots, the rifle, the door and pickups in from Blender
 - `src/desktop`: real lamps, bounced light, reflections, haze and more effects, and a node for each graphics detail
 - `data/`: waves, sounds, credits
 
@@ -33,6 +34,11 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - Bounced light (SDFGI) does not notice rooms that are hidden or shown, so on desktop rooms out of sight stay and move to visual layer 3, which no camera sees.
 - Headless runs count as `forward_plus`, so the tests have the desktop parts too.
 - Rooms are on visual layer 2, so the headlight of the player's camera only lights things that move.
+- Materials name their `finish` in a custom property in Blender, and `Finish` gives them its pictures. At Low quality the grain is left out (`fine_grain`). All surfaces share the shaders in `src/station/shaders`: `baked.gdshaderinc` with baked light, `lit.gdshaderinc` with lamps.
+- The station is nearly new. Keep wear on edges so faint that it only shows from close up.
+- Stickers are a mesh of their own in a room, with the light of what they lie on, so `--quick` is enough after changing them.
+- If a model lost its colours, a shader did not compile while it was imported. Delete `.godot/imported/*.glb-*` and import again.
+- Adding an object to a Blender scene is slow when there are thousands. Use `meshes.solid_copies` for many.
 - Light maps are imported without loss, as lossy blocks show on softly lit props. `art/tools/denoise.py` cleans them along the surfaces of the room.
 - Exporting empties `@export` properties of the type `PackedStringArray` in scenes. Use `Array[String]`.
 - After adding a class with `class_name`, run `--import` once before the tests.

@@ -1,10 +1,11 @@
 @tool
 class_name RoomSkin
 extends Node
-## Gives a room's materials their pictures: baked light, reflections and panels.
+## Gives a room's materials their pictures: baked light, reflections, panels and finishes.
 ## It does so when the game runs, as Godot imports rooms and pictures in any order.
 
 const TILE_SIZES: Dictionary[String, float] = {"wall": 6.0, "floor": 4.0} ## In metres.
+const GRAIN := 1.6 ## Walls are mostly seen from some metres away.
 
 @export var pictures := "" ## Where the room's own pictures are, without "_light.webp".
 @export var surfaces: Array[ShaderMaterial] = []
@@ -29,6 +30,7 @@ func _ready() -> void:
 	for surface in surfaces:
 		surface.set_shader_parameter("light_map", light)
 		surface.set_shader_parameter("surroundings", around)
+		Finish.lay_on(surface, GRAIN)
 		var tile := tile_of(surface)
 		if tile != "":
 			surface.set_shader_parameter("tile_size", TILE_SIZES[tile])

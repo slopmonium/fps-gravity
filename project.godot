@@ -106,6 +106,10 @@ common/physics_interpolation=true
 
 [shader_globals]
 
+fine_grain={
+"type": "bool",
+"value": true
+}
 station_power={
 "type": "float",
 "value": 1.0

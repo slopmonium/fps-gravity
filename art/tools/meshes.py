@@ -4,17 +4,36 @@ import bpy
 import bmesh
 
 
-
-def solid_copy(obj, collection):
-    """A copy of an object as it looks with its modifiers, in world space."""
+def solid_copies(objects, collection):
+    """Copies of objects as they look with their modifiers, in world space."""
+    # Adding an object makes Blender look at the whole scene again, so all of them are added at the end.
     graph = bpy.context.evaluated_depsgraph_get()
-    mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(graph), depsgraph=graph)
-    mesh.transform(obj.matrix_world)
-    if obj.matrix_world.determinant() < 0:
-        mesh.flip_normals()
-    copy = bpy.data.objects.new(obj.name, mesh)
-    collection.objects.link(copy)
-    return copy
+    copies = []
+    for obj in objects:
+        mesh = bpy.data.meshes.new_from_object(obj.evaluated_get(graph), depsgraph=graph)
+        mesh.transform(obj.matrix_world)
+        if obj.matrix_world.determinant() < 0:
+            mesh.flip_normals()
+        copies.append(bpy.data.objects.new(obj.name, mesh))
+    for copy in copies:
+        collection.objects.link(copy)
+    return copies
+
+
+def keep_shape(obj):
+    """Makes what the modifiers of an object do part of its mesh, apart from the skeleton that moves it."""
+    others = [m for m in obj.modifiers if m.type != "ARMATURE"]
+    if not others:
+        return
+    bones = [m for m in obj.modifiers if m.type == "ARMATURE"]
+    for modifier in bones:
+        modifier.show_viewport = False
+    graph = bpy.context.evaluated_depsgraph_get()
+    obj.data = bpy.data.meshes.new_from_object(obj.evaluated_get(graph), preserve_all_data_layers=True, depsgraph=graph)
+    for modifier in others:
+        obj.modifiers.remove(modifier)
+    for modifier in bones:
+        modifier.show_viewport = True
 
 
 def join(objects, name):
