@@ -46,6 +46,7 @@ The `.blend` files in `art/` are the source, and the files in `assets/` are made
 ```sh
 blender -b art/rooms/dock.blend -P art/tools/export.py            # with baked light, some minutes
 blender -b art/rooms/dock.blend -P art/tools/export.py -- --quick # new shapes, old light, some seconds
+blender -b art/rooms/dock.blend -P art/tools/export.py -- --reflections # draws only what shiny walls reflect
 ```
 
 The lamps are written down too, next to the baked light. Desktop versions light the room with them.

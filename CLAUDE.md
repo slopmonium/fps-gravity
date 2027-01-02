@@ -38,6 +38,11 @@ Godot 4.8 (GDScript). The web version on GitHub Pages uses `gl_compatibility`, t
 - The station is nearly new. Keep wear on edges so faint that it only shows from close up.
 - Stickers are a mesh of their own in a room, with the light of what they lie on, so `--quick` is enough after changing them.
 - If a model lost its colours, a shader did not compile while it was imported. Delete `.godot/imported/*.glb-*` and import again.
+- Each room has a `Mirror`, a reflection probe. With baked light only meshes on visual layer `Mirror.SHINY_LAYER` reflect it, as phones have no time for more, and baked surfaces have a picture from Blender for that. Both are taken from `reflect_from`, a custom property of the Blender scene, or from the middle of the room if nothing is there.
+- Probes see only visual layer 2 and `Mirror.SHOWN_LAYER`. A lamp that is on neither leaves what they see dark.
+- A probe's settings are stored in the imported room. After changing `mirror.gd`, delete `.godot/imported/*.glb-*` and import again.
+- Window panes have a colour attribute: red is 0 at the polished edge, green is 0 for the sheet outside. A pane without it is plain glass.
+- In `blend_premul_alpha` shaders, leave `PREMUL_ALPHA_FACTOR` alone: at 0 nothing of the surface is left.
 - Adding an object to a Blender scene is slow when there are thousands. Use `meshes.solid_copies` for many.
 - Light maps are imported without loss, as lossy blocks show on softly lit props. `art/tools/denoise.py` cleans them along the surfaces of the room.
 - Exporting empties `@export` properties of the type `PackedStringArray` in scenes. Use `Array[String]`.

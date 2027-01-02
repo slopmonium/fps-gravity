@@ -7,7 +7,7 @@ import bpy
 import pictures
 
 
-def export(out, name, _quick):
+def export(out, name, _bakes):
     scene = bpy.context.scene
     scene.render.film_transparent = True
     scene.render.image_settings.file_format = "PNG"

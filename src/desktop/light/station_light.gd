@@ -3,10 +3,10 @@ extends Node3D
 ## Lights the station with its real lamps, or with the light that was baked in Blender.
 
 const HEADLIGHT := 0.35 ## How much of the light from the player's eyes is left. It keeps robots easy to see.
+const MIRRORED := 1.7 ## How much brighter mirrors show things by lamps. Their pictures lack bounced light.
 const LIT: Dictionary[Shader, Shader] = { ## From the shaders for baked light to those for lamps.
 	preload("res://src/station/shaders/surface.gdshader"): preload("res://src/station/shaders/lit_surface.gdshader"),
 	preload("res://src/station/shaders/sticker.gdshader"): preload("res://src/station/shaders/lit_sticker.gdshader"),
-	preload("res://src/station/shaders/glass.gdshader"): preload("res://src/station/shaders/lit_glass.gdshader"),
 }
 
 @export var look: Environment ## What the air and the sky do while the lamps are on.
@@ -17,14 +17,12 @@ var _baked_look: Environment
 var _by_lamps := false
 
 @onready var lamps: StationLamps = $Lamps
-@onready var mirrors: Mirrors = $Mirrors
 @onready var haze: Haze = $Haze
 
 
 func _ready() -> void:
 	_baked_look = stage.world.environment
 	lamps.put_into(stage.station)
-	mirrors.put_into(stage.station)
 	haze.put_into(stage.station)
 	stage.station_view.changed.connect(lamps.light_only)
 	visible = false
@@ -37,6 +35,8 @@ func use_lamps(yes: bool) -> void:
 	visible = yes
 	for room: Room in stage.station.rooms + stage.station.corridors:
 		_dress(room)
+		room.mirror.intensity = MIRRORED if yes else 1.0
+		room.mirror.look_again(yes)
 	for headlight: DirectionalLight3D in get_tree().get_nodes_in_group(&"headlights"):
 		headlight.light_energy *= HEADLIGHT if yes else 1.0 / HEADLIGHT
 	stage.station_view.keeps_all = yes
